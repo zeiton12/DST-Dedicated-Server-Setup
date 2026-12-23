@@ -303,6 +303,38 @@ public class PanelTests
     }
 
     [Fact]
+    public void SteamCmdBuildIdParser_HandlesVdfOutputAndErrors()
+    {
+        var vdf = """
+                  Steam Console Client (c) Valve Corporation - version 01/01/2026
+                  Loading Steam API...OK
+                  Logging in user 'anonymous' to Steam Public...OK
+                  Waiting for user info...OK
+                  "343050"
+                  {
+                      "common"
+                      {
+                          "name" "Don't Starve Together Dedicated Server"
+                      }
+                      "depots"
+                      {
+                          "branches"
+                          {
+                              "public"
+                              {
+                                  "buildid"    "27588022"
+                                  "timeupdated" "1760000000"
+                              }
+                          }
+                      }
+                  }
+                  """;
+        Assert.Equal("27588022", LinuxServerControl.ParseBuildId(vdf));
+        Assert.Equal("33221100", LinuxServerControl.ParseBuildId("buildid=33221100\n"));
+        Assert.Null(LinuxServerControl.ParseBuildId("ERROR! Failed to request app info (No connection)"));
+    }
+
+    [Fact]
     public async Task MockControl_ImportExportWorld()
     {
         var root = Path.Combine(Path.GetTempPath(), "dst-tests-" + Guid.NewGuid().ToString("N"));

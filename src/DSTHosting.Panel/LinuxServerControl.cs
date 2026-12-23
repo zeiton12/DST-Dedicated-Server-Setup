@@ -314,22 +314,28 @@ public sealed class LinuxServerControl : ServerControlBase
                     DateTimeOffset.UtcNow - _latestCheckAt > TimeSpan.FromMinutes(10);
                 if (force || cacheExpired)
                 {
-                    var result = await ProcessRunner.RunAsync(Opt.SteamCmdPath,
-                        new[] { "+app_info_update", "1", "+app_info_print", "343050", "+quit" },
-                        timeoutSeconds: 60, ct: ct).ConfigureAwait(false);
-                    var m = Regex.Match(result.StdOut, @"""buildid""\s+""(\d+)""");
+                    var result = await RunSteamCmdAsync(
+                        new[] { "+login", "anonymous", "+app_info_update", "1", "+app_info_print", "343050", "+quit" },
+                        timeoutSeconds: 180, ct).ConfigureAwait(false);
+                    var latestBuild = ParseBuildId(result.Combined);
                     _latestCheckAt = DateTimeOffset.UtcNow;
-                    if (m.Success)
+                    if (latestBuild != null)
                     {
-                        _latestBuildId = m.Groups[1].Value;
+                        _latestBuildId = latestBuild;
                     }
                     else
                     {
                         // Do not keep serving a stale "update available" result after a failed real check.
                         _latestBuildId = null;
-                        notes = result.ExitCode == 127
-                            ? "steamcmd was not found on the VPS; server updates are unavailable."
-                            : "Could not query Steam for the latest build id.";
+                        var reason = result.ExitCode == 124
+                            ? "SteamCMD timed out"
+                            : result.ExitCode == 127
+                                ? "SteamCMD could not be started"
+                                : $"SteamCMD exited {result.ExitCode}";
+                        var detail = FirstMeaningfulLine(result.Combined);
+                        notes = detail == null
+                            ? $"Could not query Steam for the latest build id ({reason})."
+                            : $"Could not query Steam for the latest build id ({reason}: {detail}).";
                     }
                 }
                 latest = _latestBuildId;
@@ -363,6 +369,49 @@ public sealed class LinuxServerControl : ServerControlBase
         return null;
     }
 
+    public static string? ParseBuildId(string output)
+    {
+        var events = Regex.Matches(output, @"""buildid""\s+""(\d+)""");
+        if (events.Count > 0) return events[0].Groups[1].Value;
+        var loose = Regex.Match(output, @"\bbuildid\b[^0-9]{0,20}(\d{5,})", RegexOptions.IgnoreCase);
+        return loose.Success ? loose.Groups[1].Value : null;
+    }
+
+    private static string? FirstMeaningfulLine(string output)
+    {
+        foreach (var raw in output.Split('\n'))
+        {
+            var line = raw.Trim();
+            if (line.Length == 0) continue;
+            if (line.StartsWith("Steam Console Client", StringComparison.OrdinalIgnoreCase)) continue;
+            if (line.StartsWith("SteamCMD ", StringComparison.OrdinalIgnoreCase)) continue;
+            if (line.StartsWith("Loading Steam API", StringComparison.OrdinalIgnoreCase)) continue;
+            if (line.StartsWith("Logging in user", StringComparison.OrdinalIgnoreCase)) continue;
+            if (line.StartsWith("Waiting for user info", StringComparison.OrdinalIgnoreCase)) continue;
+            if (line.StartsWith("Connecting anonymously", StringComparison.OrdinalIgnoreCase)) continue;
+            if (line.StartsWith("Checking for available updates", StringComparison.OrdinalIgnoreCase)) continue;
+            if (line.StartsWith("[", StringComparison.Ordinal) && line.Contains("%]", StringComparison.Ordinal)) continue;
+            if (line.StartsWith("Redirecting stderr", StringComparison.OrdinalIgnoreCase)) continue;
+            return line.Length <= 220 ? line : line[..220] + "...";
+        }
+        return null;
+    }
+
+    private async Task<ProcessResult> RunSteamCmdAsync(IEnumerable<string> steamArgs, int timeoutSeconds, CancellationToken ct)
+    {
+        var args = steamArgs.ToArray();
+        if (OperatingSystem.IsLinux() && Environment.UserName == "root")
+        {
+            var dstHome = $"/home/{Opt.DstServerUser}";
+            var wrapperArgs = new[] { "-u", Opt.DstServerUser, "--", "env", $"HOME={dstHome}", Opt.SteamCmdPath }.Concat(args).ToArray();
+            var result = await ProcessRunner.RunAsync("runuser", wrapperArgs, timeoutSeconds: timeoutSeconds, ct: ct).ConfigureAwait(false);
+            if (result.ExitCode != 127) return result;
+            var shell = Validation.ShellSingleQuote(Opt.SteamCmdPath) + " " + string.Join(' ', args.Select(Validation.ShellSingleQuote));
+            return await ProcessRunner.RunAsync("su", new[] { "-s", "/bin/sh", Opt.DstServerUser, "-c", shell }, timeoutSeconds: timeoutSeconds, ct: ct).ConfigureAwait(false);
+        }
+        return await ProcessRunner.RunAsync(Opt.SteamCmdPath, args, timeoutSeconds: timeoutSeconds, ct: ct).ConfigureAwait(false);
+    }
+
     private async Task<bool> IsSteamCmdAvailableAsync(CancellationToken ct)
     {
         if (Path.IsPathRooted(Opt.SteamCmdPath)) return File.Exists(Opt.SteamCmdPath);
@@ -379,27 +428,13 @@ public sealed class LinuxServerControl : ServerControlBase
         var stop = await StopAsync(ct).ConfigureAwait(false);
         if (!stop.Success) return stop;
 
-        ProcessResult update;
-        var steamArgs = new[]
+        var update = await RunSteamCmdAsync(new[]
         {
             "+force_install_dir", Opt.ServerDir,
             "+login", "anonymous",
             "+app_update", "343050", "validate",
             "+quit"
-        };
-        if (OperatingSystem.IsLinux() && Environment.UserName == "root")
-        {
-            var dstHome = $"/home/{Opt.DstServerUser}";
-            update = await ProcessRunner.RunAsync("runuser", new[] { "-u", Opt.DstServerUser, "--", "env", $"HOME={dstHome}", Opt.SteamCmdPath }.Concat(steamArgs).ToArray(), timeoutSeconds: 1800, ct: ct).ConfigureAwait(false);
-            if (update.ExitCode == 127)
-            {
-                update = await ProcessRunner.RunAsync("su", new[] { "-s", "/bin/sh", Opt.DstServerUser, "-c", $"{Validation.ShellSingleQuote(Opt.SteamCmdPath)} " + string.Join(' ', steamArgs.Select(Validation.ShellSingleQuote)) }, timeoutSeconds: 1800, ct: ct).ConfigureAwait(false);
-            }
-        }
-        else
-        {
-            update = await ProcessRunner.RunAsync(Opt.SteamCmdPath, steamArgs, timeoutSeconds: 1800, ct: ct).ConfigureAwait(false);
-        }
+        }, timeoutSeconds: 1800, ct).ConfigureAwait(false);
 
         if (wasMaster || wasCaves)
         {
