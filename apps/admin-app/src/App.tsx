@@ -1236,6 +1236,7 @@ function ModsPage(props: {
 }) {
   const { panelBase, panelAuth, panelUsername, panelPass, setPanelPass, onSignIn, busy, serverMods, onGoServer, onUploaded, setToast } = props;
   const [folder, setFolder] = useState("");
+  const [detectedFolders, setDetectedFolders] = useState<string[]>([]);
   const [mods, setMods] = useState<LocalMod[]>([]);
   const [scanning, setScanning] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -1261,9 +1262,10 @@ function ModsPage(props: {
   async function autoDetect() {
     setScanning(true);
     try {
-      const detected = await invoke<string>("detect_mods_folder");
-      setFolder(detected);
-      const list = await invoke<LocalMod[]>("scan_local_mods", { folder: detected });
+      const folders = await invoke<string[]>("detect_mods_folders");
+      setDetectedFolders(folders);
+      setFolder(folders[0] ?? "");
+      const list = await invoke<LocalMod[]>("scan_detected_mods");
       setMods(list);
       setToast({ kind: "ok", text: `Detected ${list.length} local mod(s).` });
     } catch (e) {
@@ -1389,20 +1391,25 @@ function ModsPage(props: {
             <div className="card-head" style={{ marginBottom: 10 }}>
               <div>
                 <h2>Detect local mods</h2>
-                <div className="sub">Find mods installed in your DST folder. Pick which ones to upload to the server.</div>
+                <div className="sub">Find mods installed in DST game and Steam Workshop folders. Pick which ones to upload to the server.</div>
               </div>
               <div className="row gap6">
                 <button type="button" className="btn ghost sm" disabled={scanning} onClick={() => { void autoDetect(); }}>
                   {scanning ? <span className="spinner" /> : <Icon name="folder" />} Auto-detect
                 </button>
                 <button type="button" className="btn primary sm" disabled={scanning || !folder.trim()} onClick={() => { void scan(folder); }}>
-                  {scanning ? <span className="spinner" /> : null} Detect mods
+                  {scanning ? <span className="spinner" /> : null} Scan folder
                 </button>
               </div>
             </div>
             <div className="field" style={{ marginBottom: 10 }}>
-              <label>DST mods folder</label>
+              <label>Folder to scan manually</label>
               <input className="input mono" value={folder} onChange={(e) => setFolder(e.target.value)} placeholder={String.raw`C:\SteamLibrary\steamapps\common\Don't Starve Together\mods`} />
+              {detectedFolders.length > 0 && (
+                <div className="tiny faint mt6" style={{ overflowWrap: "anywhere" }}>
+                  Auto-detect scanned {detectedFolders.length} location{detectedFolders.length === 1 ? "" : "s"}: {detectedFolders.join("  ·  ")}
+                </div>
+              )}
             </div>
             <div className="row gap12">
               <div className="mini-stat grow"><div className="ico">◈</div><div><div className="n">{mods.length}</div><div className="l">Detected mods</div></div></div>

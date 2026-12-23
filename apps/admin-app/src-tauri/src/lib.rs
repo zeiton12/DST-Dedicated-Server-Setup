@@ -2,6 +2,7 @@ use base64::Engine;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use ssh2::{ExtendedData, Session};
+use std::collections::HashMap;
 use std::fs;
 use std::io::{Cursor, Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
@@ -990,35 +991,77 @@ fn steam_libraries() -> Vec<PathBuf> {
     libraries
 }
 
-#[tauri::command]
-fn detect_mods_folder() -> String {
-    let libraries = steam_libraries();
-    for lib in &libraries {
-        let game = lib.join("steamapps").join("common").join("Don't Starve Together");
-        if game.exists() {
-            return game.join("mods").to_string_lossy().to_string();
-        }
+fn add_existing_dir(roots: &mut Vec<PathBuf>, path: PathBuf) {
+    if path.is_dir() && !roots.iter().any(|existing| same_path(existing, &path)) {
+        roots.push(path);
+    }
+}
+
+/// Folders that can contain playable DST mods on this PC: each Steam library's
+/// game `mods` folder, subscribed Steam Workshop content for DST (app 322330),
+/// and the Documents Klei mods folder.
+fn mod_scan_roots() -> Vec<PathBuf> {
+    let mut roots = Vec::new();
+    for lib in steam_libraries() {
+        let steamapps = lib.join("steamapps");
+        add_existing_dir(
+            &mut roots,
+            steamapps.join("common").join("Don't Starve Together").join("mods"),
+        );
+        add_existing_dir(
+            &mut roots,
+            steamapps.join("workshop").join("content").join("322330"),
+        );
     }
     if let Ok(profile) = std::env::var("USERPROFILE") {
-        let docs_mods = PathBuf::from(profile)
-            .join("Documents")
-            .join("Klei")
-            .join("DoNotStarveTogether")
-            .join("mods");
-        if docs_mods.exists() {
-            return docs_mods.to_string_lossy().to_string();
+        add_existing_dir(
+            &mut roots,
+            PathBuf::from(profile)
+                .join("Documents")
+                .join("Klei")
+                .join("DoNotStarveTogether")
+                .join("mods"),
+        );
+    }
+    roots
+}
+
+#[tauri::command]
+fn detect_mods_folders() -> Vec<String> {
+    mod_scan_roots()
+        .into_iter()
+        .map(|path| path.to_string_lossy().to_string())
+        .collect()
+}
+
+fn workshop_id_from_dir(dir: &Path) -> String {
+    let Some(folder_name) = dir.file_name().and_then(|s| s.to_str()) else {
+        return String::new();
+    };
+    if let Some(id) = folder_name.strip_prefix("workshop-") {
+        if !id.is_empty() && id.chars().all(|c| c.is_ascii_digit()) {
+            return id.to_string();
         }
     }
-    if libraries.is_empty() {
-        return r"C:\Program Files (x86)\Steam\steamapps\common\Don't Starve Together\mods".to_string();
+    let inside_dst_workshop = dir
+        .parent()
+        .and_then(|p| p.file_name())
+        .and_then(|name| name.to_str())
+        .map(|name| name == "322330")
+        .unwrap_or(false);
+    if inside_dst_workshop && !folder_name.is_empty() && folder_name.chars().all(|c| c.is_ascii_digit()) {
+        return folder_name.to_string();
     }
-    libraries[0]
-        .join("steamapps")
-        .join("common")
-        .join("Don't Starve Together")
-        .join("mods")
-        .to_string_lossy()
-        .to_string()
+    String::new()
+}
+
+fn canonical_mod_name(dir: &Path, folder_name: &str) -> String {
+    let workshop_id = workshop_id_from_dir(dir);
+    if workshop_id.is_empty() {
+        sanitize_mod_folder_name(folder_name)
+    } else {
+        format!("workshop-{workshop_id}")
+    }
 }
 
 fn sanitize_mod_folder_name(raw: &str) -> String {
@@ -1090,10 +1133,8 @@ fn dir_size(path: &Path) -> u64 {
     total
 }
 
-#[tauri::command]
-fn scan_local_mods(folder: String) -> Result<Vec<LocalModDto>, String> {
-    let root = PathBuf::from(folder.trim());
-    if !root.exists() {
+fn scan_mods_root(root: &Path) -> Result<Vec<LocalModDto>, String> {
+    if !root.is_dir() {
         return Err(format!("Mods folder not found: {}", root.display()));
     }
     let mut dirs: Vec<PathBuf> = Vec::new();
@@ -1130,13 +1171,9 @@ fn scan_local_mods(folder: String) -> Result<Vec<LocalModDto>, String> {
         let author = extract_modinfo_string(&text, "author").unwrap_or_default();
         let description = extract_modinfo_string(&text, "description").unwrap_or_default();
         let version = extract_modinfo_string(&text, "version").unwrap_or_default();
-        let workshop_id = folder_name
-            .strip_prefix("workshop-")
-            .filter(|s| !s.is_empty() && s.chars().all(|c| c.is_ascii_digit()))
-            .unwrap_or("")
-            .to_string();
+        let workshop_id = workshop_id_from_dir(&dir);
         out.push(LocalModDto {
-            name: sanitize_mod_folder_name(&folder_name),
+            name: canonical_mod_name(&dir, &folder_name),
             display_name,
             author,
             description,
@@ -1149,6 +1186,70 @@ fn scan_local_mods(folder: String) -> Result<Vec<LocalModDto>, String> {
     }
     out.sort_by(|a, b| a.display_name.to_ascii_lowercase().cmp(&b.display_name.to_ascii_lowercase()));
     Ok(out)
+}
+
+#[tauri::command]
+fn scan_local_mods(folder: String) -> Result<Vec<LocalModDto>, String> {
+    scan_mods_root(Path::new(folder.trim()))
+}
+
+fn mod_dedupe_key(mod_: &LocalModDto) -> String {
+    if mod_.workshop_id.is_empty() {
+        format!("local:{}", mod_.folder_name.to_ascii_lowercase())
+    } else {
+        format!("workshop:{}", mod_.workshop_id)
+    }
+}
+
+fn modinfo_modified(mod_: &LocalModDto) -> Option<SystemTime> {
+    fs::metadata(Path::new(&mod_.path).join("modinfo.lua"))
+        .ok()
+        .and_then(|meta| meta.modified().ok())
+}
+
+fn replace_existing_mod(candidate: &LocalModDto, existing: &LocalModDto) -> bool {
+    match (modinfo_modified(candidate), modinfo_modified(existing)) {
+        (Some(new), Some(old)) => new > old,
+        (Some(_), None) => true,
+        _ => false,
+    }
+}
+
+fn scan_mod_roots(roots: &[PathBuf]) -> Result<Vec<LocalModDto>, String> {
+    let mut by_key: HashMap<String, LocalModDto> = HashMap::new();
+    let mut errors = Vec::new();
+    for root in roots {
+        match scan_mods_root(root) {
+            Ok(list) => {
+                for mod_ in list {
+                    let key = mod_dedupe_key(&mod_);
+                    if let Some(existing) = by_key.get(&key) {
+                        if replace_existing_mod(&mod_, existing) {
+                            by_key.insert(key, mod_);
+                        }
+                    } else {
+                        by_key.insert(key, mod_);
+                    }
+                }
+            }
+            Err(error) => errors.push(error),
+        }
+    }
+    if by_key.is_empty() && !errors.is_empty() {
+        return Err(errors.join("; "));
+    }
+    let mut out: Vec<LocalModDto> = by_key.into_values().collect();
+    out.sort_by(|a, b| a.display_name.to_ascii_lowercase().cmp(&b.display_name.to_ascii_lowercase()));
+    Ok(out)
+}
+
+#[tauri::command]
+fn scan_detected_mods() -> Result<Vec<LocalModDto>, String> {
+    let roots = mod_scan_roots();
+    if roots.is_empty() {
+        return Err("No DST mods or Steam Workshop folders found on this PC.".to_string());
+    }
+    scan_mod_roots(&roots)
 }
 
 fn add_dir_to_zip(zip: &mut zip::ZipWriter<Cursor<Vec<u8>>>, root: &Path, dir: &Path, prefix: &str) -> Result<(), String> {
@@ -1183,7 +1284,7 @@ fn create_mod_zip_base64(path: String) -> Result<String, String> {
         .file_name()
         .map(|s| s.to_string_lossy().to_string())
         .unwrap_or_else(|| "mod".to_string());
-    let prefix = sanitize_mod_folder_name(&folder_name);
+    let prefix = canonical_mod_name(&root, &folder_name);
     let cursor = Cursor::new(Vec::new());
     let mut zip = zip::ZipWriter::new(cursor);
     add_dir_to_zip(&mut zip, &root, &root, &prefix)?;
@@ -1324,8 +1425,9 @@ pub fn run() {
             ssh_uninstall,
             ssh_download_saves,
             save_to_downloads,
-            detect_mods_folder,
+            detect_mods_folders,
             scan_local_mods,
+            scan_detected_mods,
             create_mod_zip_base64,
             copy_text,
             open_url,
@@ -1333,4 +1435,68 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running DST Hosting Admin");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn temp_dir(label: &str) -> PathBuf {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let dir = std::env::temp_dir().join(format!("dst-admin-{label}-{}-{unique}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn write_mod(root: &Path, folder: &str, display_name: &str, version: &str) -> PathBuf {
+        let dir = root.join(folder);
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(
+            dir.join("modinfo.lua"),
+            format!("name = \"{display_name}\"\nauthor = \"Test\"\nversion = \"{version}\"\ndescription = \"Test mod\"\n"),
+        )
+        .unwrap();
+        dir
+    }
+
+    #[test]
+    fn scan_mod_roots_merges_game_mods_and_steam_workshop() {
+        let base = temp_dir("scan-merge");
+        let game_mods = base.join("game").join("mods");
+        let workshop = base.join("workshop").join("322330");
+        write_mod(&game_mods, "workshop-111", "Game Copy", "1.0");
+        write_mod(&game_mods, "local_mod", "Local Mod", "1.0");
+        write_mod(&workshop, "111", "Workshop Copy", "2.0");
+        write_mod(&workshop, "222", "Workshop Only", "1.0");
+
+        let found = scan_mod_roots(&[game_mods, workshop]).unwrap();
+        assert_eq!(found.len(), 3);
+        assert_eq!(found.iter().filter(|m| m.workshop_id == "111").count(), 1);
+        let workshop_only = found.iter().find(|m| m.workshop_id == "222").unwrap();
+        assert_eq!(workshop_only.name, "workshop-222");
+        assert_eq!(workshop_only.display_name, "Workshop Only");
+        let local = found.iter().find(|m| m.workshop_id.is_empty()).unwrap();
+        assert_eq!(local.name, "local_mod");
+
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn workshop_mod_zip_uses_workshop_prefix() {
+        let base = temp_dir("zip-prefix");
+        let workshop = base.join("steamapps").join("workshop").join("content").join("322330");
+        let dir = write_mod(&workshop, "333", "Workshop Zip", "1.0");
+
+        let encoded = create_mod_zip_base64(dir.to_string_lossy().to_string()).unwrap();
+        let bytes = base64::engine::general_purpose::STANDARD.decode(encoded).unwrap();
+        let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).unwrap();
+        let names: Vec<String> = (0..archive.len())
+            .map(|index| archive.by_index(index).unwrap().name().to_string())
+            .collect();
+        assert!(names.iter().any(|name| name.ends_with("modinfo.lua")));
+        assert!(names.iter().all(|name| name.starts_with("workshop-333/")));
+
+        fs::remove_dir_all(&base).unwrap();
+    }
 }
