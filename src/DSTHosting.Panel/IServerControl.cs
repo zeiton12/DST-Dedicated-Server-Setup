@@ -56,7 +56,7 @@ public interface IServerControl
     Task<CommandResult> RestoreBackupAsync(string name, CancellationToken ct = default);
     Task<CommandResult> DeleteBackupAsync(string name, CancellationToken ct = default);
 
-    Task<UpdateInfo> GetUpdateInfoAsync(CancellationToken ct = default);
+    Task<UpdateInfo> GetUpdateInfoAsync(bool force = false, CancellationToken ct = default);
     Task<CommandResult> UpdateServerAsync(CancellationToken ct = default);
 
     Task<(string PublicKey, string PrivateKey)> GenerateWireGuardKeyPairAsync(CancellationToken ct = default);

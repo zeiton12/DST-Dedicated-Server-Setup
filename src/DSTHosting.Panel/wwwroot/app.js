@@ -370,6 +370,13 @@
     const cavesActive = s.caves && s.caves.active;
     const portRows = (s.ports || []).map((p) => kv(`${esc(p.protocol.toUpperCase())} <span class="mono">${p.port}</span>`, badge(p.listening ? 'Listening' : 'Not listening', p.listening ? 'ok' : 'warn'))).join('');
     const statusBadge = active ? badge('All systems running', 'ok') : badge('Shards stopped', 'warn');
+    const updatesBadge = !updates
+      ? badge('Not checked', 'info')
+      : !updates.steamCmdAvailable
+        ? badge('Unavailable', 'warn')
+        : updates.updateAvailable
+          ? badge('Update available', 'warn')
+          : badge('Up to date', 'ok');
     if (quiet) {
       const tag = document.activeElement && document.activeElement.tagName;
       if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -430,13 +437,14 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-head"><div><h2>Updates</h2><div class="sub">Panel payload updates come from the Admin app; DST updates use SteamCMD.</div></div>${updates ? badge(updates.updateAvailable ? 'Update available' : 'Up to date', updates.updateAvailable ? 'warn' : 'ok') : badge('Not checked', 'info')}</div>
+          <div class="card-head"><div><h2>Updates</h2><div class="sub">Panel payload updates come from the Admin app; DST updates use SteamCMD.</div></div>${updatesBadge}</div>
           ${kv('Panel component', `<span>v${esc(s.panelVersion)} <span class="muted">· bundled payload</span></span>`)}
           ${kv('DST dedicated server', `<span class="mono">${esc((updates && updates.installedBuildId) || s.dstVersion || 'unknown')}</span>`)}
+          ${updates ? kv('Latest DST build', `<span class="mono">${esc(updates.latestBuildId || 'unknown')}</span>`) : ''}
           ${kv('SteamCMD', updates ? badge(updates.steamCmdAvailable ? 'available' : 'missing', updates.steamCmdAvailable ? 'ok' : 'warn') : '<span class="muted">not checked</span>')}
           <div class="row wrap mt14">
-            <button class="btn primary" id="btn-update-dst">Update DST server</button>
-            <button class="btn ghost" id="btn-check-updates">Check updates</button>
+            ${updates && updates.updateAvailable ? '<button class="btn warn" id="btn-update-dst">Update DST server</button>' : ''}
+            <button class="btn ${updates && updates.updateAvailable ? 'ghost' : 'primary'}" id="btn-check-updates">Check updates</button>
           </div>
           ${updates && updates.notes ? `<div class="callout info mt14"><span>ℹ</span><div>${esc(updates.notes)}</div></div>` : ''}
         </div>
@@ -507,17 +515,33 @@
     };
     const check = $('btn-check-updates');
     if (check) check.onclick = async () => {
-      try { state.updates = await api('/api/updates'); await renderDashboard(true); toast('Updates checked.'); }
-      catch (e) { toast(e.message, true); }
+      check.disabled = true;
+      try {
+        const info = await api('/api/updates?force=1');
+        state.updates = info;
+        await renderDashboard(true);
+        if (!info.steamCmdAvailable) toast(info.notes || 'SteamCMD is not installed on the VPS.', true);
+        else if (info.updateAvailable) toast(`DST update available: build ${info.installedBuildId || 'unknown'} → ${info.latestBuildId || 'unknown'}.`);
+        else toast(info.notes || 'DST server is up to date.');
+      } catch (e) {
+        check.disabled = false;
+        toast(e.message, true);
+      }
     };
     const upd = $('btn-update-dst');
     if (upd) upd.onclick = async () => {
       if (!confirm('Update DST dedicated server via SteamCMD? Running shards are stopped and restarted.')) return;
+      upd.disabled = true;
       try {
         const r = await api('/api/server/update', { method: 'POST' });
-        toast(r.success ? 'DST server updated.' : (r.error || r.output || 'Update failed'), !r.success);
+        try { state.updates = await api('/api/updates'); } catch { /* keep last known */ }
         await loadStatus();
-      } catch (e) { toast(e.message, true); }
+        toast(r.success ? 'DST server updated.' : (r.error || r.output || 'Update failed'), !r.success);
+      } catch (e) {
+        try { state.updates = await api('/api/updates'); } catch { /* keep last known */ }
+        await loadStatus();
+        toast(e.message, true);
+      }
     };
   }
 

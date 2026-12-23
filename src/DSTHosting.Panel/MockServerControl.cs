@@ -133,7 +133,7 @@ public sealed class MockServerControl : ServerControlBase
         return Task.FromResult(new CommandResult(true, $"Command sent to {shard} (mock)."));
     }
 
-    public override Task<UpdateInfo> GetUpdateInfoAsync(CancellationToken ct = default)
+    public override Task<UpdateInfo> GetUpdateInfoAsync(bool force = false, CancellationToken ct = default)
     {
         return Task.FromResult(new UpdateInfo(
             Opt.Version,

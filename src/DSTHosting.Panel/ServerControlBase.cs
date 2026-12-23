@@ -30,7 +30,7 @@ public abstract class ServerControlBase : IServerControl
     public abstract Task<CommandResult> RestartAsync(CancellationToken ct = default);
     public abstract Task<string> GetLogsAsync(string shard, int lines, CancellationToken ct = default);
     public abstract Task<CommandResult> SendConsoleAsync(string shard, string command, CancellationToken ct = default);
-    public abstract Task<UpdateInfo> GetUpdateInfoAsync(CancellationToken ct = default);
+    public abstract Task<UpdateInfo> GetUpdateInfoAsync(bool force = false, CancellationToken ct = default);
     public abstract Task<CommandResult> UpdateServerAsync(CancellationToken ct = default);
     public abstract Task<(string PublicKey, string PrivateKey)> GenerateWireGuardKeyPairAsync(CancellationToken ct = default);
     public abstract Task<CommandResult> ApplyWireGuardAsync(IReadOnlyList<PeerRecord> peers, CancellationToken ct = default);

@@ -556,7 +556,9 @@ public static class Endpoints
     private static async Task<IResult> GetUpdates(HttpContext ctx, PanelStore store, IServerControl control, CancellationToken ct)
     {
         if (ApiAuth.Authorize(ctx, store, false, out _) is { } err) return err;
-        return Ok(await control.GetUpdateInfoAsync(ct).ConfigureAwait(false));
+        var force = bool.TryParse(ctx.Request.Query["force"], out var parsedForce) && parsedForce
+            || ctx.Request.Query["force"] == "1";
+        return Ok(await control.GetUpdateInfoAsync(force, ct).ConfigureAwait(false));
     }
 
     private static async Task<IResult> UpdateServer(HttpContext ctx, PanelStore store, IServerControl control, CancellationToken ct)

@@ -282,6 +282,7 @@ export default function App() {
   const [panelUsers, setPanelUsers] = useState<Record<string, string>>({});
   const [panelPass, setPanelPass] = useState("");
   const [panelData, setPanelData] = useState<PanelBundle | null>(null);
+  const [updates, setUpdates] = useState<UpdateInfo | null>(null);
   const [panelError, setPanelError] = useState("");
   const [sshParsed, setSshParsed] = useState<ParsedSsh | null>(null);
   const [sshError, setSshError] = useState("");
@@ -335,7 +336,7 @@ export default function App() {
 
   // Poll the panel API (rich status) with an SSH fallback when the panel is not signed in.
   useEffect(() => {
-    if (!conn || (page !== "server" && page !== "saves" && page !== "mods")) return;
+    if (!conn || (page !== "server" && page !== "saves" && page !== "mods" && page !== "install")) return;
     let cancelled = false;
     const run = async () => {
       const base = panelBase;
@@ -353,6 +354,7 @@ export default function App() {
           } catch { /* ancillary */ }
           if (!cancelled) {
             setPanelData({ status, mods, updates });
+            setUpdates(updates);
             setPanelError("");
             setSshError("");
           }
@@ -430,6 +432,7 @@ export default function App() {
   function removePanelToken(base: string) {
     setPanelAuth(base, null);
     setPanelData(null);
+    setUpdates(null);
   }
 
   async function panelSignIn(username = panelUsername, password = panelPass): Promise<void> {
@@ -638,6 +641,7 @@ export default function App() {
     try { await invoke("ssh_disconnect"); } catch { /* ignore */ }
     setConn(null);
     setPanelData(null);
+    setUpdates(null);
     setInstallState(null);
     setSshParsed(null);
     setPreflightDone(false);
@@ -791,6 +795,33 @@ export default function App() {
       return;
     }
     await execute();
+  }
+
+  async function checkUpdates() {
+    if (busy) return;
+    if (!panelBase || !panelAuth) {
+      setToast({ kind: "error", text: "Sign in to the web panel first, then check for DST updates." });
+      return;
+    }
+    setBusy("checkUpdates");
+    try {
+      const info = await panelRequest<UpdateInfo>(panelBase, panelAuth.token, "/api/updates?force=1");
+      setUpdates(info);
+      if (!info.steamCmdAvailable) {
+        setToast({ kind: "error", text: info.notes || "SteamCMD is not installed on the VPS." });
+      } else if (info.updateAvailable) {
+        setToast({ kind: "warn", text: `DST update available: build ${info.installedBuildId || "unknown"} → ${info.latestBuildId || "unknown"}.` });
+      } else {
+        setToast({ kind: "ok", text: info.notes || "DST dedicated server is up to date." });
+      }
+      setRefreshTick((v) => v + 1);
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      if (status === 401) removePanelToken(panelBase);
+      setToast({ kind: "error", text: errText(e) });
+    } finally {
+      setBusy("");
+    }
   }
 
   async function serverAction(action: "start" | "stop" | "restart") {
@@ -967,7 +998,6 @@ export default function App() {
     listening: sshParsed?.listeners[port] ?? false,
   }));
   const dstVersion = status?.dstVersion ?? sshParsed?.dstVersion ?? "";
-  const updates = panelData?.updates ?? null;
   const panelVersion = status?.panelVersion ?? sshParsed?.panelVersion ?? "1.0.0";
   const dashError = panelError || sshError;
 
@@ -1059,6 +1089,9 @@ export default function App() {
               logs={logs}
               panelBase={panelBase}
               onGoConnect={() => setPage("connect")}
+              updates={updates}
+              canCheckUpdates={Boolean(panelAuth)}
+              onCheckUpdates={() => { void checkUpdates(); }}
               onPreflight={() => { void runPreflight(); }}
               onInstall={() => { void runInstall("install"); }}
               onUpdatePanel={() => { void runInstall("updatePanel"); }}
@@ -1098,6 +1131,7 @@ export default function App() {
               panelVersion={panelVersion}
               dstVersion={dstVersion}
               updates={updates}
+              onCheckUpdates={() => { void checkUpdates(); }}
               masterPid={status?.master.mainPid ?? null}
               cavesPid={status?.caves.mainPid ?? null}
               lastLog={status?.lastLogLine ?? sshParsed?.wireguard?.split("\n")[0] ?? ""}
@@ -1680,6 +1714,9 @@ function InstallPage(props: {
   busy: string;
   logs: string[];
   panelBase: string;
+  updates: UpdateInfo | null;
+  canCheckUpdates: boolean;
+  onCheckUpdates: () => void;
   onGoConnect: () => void;
   onPreflight: () => void;
   onInstall: () => void;
@@ -1690,7 +1727,7 @@ function InstallPage(props: {
   onClearLog: () => void;
   onRegenerate: () => void;
 }) {
-  const { conn, preflightDone, installState, onRefreshState, onSaveToken, serverNameDraft, onServerNameChange, onSaveName, installCfg, patchInstall, busy, logs, panelBase, onGoConnect, onPreflight, onInstall, onUpdatePanel, onUpdateServer, onOpenPanel, onOpenServer, onClearLog, onRegenerate } = props;
+  const { conn, preflightDone, installState, onRefreshState, onSaveToken, serverNameDraft, onServerNameChange, onSaveName, installCfg, patchInstall, busy, logs, panelBase, updates, canCheckUpdates, onCheckUpdates, onGoConnect, onPreflight, onInstall, onUpdatePanel, onUpdateServer, onOpenPanel, onOpenServer, onClearLog, onRegenerate } = props;
   const [showPass, setShowPass] = useState(false);
   if (!conn) {
     return (
@@ -1744,19 +1781,25 @@ function InstallPage(props: {
               <KV k="Panel URL" v={<span className="mono">{panelBase}</span>} />
               <KV k="Mode" v={<span style={{ textTransform: "capitalize" }}>{installState.mode || "unknown"}</span>} />
               <KV k="Cluster" v={<span className="mono">{installState.cluster}</span>} />
+              <KV k="DST update" v={!updates ? <span className="muted">Not checked</span> : !updates.steamCmdAvailable ? <Badge tone="warn">SteamCMD missing</Badge> : updates.updateAvailable ? <Badge tone="warn">Update available{updates.latestBuildId ? ` · ${updates.latestBuildId}` : ""}</Badge> : <Badge tone="ok">Up to date</Badge>} />
             </div>
             <div className="row wrap mt14">
               <button type="button" className="btn primary" disabled={locked} onClick={onUpdatePanel}>
                 {busy === "updatePanel" ? <span className="spinner" /> : <Icon name="refresh" />} Update Panel
               </button>
-              <button type="button" className="btn ghost" disabled={locked} onClick={onUpdateServer}>
-                {busy === "updateServer" ? <span className="spinner" /> : <Icon name="download" />} Update DST Server
+              <button type="button" className="btn ghost" disabled={locked || !canCheckUpdates} onClick={onCheckUpdates} title={canCheckUpdates ? "Query SteamCMD for the latest DST build" : "Sign in to the panel on Server health first"}>
+                {busy === "checkUpdates" ? <span className="spinner" /> : <Icon name="refresh" />} Check updates
               </button>
+              {updates?.updateAvailable && (
+                <button type="button" className="btn warn" disabled={locked} onClick={onUpdateServer}>
+                  {busy === "updateServer" ? <span className="spinner" /> : <Icon name="download" />} Update DST Server
+                </button>
+              )}
               <button type="button" className="btn ghost" onClick={onOpenServer}><Icon name="gauge" /> Server health</button>
               <button type="button" className="btn ghost" onClick={onOpenPanel} disabled={!panelBase}><Icon name="globe" /> Open web panel</button>
               <button type="button" className="btn ghost" onClick={onRefreshState} disabled={locked}><Icon name="refresh" /> Re-check</button>
             </div>
-            <div className="hint">Update Panel uploads only the fresh panel binary and scripts. Update DST Server asks SteamCMD to update app 343050.</div>
+            <div className="hint">Check updates queries SteamCMD first. Update DST Server appears only when a newer app 343050 build exists; Update Panel uploads the fresh panel binary and scripts.</div>
           </div>
           <div className="stack">
             <div className="card">
@@ -1913,12 +1956,14 @@ function InstallPage(props: {
               <button type="button" className="btn ghost" disabled={locked} onClick={onUpdatePanel}>
                 {busy === "updatePanel" ? <span className="spinner" /> : <Icon name="refresh" />} Update Panel
               </button>
-              <button type="button" className="btn ghost" disabled={locked} onClick={onUpdateServer}>
-                {busy === "updateServer" ? <span className="spinner" /> : <Icon name="download" />} Update DST Server
-              </button>
+              {updates?.updateAvailable && (
+                <button type="button" className="btn warn" disabled={locked} onClick={onUpdateServer}>
+                  {busy === "updateServer" ? <span className="spinner" /> : <Icon name="download" />} Update DST Server
+                </button>
+              )}
               <button type="button" className="btn ghost" onClick={onOpenServer}><Icon name="gauge" /> Server health</button>
             </div>
-            <div className="hint">First install downloads DST (~3 GB) via SteamCMD; later updates replace only the panel and scripts.</div>
+            <div className="hint">First install downloads DST (~3 GB) via SteamCMD; later updates replace only the panel and scripts. Update DST Server appears only when a newer build exists.</div>
           </div>
         </div>
 
@@ -2045,9 +2090,10 @@ function ServerPage(props: {
   onOpenPanel: () => void;
   onUpdatePanel: () => void;
   onUpdateServer: () => void;
+  onCheckUpdates: () => void;
   onGoConnect: () => void;
 }) {
-  const { conn, panelBase, panelAuth, panelUsername, panelPass, setPanelPass, onSignIn, busy, masterActive, cavesActive, cavesEnabled, mode, cluster, modsEnabled, modsTotal, ports, metrics, memTotal, memUsed, diskTotal, diskUsed, cpuPct, loadText, panelVersion, dstVersion, updates, masterPid, cavesPid, lastLog, error, onAction, onRefresh, onOpenPanel, onUpdatePanel, onUpdateServer, onGoConnect } = props;
+  const { conn, panelBase, panelAuth, panelUsername, panelPass, setPanelPass, onSignIn, busy, masterActive, cavesActive, cavesEnabled, mode, cluster, modsEnabled, modsTotal, ports, metrics, memTotal, memUsed, diskTotal, diskUsed, cpuPct, loadText, panelVersion, dstVersion, updates, masterPid, cavesPid, lastLog, error, onAction, onRefresh, onOpenPanel, onUpdatePanel, onUpdateServer, onCheckUpdates, onGoConnect } = props;
   const locked = busy !== "";
   if (!conn) {
     return (
@@ -2117,14 +2163,20 @@ function ServerPage(props: {
               <h2>Updates</h2>
               <div className="sub">Panel payload updates come from this app; DST updates use SteamCMD.</div>
             </div>
-            <Badge tone={updates?.updateAvailable ? "warn" : "ok"} dot>{updates?.updateAvailable ? "Update available" : "Up to date"}</Badge>
+            <Badge tone={!updates ? "info" : !updates.steamCmdAvailable ? "warn" : updates.updateAvailable ? "warn" : "ok"} dot>{!updates ? "Not checked" : !updates.steamCmdAvailable ? "Unavailable" : updates.updateAvailable ? "Update available" : "Up to date"}</Badge>
           </div>
           <KV k="Panel component" v={<span>v{panelVersion} <span className="muted">· bundled payload</span></span>} />
           <KV k="DST dedicated server" v={<span className="mono">{updates?.installedBuildId ? `build ${updates.installedBuildId}` : dstVersion || "unknown"}</span>} />
-          <KV k="SteamCMD on VPS" v={updates ? (updates.steamCmdAvailable ? "available" : "missing") : "checked after panel sign-in"} />
+          <KV k="Latest DST build" v={<span className="mono">{updates?.latestBuildId ?? (updates ? "unknown" : "not checked")}</span>} />
+          <KV k="SteamCMD on VPS" v={updates ? (updates.steamCmdAvailable ? "available" : "missing") : "not checked"} />
           <div className="row mt14 wrap">
             <button type="button" className="btn primary" disabled={locked} onClick={onUpdatePanel}><Icon name="refresh" /> Update panel</button>
-            <button type="button" className="btn ghost" disabled={locked} onClick={onUpdateServer}><Icon name="download" /> Update DST server</button>
+            <button type="button" className="btn ghost" disabled={locked || !panelAuth} onClick={onCheckUpdates} title={panelAuth ? "Query SteamCMD for the latest DST build" : "Sign in to the panel first"}>
+              {busy === "checkUpdates" ? <span className="spinner" /> : <Icon name="refresh" />} Check updates
+            </button>
+            {updates?.updateAvailable && (
+              <button type="button" className="btn warn" disabled={locked} onClick={onUpdateServer}><Icon name="download" /> Update DST server</button>
+            )}
           </div>
         </div>
       </div>

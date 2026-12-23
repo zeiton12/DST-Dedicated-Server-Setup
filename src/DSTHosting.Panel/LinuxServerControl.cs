@@ -294,7 +294,7 @@ public sealed class LinuxServerControl : ServerControlBase
         }
     }
 
-    public override async Task<UpdateInfo> GetUpdateInfoAsync(CancellationToken ct = default)
+    public override async Task<UpdateInfo> GetUpdateInfoAsync(bool force = false, CancellationToken ct = default)
     {
         var installedVersion = ReadDstVersion();
         var installedBuild = ReadInstalledBuildId();
@@ -310,24 +310,26 @@ public sealed class LinuxServerControl : ServerControlBase
             await UpdateInfoLock.WaitAsync(ct).ConfigureAwait(false);
             try
             {
-                if (_latestBuildId == null || DateTimeOffset.UtcNow - _latestCheckAt > TimeSpan.FromMinutes(10))
+                var cacheExpired = _latestCheckAt == DateTimeOffset.MinValue ||
+                    DateTimeOffset.UtcNow - _latestCheckAt > TimeSpan.FromMinutes(10);
+                if (force || cacheExpired)
                 {
                     var result = await ProcessRunner.RunAsync(Opt.SteamCmdPath,
                         new[] { "+app_info_update", "1", "+app_info_print", "343050", "+quit" },
                         timeoutSeconds: 60, ct: ct).ConfigureAwait(false);
                     var m = Regex.Match(result.StdOut, @"""buildid""\s+""(\d+)""");
+                    _latestCheckAt = DateTimeOffset.UtcNow;
                     if (m.Success)
                     {
                         _latestBuildId = m.Groups[1].Value;
-                        _latestCheckAt = DateTimeOffset.UtcNow;
-                    }
-                    else if (result.ExitCode == 127)
-                    {
-                        notes = "steamcmd was not found on the VPS; server updates are unavailable.";
                     }
                     else
                     {
-                        notes = "Could not query Steam for the latest build id.";
+                        // Do not keep serving a stale "update available" result after a failed real check.
+                        _latestBuildId = null;
+                        notes = result.ExitCode == 127
+                            ? "steamcmd was not found on the VPS; server updates are unavailable."
+                            : "Could not query Steam for the latest build id.";
                     }
                 }
                 latest = _latestBuildId;
