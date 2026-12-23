@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DST Hosting · UI Mockups</title>
+<style>
+  :root{--bg:#05080e;--panel:#0c1320;--border:#1d2b42;--text:#e8f0fb;--muted:#7f94b1;--cyan:#39d0ff;--violet:#8b5cf6}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;overflow:hidden}
+  header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--border);background:#080d16}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:650}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#39d0ff,#8b5cf6);display:grid;place-items:center;color:#04111d;font-weight:800}
+  .sub{color:var(--muted);font-weight:450;font-size:12px;margin-left:8px}
+  .actions{display:flex;gap:10px;align-items:center}
+  a.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;color:#cfe2f5;text-decoration:none;font-size:12px;background:#111c2e}
+  a.btn:hover{border-color:rgba(57,208,255,.5);color:#fff}
+  .layout{display:flex;height:calc(100vh - 56px)}
+  aside{width:252px;flex:none;overflow:auto;background:linear-gradient(180deg,#0a1120,#070c15);border-right:1px solid var(--border);padding:14px 10px 20px}
+  .group{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5c7392;font-weight:650;padding:14px 10px 6px}
+  .nav{display:flex;flex-direction:column;gap:3px}
+  .nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;border:1px solid transparent;color:#9eb2cf;font-size:12.5px;font-weight:500;line-height:1.2}
+  .nav button:hover{color:#e8f4ff;background:rgba(57,208,255,.06)}
+  .nav button.active{background:linear-gradient(90deg,rgba(57,208,255,.16),rgba(139,92,246,.08));border-color:rgba(57,208,255,.26);color:#f0f9ff}
+  .nav .idx{width:22px;height:22px;border-radius:6px;background:#111f33;color:#7c96b6;font-size:10px;display:grid;place-items:center;flex:none;font-weight:650}
+  .nav button.active .idx{background:rgba(57,208,255,.2);color:#8ce6ff}
+  main{flex:1;min-width:0;overflow:auto;padding:18px 20px 26px;background:radial-gradient(900px 420px at 90% 0%,rgba(57,208,255,.07),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(139,92,246,.08),transparent 60%)}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;color:var(--muted);font-size:12px}
+  .meta b{color:#dbeafc;font-weight:600;font-size:13px}
+  .frame-wrap{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1px solid #243650;box-shadow:0 24px 70px rgba(0,0,0,.5);background:#05080e}
+  iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:top left;background:#05080e}
+  .hint{margin-top:10px;color:#5f7796;font-size:11.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">⛺</div>
+    <div>DST Hosting <span class="sub">UI Mockups · Admin app / Player app / Web panel</span></div>
+  </div>
+  <div class="actions">
+    <a class="btn" id="openPng" href="screenshots/admin-connect.png" target="_blank">Open PNG ↗</a>
+    <a class="btn" id="openHtml" href="html/admin-connect.html" target="_blank">Open HTML full size ↗</a>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="group">Admin App</div>
+    <div class="nav" data-group="admin">
+      <button class="active" data-title="Admin · Connect to VPS" data-src="html/admin-connect.html" data-png="screenshots/admin-connect.png"><span class="idx">1</span>Connect to VPS</button>
+      <button data-title="Admin · Install & Prepare VPS" data-src="html/admin-install.html" data-png="screenshots/admin-install.png"><span class="idx">2</span>Install &amp; Prepare VPS</button>
+      <button data-title="Admin · Server overview" data-src="html/admin-dashboard.html" data-png="screenshots/admin-dashboard.png"><span class="idx">3</span>Server overview</button>
+      <button data-title="Admin · Saves & backups" data-src="html/admin-saves.html" data-png="screenshots/admin-saves.png"><span class="idx">4</span>Saves &amp; backups</button>
+    </div>
+    <div class="group">Player App</div>
+    <div class="nav" data-group="player">
+      <button data-title="Player · Login" data-src="html/player-login.html" data-png="screenshots/player-login.png"><span class="idx">1</span>Login</button>
+      <button data-title="Player · Create account" data-src="html/player-register.html" data-png="screenshots/player-register.png"><span class="idx">2</span>Create account</button>
+      <button data-title="Player · Pending admin approval" data-src="html/player-pending.html" data-png="screenshots/player-pending.png"><span class="idx">3</span>Pending approval</button>
+      <button data-title="Player · Home" data-src="html/player-home.html" data-png="screenshots/player-home.png"><span class="idx">4</span>Home</button>
+      <button data-title="Player · Mods sync" data-src="html/player-mods.html" data-png="screenshots/player-mods.png"><span class="idx">5</span>Mods sync</button>
+      <button data-title="Player · WireGuard tunnel" data-src="html/player-tunnel.html" data-png="screenshots/player-tunnel.png"><span class="idx">6</span>WireGuard tunnel</button>
+      <button data-title="Player · Account" data-src="html/player-account.html" data-png="screenshots/player-account.png"><span class="idx">7</span>Account</button>
+    </div>
+    <div class="group">Web Panel</div>
+    <div class="nav" data-group="panel">
+      <button data-title="Panel · Login" data-src="html/panel-login.html" data-png="screenshots/panel-login.png"><span class="idx">1</span>Login</button>
+      <button data-title="Panel · Dashboard" data-src="html/panel-dashboard.html" data-png="screenshots/panel-dashboard.png"><span class="idx">2</span>Dashboard</button>
+      <button data-title="Panel · Users & approvals" data-src="html/panel-users.html" data-png="screenshots/panel-users.png"><span class="idx">3</span>Users &amp; approvals</button>
+      <button data-title="Panel · WireGuard peers" data-src="html/panel-wireguard.html" data-png="screenshots/panel-wireguard.png"><span class="idx">4</span>WireGuard peers</button>
+      <button data-title="Panel · Mods" data-src="html/panel-mods.html" data-png="screenshots/panel-mods.png"><span class="idx">5</span>Mods</button>
+      <button data-title="Panel · World & settings" data-src="html/panel-world.html" data-png="screenshots/panel-world.png"><span class="idx">6</span>World</button>
+      <button data-title="Panel · Config editor" data-src="html/panel-config.html" data-png="screenshots/panel-config.png"><span class="idx">7</span>Config editor</button>
+      <button data-title="Panel · Console & logs" data-src="html/panel-console.html" data-png="screenshots/panel-console.png"><span class="idx">8</span>Console &amp; logs</button>
+      <button data-title="Panel · Backups" data-src="html/panel-backups.html" data-png="screenshots/panel-backups.png"><span class="idx">9</span>Backups</button>
+      <button data-title="Panel · Public mods page" data-src="html/panel-public.html" data-png="screenshots/panel-public.png"><span class="idx">10</span>Public page</button>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="meta"><b id="title">Admin · Connect to VPS</b><span id="counter">Screen 1 of 21</span></div>
+    <div class="frame-wrap" id="wrap"><iframe id="viewer" src="html/admin-connect.html"></iframe></div>
+    <div class="hint">Use the sidebar to switch screens. “Open HTML full size” shows the screen at its native 1280×800 size.</div>
+  </main>
+</div>
+<script>
+  const viewer = document.getElementById('viewer');
+  const wrap = document.getElementById('wrap');
+  const title = document.getElementById('title');
+  const openHtml = document.getElementById('openHtml');
+  const openPng = document.getElementById('openPng');
+  const counter = document.getElementById('counter');
+  const buttons = [...document.querySelectorAll('.nav button')];
+  function fit(){
+    const w = wrap.clientWidth;
+    const s = Math.min(1, w / 1280);
+    viewer.style.transform = `scale(${s})`;
+    wrap.style.height = (800 * s) + 'px';
+  }
+  buttons.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      buttons.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      viewer.src = b.dataset.src;
+      title.textContent = b.dataset.title;
+      openHtml.href = b.dataset.src;
+      openPng.href = b.dataset.png;
+      counter.textContent = `Screen ${i + 1} of ${buttons.length}`;
+      document.getElementById('main').scrollTop = 0;
+    });
+  });
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,8949 @@
+{
+  "cluster": [
+    {
+      "key": "cluster_name",
+      "label": "Server Name",
+      "group": "Server",
+      "type": "text",
+      "default": "DST Hosting Server"
+    },
+    {
+      "key": "cluster_description",
+      "label": "Description",
+      "group": "Server",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "visibility",
+      "label": "Visibility",
+      "group": "Server",
+      "type": "select",
+      "default": "public",
+      "choices": [
+        {
+          "value": "public",
+          "label": "Public"
+        },
+        {
+          "value": "friends_only",
+          "label": "Friends Only"
+        },
+        {
+          "value": "local_only",
+          "label": "Local Only"
+        },
+        {
+          "value": "steam_group",
+          "label": "Steam Group"
+        }
+      ]
+    },
+    {
+      "key": "clan_id",
+      "label": "Steam Group ID (optional)",
+      "group": "Server",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "game_mode",
+      "label": "Game Mode",
+      "group": "Gameplay",
+      "type": "select",
+      "default": "survival",
+      "choices": [
+        {
+          "value": "survival",
+          "label": "Survival"
+        },
+        {
+          "value": "endless",
+          "label": "Endless"
+        },
+        {
+          "value": "wilderness",
+          "label": "Wilderness"
+        },
+        {
+          "value": "relaxed",
+          "label": "Relaxed"
+        }
+      ]
+    },
+    {
+      "key": "pvp",
+      "label": "PvP",
+      "group": "Gameplay",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "key": "max_players",
+      "label": "Players",
+      "group": "Gameplay",
+      "type": "number",
+      "default": "6"
+    },
+    {
+      "key": "pause_when_empty",
+      "label": "Pause When Empty",
+      "group": "Gameplay",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "key": "vote_enabled",
+      "label": "Kick Voting",
+      "group": "Gameplay",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "key": "cluster_password",
+      "label": "Password",
+      "group": "Access",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "whitelist_slots",
+      "label": "Whitelist Slots",
+      "group": "Access",
+      "type": "number",
+      "default": "0"
+    },
+    {
+      "key": "cluster_language",
+      "label": "Language",
+      "group": "Access",
+      "type": "select",
+      "default": "en",
+      "choices": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "zh",
+          "label": "Chinese"
+        },
+        {
+          "value": "ru",
+          "label": "Russian"
+        },
+        {
+          "value": "de",
+          "label": "German"
+        },
+        {
+          "value": "fr",
+          "label": "French"
+        },
+        {
+          "value": "es",
+          "label": "Spanish"
+        },
+        {
+          "value": "pt",
+          "label": "Portuguese"
+        },
+        {
+          "value": "it",
+          "label": "Italian"
+        },
+        {
+          "value": "pl",
+          "label": "Polish"
+        },
+        {
+          "value": "ko",
+          "label": "Korean"
+        },
+        {
+          "value": "ja",
+          "label": "Japanese"
+        }
+      ]
+    },
+    {
+      "key": "tick_rate",
+      "label": "Tick Rate",
+      "group": "Advanced",
+      "type": "number",
+      "default": "15"
+    },
+    {
+      "key": "max_snapshots",
+      "label": "Max Snapshots",
+      "group": "Advanced",
+      "type": "number",
+      "default": "5"
+    },
+    {
+      "key": "autosaver_enabled",
+      "label": "Autosaver",
+      "group": "Advanced",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "key": "console_enabled",
+      "label": "Console Enabled",
+      "group": "Advanced",
+      "type": "bool",
+      "default": "true"
+    }
+  ],
+  "world": [
+    {
+      "key": "season_start",
+      "label": "Starting Season",
+      "group": "Global",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Autumn"
+        },
+        {
+          "value": "winter",
+          "label": "Winter"
+        },
+        {
+          "value": "spring",
+          "label": "Spring"
+        },
+        {
+          "value": "summer",
+          "label": "Summer"
+        },
+        {
+          "value": "autumn|spring",
+          "label": "Autumn or Spring"
+        },
+        {
+          "value": "winter|summer",
+          "label": "Winter or Summer"
+        },
+        {
+          "value": "autumn|winter|spring|summer",
+          "label": "Random"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "task_set",
+      "label": "Biomes",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "classic",
+          "label": "Classic"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "start_location",
+      "label": "Spawn Area",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "plus",
+          "label": "Plus"
+        },
+        {
+          "value": "darkness",
+          "label": "Lights Out"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "world_size",
+      "label": "World Size",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "huge",
+          "label": "Huge"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "branching",
+      "label": "Branches",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "Never"
+        },
+        {
+          "value": "least",
+          "label": "Least"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "most",
+          "label": "Most"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "loop",
+      "label": "Loops",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "Never"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "roads",
+      "label": "Roads",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "touchstone",
+      "label": "Touch Stones",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "boons",
+      "label": "Failed Survivors",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "cavelight",
+      "label": "Sinkhole Lights",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "prefabswaps_start",
+      "label": "Starting Resource Variety",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "highly random",
+          "label": "Highly Random"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "moon_fissure",
+      "label": "Celestial Fissures",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "terrariumchest",
+      "label": "Terrarium",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "stageplays",
+      "label": "Stage Plays",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "junkyard",
+      "label": "Junk Yard",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "balatro",
+      "label": "JIMBO",
+      "group": "World",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "flowers",
+      "label": "Flowers, Evil Flowers",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "grass",
+      "label": "Grass",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "sapling",
+      "label": "Saplings",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "marshbush",
+      "label": "Spiky Bushes",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "tumbleweed",
+      "label": "Tumbleweeds",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "reeds",
+      "label": "Reeds",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "trees",
+      "label": "Trees (All)",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "flint",
+      "label": "Flint",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "rock",
+      "label": "Boulders",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "rock_ice",
+      "label": "Mini Glaciers",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "meteorspawner",
+      "label": "Meteor Fields",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "mushtree",
+      "label": "Mushroom Trees",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "fern",
+      "label": "Cave Ferns",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "flower_cave",
+      "label": "Light Flowers",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "wormlights",
+      "label": "Glow Berries",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "tree_rock",
+      "label": "Boulderboughs",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "berrybush",
+      "label": "Berry Bushes",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "carrot",
+      "label": "Carrots",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "mushroom",
+      "label": "Mushrooms",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "cactus",
+      "label": "Cacti",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "banana",
+      "label": "Bananas",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "lichen",
+      "label": "Lichen",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "moon_tree",
+      "label": "Lune Trees",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "moon_sapling",
+      "label": "Lunar Saplings",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "moon_berrybush",
+      "label": "Stone Fruit Bushes",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "moon_rock",
+      "label": "Lunar Rocks",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "moon_hotspring",
+      "label": "Hot Springs",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "moon_starfish",
+      "label": "Anenemies",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "moon_bullkelp",
+      "label": "Beached Bull Kelp",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "ponds",
+      "label": "Ponds",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "cave_ponds",
+      "label": "Ponds",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "ocean_bullkelp",
+      "label": "Bull Kelp",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "ocean_seastack",
+      "label": "Sea Stacks",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "ocean_default",
+      "choices": [
+        {
+          "value": "ocean_never",
+          "label": "None"
+        },
+        {
+          "value": "ocean_rare",
+          "label": "Little"
+        },
+        {
+          "value": "ocean_uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "ocean_default",
+          "label": "Default"
+        },
+        {
+          "value": "ocean_often",
+          "label": "More"
+        },
+        {
+          "value": "ocean_mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "ocean_always",
+          "label": "Tons"
+        },
+        {
+          "value": "ocean_insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "palmconetree",
+      "label": "Palmcone Tree",
+      "group": "Resources",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "rabbits",
+      "label": "Rabbit Holes",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "moles",
+      "label": "Mole Burrows",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "buzzard",
+      "label": "Buzzards",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "catcoon",
+      "label": "Hollow Stump",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "pigs",
+      "label": "Pig Houses",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "lightninggoat",
+      "label": "Volt Goats",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "beefalo",
+      "label": "Beefalos",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "bees",
+      "label": "Bee Hives",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "slurper",
+      "label": "Slurpers",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "bunnymen",
+      "label": "Rabbit Hutches",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "slurtles",
+      "label": "Slurtle Mounds",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "rocky",
+      "label": "Rock Lobsters",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "monkey",
+      "label": "Splumonkey Pods",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "moon_carrot",
+      "label": "Carrats",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "moon_fruitdragon",
+      "label": "Saladmander",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "ocean_shoal",
+      "label": "Shoals",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "ocean_wobsterden",
+      "label": "Wobster Mounds",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "ocean_otterdens",
+      "label": "Marotter Dens",
+      "group": "Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "spiders",
+      "label": "Spider Dens",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "cave_spiders",
+      "label": "Spilagmites",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "houndmound",
+      "label": "Hound Mounds",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "merm",
+      "label": "Leaky Shack",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "tentacles",
+      "label": "Tentacles",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "chess",
+      "label": "Clockworks",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "walrus",
+      "label": "MacTusk Camps",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "bats",
+      "label": "Bats",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "fissure",
+      "label": "Nightmare Fissures",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "worms",
+      "label": "Cave Worms",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "moon_spiders",
+      "label": "Shattered Spider Holes",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "ocean_waterplant",
+      "label": "Sea Weeds",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "ocean_default",
+      "choices": [
+        {
+          "value": "ocean_never",
+          "label": "None"
+        },
+        {
+          "value": "ocean_rare",
+          "label": "Little"
+        },
+        {
+          "value": "ocean_uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "ocean_default",
+          "label": "Default"
+        },
+        {
+          "value": "ocean_often",
+          "label": "More"
+        },
+        {
+          "value": "ocean_mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "ocean_always",
+          "label": "Tons"
+        },
+        {
+          "value": "ocean_insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "angrybees",
+      "label": "Killer Bee Hives",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "tallbirds",
+      "label": "Tallbirds",
+      "group": "Hostile Creatures and Spawners",
+      "category": "worldgen",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "uncommon",
+          "label": "Less"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "mostly",
+          "label": "Lots"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        },
+        {
+          "value": "insane",
+          "label": "Insane"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "specialevent",
+      "label": "Events",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Auto"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "autumn",
+      "label": "Autumn",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "noseason",
+          "label": "None"
+        },
+        {
+          "value": "veryshortseason",
+          "label": "Very Short"
+        },
+        {
+          "value": "shortseason",
+          "label": "Short"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "longseason",
+          "label": "Long"
+        },
+        {
+          "value": "verylongseason",
+          "label": "Very Long"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "winter",
+      "label": "Winter",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "noseason",
+          "label": "None"
+        },
+        {
+          "value": "veryshortseason",
+          "label": "Very Short"
+        },
+        {
+          "value": "shortseason",
+          "label": "Short"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "longseason",
+          "label": "Long"
+        },
+        {
+          "value": "verylongseason",
+          "label": "Very Long"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "spring",
+      "label": "Spring",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "noseason",
+          "label": "None"
+        },
+        {
+          "value": "veryshortseason",
+          "label": "Very Short"
+        },
+        {
+          "value": "shortseason",
+          "label": "Short"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "longseason",
+          "label": "Long"
+        },
+        {
+          "value": "verylongseason",
+          "label": "Very Long"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "summer",
+      "label": "Summer",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "noseason",
+          "label": "None"
+        },
+        {
+          "value": "veryshortseason",
+          "label": "Very Short"
+        },
+        {
+          "value": "shortseason",
+          "label": "Short"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "longseason",
+          "label": "Long"
+        },
+        {
+          "value": "verylongseason",
+          "label": "Very Long"
+        },
+        {
+          "value": "random",
+          "label": "Random"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "day",
+      "label": "Day Type",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "longday",
+          "label": "Long Day"
+        },
+        {
+          "value": "longdusk",
+          "label": "Long Dusk"
+        },
+        {
+          "value": "longnight",
+          "label": "Long Night"
+        },
+        {
+          "value": "noday",
+          "label": "No Day"
+        },
+        {
+          "value": "nodusk",
+          "label": "No Dusk"
+        },
+        {
+          "value": "nonight",
+          "label": "No Night"
+        },
+        {
+          "value": "onlyday",
+          "label": "Only Day"
+        },
+        {
+          "value": "onlydusk",
+          "label": "Only Dusk"
+        },
+        {
+          "value": "onlynight",
+          "label": "Only Night"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "spawnmode",
+      "label": "Spawn Mode",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "fixed",
+      "choices": [
+        {
+          "value": "fixed",
+          "label": "Florid Postern"
+        },
+        {
+          "value": "scatter",
+          "label": "Random"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "ghostenabled",
+      "label": "Survivor Death",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "always",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Change Survivor"
+        },
+        {
+          "value": "always",
+          "label": "Become a Ghost"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "portalresurection",
+      "label": "Revive At Florid Postern",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "always",
+          "label": "Enabled"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "ghostsanitydrain",
+      "label": "Ghost Sanity Drain",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "always",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "always",
+          "label": "Enabled"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "resettime",
+      "label": "Death Reset Timer",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "always",
+          "label": "Instant"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "beefaloheat",
+      "label": "Beefalo Mating Frequency",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "krampus",
+      "label": "Krampii",
+      "group": "Global",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 0
+    },
+    {
+      "key": "crow_carnival",
+      "label": "Midsummer Cawnival",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "hallowed_nights",
+      "label": "Hallowed Nights",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "winters_feast",
+      "label": "Winter's Feast",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_gobbler",
+      "label": "Year of the Gobbler",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_varg",
+      "label": "Year of the Varg",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_pig",
+      "label": "Year of the Pig King",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_carrat",
+      "label": "Year of the Carrat",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_beefalo",
+      "label": "Year of the Beefalo",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_catcoon",
+      "label": "Year of the Catcoon",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_bunnyman",
+      "label": "Year of the Bunnyman",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_dragonfly",
+      "label": "Year of the Dragonfly",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_snake",
+      "label": "Year of the Depths Worm",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "year_of_the_knight",
+      "label": "Year of the Clockwork Knight",
+      "group": "Events",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "enabled",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 1
+    },
+    {
+      "key": "extrastartingitems",
+      "label": "Extra Starting Resources",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "0",
+          "label": "Always"
+        },
+        {
+          "value": "5",
+          "label": "After Day 5"
+        },
+        {
+          "value": "default",
+          "label": "After Day 10"
+        },
+        {
+          "value": "15",
+          "label": "After Day 15"
+        },
+        {
+          "value": "20",
+          "label": "After Day 20"
+        },
+        {
+          "value": "none",
+          "label": "Never"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "seasonalstartingitems",
+      "label": "Seasonal Starting Items",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "spawnprotection",
+      "label": "Griefer Spawn Protection",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Auto Detect"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "dropeverythingondespawn",
+      "label": "Drop Items on Disconnect",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "always",
+          "label": "Everything"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "healthpenalty",
+      "label": "Max Health Penalty",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "always",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "always",
+          "label": "Enabled"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "temperaturedamage",
+      "label": "Temperature Damage",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "nonlethal",
+          "label": "Nonlethal"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "hunger",
+      "label": "Hunger Damage",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "nonlethal",
+          "label": "Nonlethal"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "darkness",
+      "label": "Darkness Damage",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "nonlethal",
+          "label": "Nonlethal"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "shadowcreatures",
+      "label": "Sanity Monsters",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "brightmarecreatures",
+      "label": "Enlightenment Monsters",
+      "group": "Survivors",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 2
+    },
+    {
+      "key": "hounds",
+      "label": "Hound Attacks",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "winterhounds",
+      "label": "Ice Hound Waves",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "summerhounds",
+      "label": "Fire Hound Waves",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "lightning",
+      "label": "Lightning",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "frograin",
+      "label": "Frog Rain",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "wildfires",
+      "label": "Wildfires",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "petrification",
+      "label": "Forest Petrification",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "few",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "many",
+          "label": "Fast"
+        },
+        {
+          "value": "max",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "meteorshowers",
+      "label": "Meteor Frequency",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "hunt",
+      "label": "Hunts",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "alternatehunt",
+      "label": "Hunt Surprises",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "wanderingtrader_enabled",
+      "label": "Wandering Trader",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "always",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "always",
+          "label": "Enabled"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "rifts_enabled",
+      "label": "Wild Rifts",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Auto Detect"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "rifts_frequency",
+      "label": "Wild Rift Frequency",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "lunarhail_frequency",
+      "label": "Lunar Hail",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "lunarthrall_plants",
+      "label": "Deadly Brightshade Waves",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "weather",
+      "label": "Rain",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "wormattacks",
+      "label": "Cave Worm Attacks",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "wormattacks_boss",
+      "label": "Great Worm",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "Never"
+        },
+        {
+          "value": "rare",
+          "label": "Rare"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "Often"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "earthquakes",
+      "label": "Earthquakes",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "atriumgate",
+      "label": "Ancient Gateway",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "rifts_enabled_cave",
+      "label": "Wild Rifts",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Auto Detect"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "rifts_frequency_cave",
+      "label": "Wild Rift Frequency",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "acidrain_enabled",
+      "label": "Acid Rain",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "always",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "always",
+          "label": "Enabled"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "ink_blights",
+      "label": "Ink Blight Events",
+      "group": "World",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 3
+    },
+    {
+      "key": "regrowth",
+      "label": "Regrowth Multiplier",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "evergreen_regrowth",
+      "label": "Evergreens",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "deciduoustree_regrowth",
+      "label": "Birchnut Trees",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "twiggytrees_regrowth",
+      "label": "Twiggy Trees",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "moon_tree_regrowth",
+      "label": "Lune Trees",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "flowers_regrowth",
+      "label": "Flowers",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "carrots_regrowth",
+      "label": "Carrots",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "reeds_regrowth",
+      "label": "Reeds",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "cactus_regrowth",
+      "label": "Cacti",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "saltstack_regrowth",
+      "label": "Salt Formations",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "palmconetree_regrowth",
+      "label": "Palmcone Tree",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "flower_cave_regrowth",
+      "label": "Light Flower",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "lightflier_flower_regrowth",
+      "label": "Lightbug Flower",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "mushtree_regrowth",
+      "label": "Mushroom Trees",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "mushtree_moon_regrowth",
+      "label": "Lunar Mushtrees",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "tree_rock_regrowth",
+      "label": "Boulderboughs",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "veryslow",
+          "label": "Very Slow"
+        },
+        {
+          "value": "slow",
+          "label": "Slow"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "fast",
+          "label": "Fast"
+        },
+        {
+          "value": "veryfast",
+          "label": "Very Fast"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "basicresource_regrowth",
+      "label": "Basic Resources",
+      "group": "Resource Regrowth",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "none",
+      "choices": [
+        {
+          "value": "none",
+          "label": "Disabled"
+        },
+        {
+          "value": "always",
+          "label": "Enabled"
+        }
+      ],
+      "help": null,
+      "group_order": 4
+    },
+    {
+      "key": "butterfly",
+      "label": "Butterflies",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "birds",
+      "label": "Birds",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "perd",
+      "label": "Gobblers",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "penguins",
+      "label": "Pengulls",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "bees_setting",
+      "label": "Bees",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "catcoons",
+      "label": "Catcoons",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "wobsters",
+      "label": "Wobsters",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "gnarwail",
+      "label": "Gnarwails",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "fishschools",
+      "label": "Schools of Fish",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "otters_setting",
+      "label": "Marotters",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "lightninggoat_setting",
+      "label": "Volt Goats",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "buzzard_setting",
+      "label": "Buzzards",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "pigs_setting",
+      "label": "Pigs",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "bunnymen_setting",
+      "label": "Bunnymen",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "moles_setting",
+      "label": "Moles",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "grassgekkos",
+      "label": "Grass Gekko Morphing",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "slurtles_setting",
+      "label": "Slurtles",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "snurtles",
+      "label": "Snurtles",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "rocky_setting",
+      "label": "Rock Lobsters",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "monkey_setting",
+      "label": "Splumonkeys",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "dustmoths",
+      "label": "Dust Moths",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "lightfliers",
+      "label": "Bulbous Lightbugs",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "mushgnome",
+      "label": "Mush Gnomes",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "shadowthrall_centipede",
+      "label": "Mega Blight",
+      "group": "Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 5
+    },
+    {
+      "key": "lureplants",
+      "label": "Lureplants",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "hound_mounds",
+      "label": "Hounds",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "mosquitos",
+      "label": "Mosquitos",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "sharks",
+      "label": "Sharks",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "squid",
+      "label": "Skittersquids",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "wasps",
+      "label": "Killer Bees",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "frogs",
+      "label": "Frogs",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "walrus_setting",
+      "label": "MacTusk",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "cookiecutters",
+      "label": "Cookie Cutters",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "pirateraids",
+      "label": "Moon Quay Pirates",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "merms",
+      "label": "Merms",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "spiders_setting",
+      "label": "Spiders",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "spider_warriors",
+      "label": "Spider Warriors",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "bats_setting",
+      "label": "Bats",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "ghosts",
+      "label": "Ghosts",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "bat_boss",
+      "label": "Hound Batilisks",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "rocky_boss",
+      "label": "Rock Masters",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "nightmarecreatures",
+      "label": "Ruins Nightmares",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "spider_hider",
+      "label": "Cave Spiders",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "spider_spitter",
+      "label": "Spitter Spiders",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "spider_dropper",
+      "label": "Dangling Depth Dwellers",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "molebats",
+      "label": "Naked Mole Bats",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "itemmimics",
+      "label": "Mimicreeps",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "chest_mimics",
+      "label": "Ornery Chests",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "cave_vent_mite",
+      "label": "Geothermites",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "shadowthrall_parasites",
+      "label": "Void Masques",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "gelblobs",
+      "label": "Ickers",
+      "group": "Hostile Creatures",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 6
+    },
+    {
+      "key": "liefs",
+      "label": "Treeguards",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "deciduousmonster",
+      "label": "Poison Birchnut Trees",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "bearger",
+      "label": "Bearger",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "deerclops",
+      "label": "Deerclops",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "goosemoose",
+      "label": "Meese/Geese",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "dragonfly",
+      "label": "Dragonfly",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "antliontribute",
+      "label": "Antlion Tribute",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "crabking",
+      "label": "Crabking",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "beequeen",
+      "label": "Bee Queen",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "toadstool",
+      "label": "Toadstool",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "malbatross",
+      "label": "Malbatross",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "fruitfly",
+      "label": "Lord of the Fruit Flies",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "klaus",
+      "label": "Klaus",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "spiderqueen",
+      "label": "Spider Queen",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "eyeofterror",
+      "label": "Eye of Terror",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "daywalker",
+      "label": "Nightmare Werepig",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "sharkboi",
+      "label": "Frostjaw",
+      "group": "Giants",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 7
+    },
+    {
+      "key": "mutated_hounds",
+      "label": "Horror Hounds",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "penguins_moon",
+      "label": "Permafrost Pengulls",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "moon_spider",
+      "label": "Shattered Spiders",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_birds",
+      "label": "Mutated Birds",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_merm",
+      "label": "Mutated Merms",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_spiderqueen",
+      "label": "Shattered Spider Holes",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest",
+        "cave"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_bird_gestalt",
+      "label": "Bright-Beaked Birds",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_buzzard_gestalt",
+      "label": "Crystal-Crested Buzzards",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_deerclops",
+      "label": "Crystal Deerclops",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_bearger",
+      "label": "Armored Bearger",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "mutated_warg",
+      "label": "Possessed Vargs",
+      "group": "Lunar Mutations",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        }
+      ],
+      "help": null,
+      "group_order": 8
+    },
+    {
+      "key": "portal_spawnrate",
+      "label": "Portal Activity",
+      "group": "Unnatural Portal Resources",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 9
+    },
+    {
+      "key": "bananabush_portalrate",
+      "label": "Banana Bushes",
+      "group": "Unnatural Portal Resources",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 9
+    },
+    {
+      "key": "lightcrab_portalrate",
+      "label": "Crustashines",
+      "group": "Unnatural Portal Resources",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 9
+    },
+    {
+      "key": "monkeytail_portalrate",
+      "label": "Monkeytails",
+      "group": "Unnatural Portal Resources",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 9
+    },
+    {
+      "key": "palmcone_seed_portalrate",
+      "label": "Palmcone Sprouts",
+      "group": "Unnatural Portal Resources",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 9
+    },
+    {
+      "key": "powder_monkey_portalrate",
+      "label": "Powder Monkeys",
+      "group": "Unnatural Portal Resources",
+      "category": "settings",
+      "worlds": [
+        "forest"
+      ],
+      "default": "default",
+      "choices": [
+        {
+          "value": "never",
+          "label": "None"
+        },
+        {
+          "value": "rare",
+          "label": "Little"
+        },
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "often",
+          "label": "More"
+        },
+        {
+          "value": "always",
+          "label": "Tons"
+        }
+      ],
+      "help": null,
+      "group_order": 9
+    }
+  ],
+  "presets": [
+    {
+      "id": "SURVIVAL_TOGETHER",
+      "name": "Survival"
+    },
+    {
+      "id": "SURVIVAL_TOGETHER_CLASSIC",
+      "name": "No Giants Here"
+    },
+    {
+      "id": "SURVIVAL_DEFAULT_PLUS",
+      "name": "Forest Plus"
+    },
+    {
+      "id": "COMPLETE_DARKNESS",
+      "name": "Lights Out"
+    },
+    {
+      "id": "TERRARIA",
+      "name": "Taste of Terraria"
+    },
+    {
+      "id": "DST_CAVE",
+      "name": "The Caves"
+    },
+    {
+      "id": "DST_CAVE_PLUS",
+      "name": "Caves Plus"
+    },
+    {
+      "id": "TERRARIA_CAVE",
+      "name": "Caves of Terraria"
+    }
+  ]
+}

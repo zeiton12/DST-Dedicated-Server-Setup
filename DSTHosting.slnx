@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DSTHosting.Core/DSTHosting.Core.csproj" />
+    <Project Path="src/DSTHosting.Panel/DSTHosting.Panel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DSTHosting.Tests/DSTHosting.Tests.csproj" />
+  </Folder>
+</Solution>

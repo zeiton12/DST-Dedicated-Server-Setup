@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DST Hosting Player — Mods mockup</title>
+<link rel="stylesheet" href="../apps/shared/ui.css" />
+<link rel="stylesheet" href="transfer-ui.css" />
+<style>
+  :root{--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-8:32px;--font-mono:Consolas,"Cascadia Code",monospace;--r-md:12px;--rule-strong:#2d4568;--ink-2:#9fb3d0;--t-sm:12px}
+  [hidden]{display:none!important}
+  #modDownloadTransfer{width:100%}
+  #modDownloadTransfer .transfer{border-radius:16px;padding:15px 15px 12px}
+  #modDownloadTransfer .transfer__actions .btn{min-height:32px;padding:0 11px;font-size:11.5px;font-family:inherit}
+  .mod-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(30,47,73,.62);border-radius:11px;background:rgba(13,22,37,.72)}
+  .mod-row.missing{border-color:rgba(255,180,84,.28);background:rgba(255,180,84,.035)}
+  .mod-row.downloading{border-color:rgba(57,208,255,.32);background:rgba(57,208,255,.04)}
+  .mod-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(139,92,246,.16);color:#c9b6ff;font-size:16px;flex:none;font-weight:700}
+  .mod-icon.installed{background:rgba(61,220,151,.12);color:#7ee7ba}
+  .mod-icon.missing{background:rgba(255,180,84,.12);color:#ffd08b}
+  .mod-name{font-weight:650;font-size:13px;color:#e4effb}
+  .mod-meta{font-size:11px;color:#7188a8;margin-top:2px}
+  .folder-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #223652;background:#080d16;border-radius:8px;padding:8px 11px;font-family:Consolas,monospace;font-size:11px;color:#9dc8e8;max-width:580px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sync-summary{display:flex;align-items:center;gap:18px;margin-top:12px}
+  .ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(#39d0ff 0 60%, #1b2d47 60% 100%);display:grid;place-items:center;flex:none}
+  .ring:before{content:"3/5";width:44px;height:44px;border-radius:50%;background:#0d1727;display:grid;place-items:center;font-size:11px;font-weight:700;color:#dff5ff}
+  .mini-stat{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border-soft);border-radius:11px;background:rgba(13,22,37,.76)}
+  .mini-stat .n{font-size:17px;font-weight:700;line-height:1}
+  .mini-stat .l{font-size:10.5px;color:#7b92b1;margin-top:3px}
+  .scrollbox{display:flex;flex-direction:column;gap:8px}
+  .setup-note{display:flex;align-items:flex-start;gap:9px;font-size:11.5px;color:#a9bed7;line-height:1.5}
+  .setup-note b{color:#e4effb}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="window">
+    <div class="titlebar">
+      <div class="tb-brand"><span class="brand-mark">✦</span> DST Hosting <span class="sub">Player · DaredevilBoy</span></div>
+      <div class="tb-actions">— □ ×</div>
+    </div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="side-logo"><span class="brand-mark">✦</span><div><div class="logo-name">DST Hosting</div><div class="logo-sub">Player · Connect &amp; play</div></div></div>
+        <div class="nav-label">Menu</div>
+        <div class="nav-item"><span>⌂</span> Home</div>
+        <div class="nav-item active"><span>▦</span> Mods <span class="count">2 missing</span></div>
+        <div class="nav-item"><span>◆</span> WireGuard</div>
+        <div class="nav-item"><span>○</span> Account</div>
+        <div class="side-bottom">
+          <div class="side-card">
+            <div class="label">Server</div>
+            <div class="value"><span>NewDarwin</span><span class="badge ok"><span class="dot"></span>Online</span></div>
+            <div class="tiny faint mt6">87.107.130.223:10999 · connected</div>
+          </div>
+          <div class="side-user"><div class="avatar">D</div><div><div class="name">DaredevilBoy</div><div class="role">Approved player</div></div></div>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-head">
+          <div><div class="crumb">Player / Mods</div><h1>Server mods</h1></div>
+          <div class="head-right"><span class="badge make"><span class="dot"></span>Server sync</span><span class="badge warn"><span class="dot"></span>2 missing</span></div>
+        </div>
+        <div class="content">
+          <div class="grid" style="grid-template-columns:1.42fr 1fr;gap:14px;height:100%">
+            <div class="stack">
+              <div class="card compact hero">
+                <div class="card-head" style="margin-bottom:8px">
+                  <div><h2>Required by NewDarwin</h2><div class="sub">The app checks your local Don't Starve Together mods folder and installs anything the server requires.</div></div>
+                  <div class="row gap6"><button class="btn ghost sm">Check again</button><button class="btn primary sm">Download missing (2)</button></div>
+                </div>
+                <div class="sync-summary">
+                  <div class="ring"></div>
+                  <div>
+                    <div style="font-weight:650;font-size:13px;color:#e4effb">3 of 5 mods installed</div>
+                    <div class="small muted mt6">2 mods are missing from your local mods folder.</div>
+                  </div>
+                  <div class="grow"></div>
+                  <div class="mini-stat"><div><div class="n" style="color:#ffd08b">3.4 MB</div><div class="l">Download size</div></div></div>
+                </div>
+                <div class="folder-pill mt14">▸ C:\Program Files (x86)\Steam\steamapps\common\Don't Starve Together\mods</div>
+              </div>
+
+              <div class="card" style="flex:1;min-height:0">
+                <div class="card-head" style="margin-bottom:10px"><div><h2>Server mod list</h2><div class="sub">Uploaded by the admin · downloaded automatically when missing.</div></div><span class="badge info"><span class="dot"></span>5 required</span></div>
+                <div class="scrollbox">
+                  <div class="mod-row"><div class="mod-icon installed">✓</div><div class="grow"><div class="mod-name">Tuning Example</div><div class="mod-meta">420 KB · verified SHA-256 · installed in mods\tuningexample</div></div><span class="badge ok"><span class="dot"></span>Installed</span></div>
+                  <div class="mod-row"><div class="mod-icon installed">✓</div><div class="grow"><div class="mod-name">Auto Stack</div><div class="mod-meta">95 KB · verified SHA-256 · installed in mods\autostack</div></div><span class="badge ok"><span class="dot"></span>Installed</span></div>
+                  <div class="mod-row"><div class="mod-icon installed">✓</div><div class="grow"><div class="mod-name">Extra Equip Slots</div><div class="mod-meta">260 KB · verified SHA-256 · installed in mods\extraequipslots</div></div><span class="badge ok"><span class="dot"></span>Installed</span></div>
+                  <div class="mod-row missing"><div class="mod-icon missing">↓</div><div class="grow"><div class="mod-name">Global Positions</div><div class="mod-meta">1.8 MB · not found in your local mods folder</div></div><span class="badge warn"><span class="dot"></span>Missing</span></div>
+                  <div class="mod-row"><div class="mod-icon" style="background:rgba(57,208,255,.12);color:#8fe7ff">◌</div><div class="grow"><div class="mod-name">Display Food Values</div><div class="mod-meta">460 KB · queued in this sync batch</div></div><span class="badge info"><span class="dot"></span>Queued</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div id="modDownloadTransfer"></div>
+              <div class="card">
+                <div class="card-head" style="margin-bottom:10px"><div><h2>How mod sync works</h2><div class="sub">Players never need to copy mod files manually.</div></div></div>
+                <div class="stack gap12">
+                  <div class="setup-note"><span class="badge info">1</span><div><b>Check local folder</b><br>Compares required server mods against your DST mods folder.</div></div>
+                  <div class="setup-note"><span class="badge info">2</span><div><b>Download only missing</b><br>Fetches the admin-uploaded mod zip from the server over HTTPS.</div></div>
+                  <div class="setup-note"><span class="badge info">3</span><div><b>Verify &amp; install</b><br>Checks SHA-256, extracts safely, and puts the mod into your DST mods folder.</div></div>
+                  <div class="setup-note"><span class="badge ok">✓</span><div><b>Ready to play</b><br>When all mods are installed, launch DST and join the server normally.</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<script src="transfer-ui.js"></script>
+<script>
+  (function () {
+    var list = LocalTransferUI.createTransferList(document.getElementById('modDownloadTransfer'), {
+      selfLabel: 'This PC',
+      emptyText: ''
+    });
+    list.sync([{
+      id: 'mod-download-batch',
+      fileName: '2 missing mods · Global Positions + Display Food Values',
+      size: 2400000,
+      bytes: 1536000,
+      status: 'transferring',
+      direction: 'in',
+      startedAt: Date.now() - 5200,
+      peer: { name: 'NewDarwin server', ip: '87.107.130.223' }
+    }]);
+  })();
+</script>
+</body>
+</html>

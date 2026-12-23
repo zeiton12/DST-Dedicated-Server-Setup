@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin · Install</title>
+<link rel="stylesheet" href="../mockups.css">
+</head>
+<body>
+<div class="stage"><div class="window"><div class="titlebar"><div class="tb-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg></span>DST Hosting <span class="sub">· Admin</span></div><div class="tb-actions">—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</div></div><div class="app-shell"><aside class="sidebar"><div class="side-logo"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg></span><div><div class="logo-name">DST Hosting</div><div class="logo-sub">Admin Console · VPS tools</div></div></div><div class="nav-label">Menu</div><div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/></svg><span>Connect</span></div><div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Install & Update</span></div><div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Server</span></div><div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span>Saves & Backups</span></div><div class="side-bottom"><div class="side-card"><div class="label">Last VPS</div><div class="value"><span>203.0.113.10</span><span class="badge ok"><span class="dot"></span>Online</span></div></div><div class="side-user"><div class="avatar">A</div><div><div class="name">admin</div><div class="role">Owner</div></div></div></div></aside><div class="main"><div class="page-head"><div><div class="crumb">Admin / Installer</div><h1>Install & Prepare VPS</h1></div><div class="head-right"><span class="badge ok"><span class="dot"></span>Connected</span><span class="btn ghost sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Open Panel</span></div></div><div class="content">
+<div class="card" style="padding:13px 16px">
+  <div class="steps">
+    <div class="step done"><span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Connect</span></div>
+    <div class="step-line"></div>
+    <div class="step active"><span class="num">2</span><span>Configure</span></div>
+    <div class="step-line"></div>
+    <div class="step"><span class="num">3</span><span>Install</span></div>
+    <div class="step-line"></div>
+    <div class="step"><span class="num">4</span><span>Start</span></div>
+  </div>
+  <div class="row between"><span class="muted small">Target: <span class="mono">root@203.0.113.10</span> · Ubuntu 24.04 · 4 GB RAM · 60 GB disk</span><span class="row gap6"><span class="badge ok"><span class="dot"></span>Egress OK</span><span class="badge info"><span class="dot"></span>Preflight passed</span></span></div>
+</div>
+<div class="grid cols-2 mt10" style="grid-template-columns:1.16fr .84fr">
+  <div class="card compact">
+    <div class="card-head"><div><h2>Server configuration</h2><div class="sub">These values are written once. Existing configs are preserved on updates.</div></div></div>
+    <div class="form-stack">
+      <div class="field-grid">
+        <div class="field"><label>Admin user</label><div class="input mono"><span>admin</span></div></div>
+        <div class="field"><label>Admin password</label><div class="input mono"><span>c9Ww4LKkQskQ6VQa</span></div></div>
+      </div>
+      <div class="field-grid three">
+        <div class="field"><label>Panel port</label><div class="input mono"><span>8080</span></div></div>
+        <div class="field"><label>WireGuard port</label><div class="input mono"><span>51820</span></div></div>
+        <div class="field"><label>WireGuard address</label><div class="input mono"><span>10.8.0.1/24</span></div></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Cluster name</label><div class="input mono"><span>Cluster_1</span></div></div>
+        <div class="field"><label>Server mode</label><div class="segmented"><span class="active">Online</span><span>Offline</span></div></div>
+      </div>
+      <div class="row gap16">
+        <span class="toggle-row"><span class="toggle"></span> Enable Caves shard</span>
+        <span class="toggle-row"><span class="toggle on"></span> Start server after install</span>
+      </div>
+      <div class="field"><label>Klei cluster token</label><div class="input"><span class="ph">Optional for offline mode — required for online gifts / browser listing</span></div></div>
+      <div class="row mt6">
+        <span class="btn primary "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>Install &amp; Prepare</span>
+        <span class="btn ghost "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>Update Panel</span>
+        <span class="btn ghost "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Update DST Server</span>
+      </div>
+      <div class="hint">First install downloads DST (~3 GB) via SteamCMD; later updates replace only the panel and scripts.</div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h3>Install plan</h3>
+      <div class="stack gap6 mt12">
+        <div class="row between small"><span class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> System packages</span><span class="badge ok"><span class="dot"></span>Ready</span></div>
+        <div class="row between small"><span class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> SteamCMD</span><span class="badge ok"><span class="dot"></span>Ready</span></div>
+        <div class="row between small"><span class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> DST server 343050</span><span class="badge info"><span class="dot"></span>62%</span></div>
+        <div class="row between small"><span class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> systemd units</span><span class="badge ok"><span class="dot"></span>Ready</span></div>
+        <div class="row between small"><span class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> WireGuard hub</span><span class="badge ok"><span class="dot"></span>Ready</span></div>
+        <div class="row between small"><span class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> UFW rules</span><span class="badge ok"><span class="dot"></span>Ready</span></div>
+        <div class="row between small"><span class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Panel service</span><span class="badge ok"><span class="dot"></span>Ready</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Downloads</h3>
+      <div class="kv"><span class="k">Panel binary</span><span class="v mono">51 MB</span></div>
+      <div class="kv"><span class="k">SteamCMD</span><span class="v mono">12 MB</span></div>
+      <div class="kv"><span class="k">DST dedicated server</span><span class="v mono">~3.1 GB</span></div>
+      <div class="kv"><span class="k">Time estimate</span><span class="v">3–6 min</span></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:7px;padding:11px 14px">
+  <div class="row between"><h3>Live log</h3><span class="muted small">Streaming from 203.0.113.10</span></div>
+  <div class="codebox mt10" style="padding:9px 12px"><span class="c1">22:14:19</span> <span class="c3">[dst-host]</span> Downloading DST dedicated server (app 343050)...
+<span class="c1">22:14:24</span> <span class="c2">[steamcmd]</span> Update state (0x61) downloading, progress: 62.4 (11285761 / 3220867211)</div>
+</div>
+</div></div></div></div></div>
+</body>
+</html>

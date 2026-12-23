@@ -1,0 +1,27 @@
+[package]
+name = "dst-hosting-admin"
+version = "1.0.0"
+description = "DST Hosting Admin console"
+authors = ["DST Hosting"]
+edition = "2021"
+
+[lib]
+name = "dst_hosting_admin_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ssh2 = "0.9"
+base64 = "0.22"
+ sha2 = "0.10"
+ zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

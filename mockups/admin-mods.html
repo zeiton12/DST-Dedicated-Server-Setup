@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DST Hosting Admin — Mods mockup</title>
+<link rel="stylesheet" href="../apps/shared/ui.css" />
+<link rel="stylesheet" href="transfer-ui.css" />
+<style>
+  :root{--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-8:32px;--font-mono:Consolas,"Cascadia Code",monospace;--r-md:12px;--rule-strong:#2d4568;--ink-2:#9fb3d0;--t-sm:12px}
+  [hidden]{display:none!important}
+  #modUploadTransfer{width:100%}
+  #modUploadTransfer .transfer{border-radius:16px;padding:15px 15px 12px}
+  #modUploadTransfer .transfer__actions .btn{min-height:32px;padding:0 11px;font-size:11.5px;font-family:inherit}
+  .mod-row{display:flex;align-items:center;gap:11px;padding:9px 10px;border:1px solid rgba(30,47,73,.62);border-radius:11px;background:rgba(13,22,37,.72)}
+  .mod-row.selected{border-color:rgba(57,208,255,.38);background:rgba(18,31,51,.9)}
+  .mod-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(139,92,246,.16);color:#c9b6ff;font-size:15px;flex:none;font-weight:700}
+  .mod-row .grow{min-width:0}
+  .mod-name{font-weight:650;font-size:12.5px;color:#e4effb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mod-meta{font-size:10.5px;color:#7188a8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .check{width:17px;height:17px;border-radius:5px;border:1px solid #315176;display:grid;place-items:center;background:#08101c;color:#05202d;font-size:11px;font-weight:800;flex:none}
+  .check.on{background:linear-gradient(180deg,#58dcff,#27b5e6);border-color:#6ae2ff}
+  .folder-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #223652;background:#080d16;border-radius:8px;padding:7px 10px;font-family:Consolas,monospace;font-size:11px;color:#9dc8e8;max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mini-stat{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--border-soft);border-radius:12px;background:rgba(13,22,37,.76)}
+  .mini-stat .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(57,208,255,.11);color:#8ee7ff;font-size:15px}
+  .mini-stat .n{font-size:17px;font-weight:700;line-height:1}
+  .mini-stat .l{font-size:10.5px;color:#7b92b1;margin-top:3px}
+  .scrollbox{display:flex;flex-direction:column;gap:7px;max-height:508px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="window">
+    <div class="titlebar">
+      <div class="tb-brand"><span class="brand-mark">✦</span> DST Hosting <span class="sub">Admin · 87.107.130.223</span></div>
+      <div class="tb-actions">— □ ×</div>
+    </div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="side-logo"><span class="brand-mark">✦</span><div><div class="logo-name">DST Hosting</div><div class="logo-sub">Admin console</div></div></div>
+        <div class="nav-label">Menu</div>
+        <div class="nav-item"><span>◈</span> Connect</div>
+        <div class="nav-item"><span>⇩</span> Install &amp; Update</div>
+        <div class="nav-item"><span>▶</span> Server</div>
+        <div class="nav-item"><span>⤓</span> Saves &amp; Backups</div>
+        <div class="nav-item active"><span>▦</span> Mods</div>
+        <div class="side-bottom">
+          <div class="side-card">
+            <div class="label">Connected VPS</div>
+            <div class="value"><span>87.107.130.223</span><span class="badge ok"><span class="dot"></span>Online</span></div>
+            <div class="tiny faint mt6">Ubuntu 24.04 · root</div>
+          </div>
+          <div class="side-user"><div class="avatar">D</div><div><div class="name">DaredevilBoy</div><div class="role">Administrator</div></div></div>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="page-head">
+          <div><div class="crumb">Admin / Content</div><h1>Mods</h1></div>
+          <div class="head-right"><span class="badge info"><span class="dot"></span>Connected</span><span class="badge warn"><span class="dot"></span>Server stopped</span></div>
+        </div>
+        <div class="content">
+          <div class="grid" style="grid-template-columns:1.45fr 1fr;gap:14px;height:100%">
+            <div class="stack">
+              <div class="card compact hero">
+                <div class="card-head" style="margin-bottom:10px">
+                  <div><h2>Detect local mods</h2><div class="sub">Find mods installed in your DST folder. Pick which ones to upload to the server.</div></div>
+                  <div class="row gap6"><button class="btn ghost sm">Choose folder</button><button class="btn primary sm">Detect mods</button></div>
+                </div>
+                <div class="folder-pill">▸ C:\SteamLibrary\steamapps\common\Don't Starve Together\mods</div>
+                <div class="row gap12 mt10">
+                  <div class="mini-stat grow"><div class="ico">◈</div><div><div class="n">12</div><div class="l">Detected mods</div></div></div>
+                  <div class="mini-stat grow"><div class="ico" style="background:rgba(61,220,151,.11);color:#7ee7ba">✓</div><div><div class="n">5</div><div class="l">Already on server</div></div></div>
+                  <div class="mini-stat grow"><div class="ico" style="background:rgba(255,200,87,.11);color:#ffd77e">↑</div><div><div class="n">2</div><div class="l">Selected to upload</div></div></div>
+                </div>
+              </div>
+
+              <div class="card" style="flex:1;min-height:0">
+                <div class="card-head" style="margin-bottom:10px">
+                  <div><h2>Detected mods</h2><div class="sub">Server-compatible mods found on this PC.</div></div>
+                  <div class="row gap6"><button class="btn ghost sm">Select all</button><button class="btn primary sm">Upload selected (2)</button></div>
+                </div>
+                <div class="scrollbox">
+                  <div class="mod-row selected"><span class="check on">✓</span><div class="mod-icon">◈</div><div class="grow"><div class="mod-name">Global Positions</div><div class="mod-meta">Workshop 378160973 · rezecib · 1.8 MB · client + server</div></div><span class="badge info">Selected</span></div>
+                  <div class="mod-row selected"><span class="check on">✓</span><div class="mod-icon">◈</div><div class="grow"><div class="mod-name">Display Food Values</div><div class="mod-meta">Workshop 228730311 · rezecib · 460 KB · client + server</div></div><span class="badge info">Selected</span></div>
+                  <div class="mod-row"><span class="check"></span><div class="mod-icon">◈</div><div class="grow"><div class="mod-name">Combined Status</div><div class="mod-meta">Workshop 376333686 · rezecib · 620 KB · client mod</div></div><span class="badge">Not selected</span></div>
+                  <div class="mod-row"><span class="check"></span><div class="mod-icon">◈</div><div class="grow"><div class="mod-name">Display Attack Range</div><div class="mod-meta">Workshop 211263474 · rezecib · 280 KB · client mod</div></div><span class="badge">Not selected</span></div>
+                  <div class="mod-row"><span class="check"></span><div class="mod-icon">◈</div><div class="grow"><div class="mod-name">Geometric Placement</div><div class="mod-meta">Workshop 351325792 · rezecib · 1.2 MB · client + server</div></div><span class="badge">Not selected</span></div>
+                  <div class="mod-row"><span class="check"></span><div class="mod-icon">◈</div><div class="grow"><div class="mod-name">Tropical Experience</div><div class="mod-meta">Workshop 284473587 · 2.4 MB · large content expansion</div></div><span class="badge">Not selected</span></div>
+                  <div class="mod-row"><span class="check"></span><div class="mod-icon">◈</div><div class="grow"><div class="mod-name">Wormhole Marks</div><div class="mod-meta">Workshop 366914205 · 190 KB · client mod</div></div><span class="badge">Not selected</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div id="modUploadTransfer"></div>
+              <div class="card" style="flex:1;min-height:0">
+                <div class="card-head" style="margin-bottom:10px">
+                  <div><h2>Server mods</h2><div class="sub">Already uploaded to 87.107.130.223. Players download these automatically.</div></div>
+                  <span class="badge ok"><span class="dot"></span>5 installed</span>
+                </div>
+                <div class="scrollbox" style="max-height:560px">
+                  <div class="mod-row"><div class="mod-icon" style="background:rgba(61,220,151,.12);color:#7ee7ba">✓</div><div class="grow"><div class="mod-name">Tuning Example</div><div class="mod-meta">Uploaded · 420 KB · enabled</div></div></div>
+                  <div class="mod-row"><div class="mod-icon" style="background:rgba(61,220,151,.12);color:#7ee7ba">✓</div><div class="grow"><div class="mod-name">Auto Stack</div><div class="mod-meta">Uploaded · 95 KB · enabled</div></div></div>
+                  <div class="mod-row"><div class="mod-icon" style="background:rgba(61,220,151,.12);color:#7ee7ba">✓</div><div class="grow"><div class="mod-name">Campfire Respawn</div><div class="mod-meta">Uploaded · 140 KB · enabled</div></div></div>
+                  <div class="mod-row"><div class="mod-icon" style="background:rgba(61,220,151,.12);color:#7ee7ba">✓</div><div class="grow"><div class="mod-name">Extra Equip Slots</div><div class="mod-meta">Uploaded · 260 KB · enabled</div></div></div>
+                  <div class="mod-row"><div class="mod-icon" style="background:rgba(61,220,151,.12);color:#7ee7ba">✓</div><div class="grow"><div class="mod-name">Simple Health Bar</div><div class="mod-meta">Uploaded · 180 KB · enabled</div></div></div>
+                  <div class="callout info" style="margin-top:4px">Uploaded mods are made available to approved players in the Player app. The web panel no longer needs a Mods tab.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<script src="transfer-ui.js"></script>
+<script>
+  (function () {
+    var list = LocalTransferUI.createTransferList(document.getElementById('modUploadTransfer'), {
+      selfLabel: 'This PC',
+      emptyText: ''
+    });
+    var started = Date.now() - 4200;
+    list.sync([{
+      id: 'mod-upload-batch',
+      fileName: '2 mods · Global Positions + Display Food Values',
+      size: 2400000,
+      bytes: 1536000,
+      status: 'transferring',
+      direction: 'out',
+      startedAt: started,
+      peer: { name: 'dst server', ip: '87.107.130.223' }
+    }]);
+  })();
+</script>
+</body>
+</html>

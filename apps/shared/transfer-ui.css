@@ -1,0 +1,471 @@
+/* Shared Obsidian & Gold transfer card (LocalShare desktop + mobile).
+ * Approved mockup: docs/mockups/obsidian-gold-transfer-mockup.html (option 01, both directions).
+ * Card theme is fixed obsidian + gold on both light and dark Fieldnote pages;
+ * the progress wall is 8 rows x 40 gold squares driven by transfer-ui.js.
+ */
+
+.transfer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.transfer {
+  --og-bg: #0b0b0d;
+  --og-ivory: #f1ebdc;
+  --og-gold: #d6b25e;
+  --og-gold-bright: #f0d489;
+  --og-muted: #c8bba3;
+  --og-dim: #b8ab92;
+  --og-rose: #ffad9d;
+  --og-ease: cubic-bezier(.2, .8, .2, 1);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: 18px 18px 14px;
+  border: 1px solid rgba(214, 178, 94, .3);
+  border-radius: 20px;
+  background: linear-gradient(155deg, #141416 0%, #0b0b0d 48%, #0e0d0a 100%);
+  color: var(--og-ivory);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .05);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 320ms var(--og-ease), box-shadow 320ms var(--og-ease);
+}
+
+.transfer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 44% at 20% 0%, rgba(214, 178, 94, .15), transparent 65%),
+    radial-gradient(55% 42% at 88% 6%, rgba(240, 212, 137, .07), transparent 60%);
+  opacity: .6;
+  transition: opacity 420ms var(--og-ease);
+  pointer-events: none;
+}
+
+.transfer[data-status="transferring"]::before,
+.transfer[data-status="complete"]::before { opacity: 1; }
+
+.transfer[data-status="complete"] {
+  border-color: rgba(240, 212, 137, .55);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, .58), 0 0 48px rgba(214, 178, 94, .16), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+.transfer[data-status="failed"],
+.transfer[data-status="rejected"],
+.transfer[data-status="cancelled"] {
+  border-color: rgba(214, 178, 94, .18);
+}
+
+/* ---------- Head ---------- */
+.transfer__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.transfer__thumb {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(214, 178, 94, .08);
+  border: 1px solid rgba(214, 178, 94, .24);
+  color: var(--og-gold-bright);
+}
+
+.transfer__file-icon {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.transfer__done {
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(214, 178, 94, .2);
+  border: 1px solid rgba(240, 212, 137, .6);
+  color: #fff1c9;
+  opacity: 0;
+  transform: scale(.6);
+  pointer-events: none;
+}
+
+.transfer__done svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.transfer.is-landed .transfer__done {
+  animation: transfer-badge-pop 420ms var(--og-ease) 160ms both;
+}
+
+@keyframes transfer-badge-pop {
+  from { opacity: 0; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.transfer__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.transfer__file {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--og-ivory);
+  overflow-wrap: anywhere;
+}
+
+.transfer__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .35em;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--og-muted);
+  min-width: 0;
+}
+
+.transfer__size { flex: none; }
+
+.transfer__route {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.transfer__right {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  line-height: 1;
+  max-width: 46%;
+}
+
+.transfer__pct {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  color: #efd58d;
+}
+
+.transfer__status {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: right;
+  color: #dfca95;
+  overflow-wrap: anywhere;
+}
+
+.transfer[data-status="needs-tap"] .transfer__status { color: var(--og-gold-bright); }
+.transfer[data-status="complete"] .transfer__pct {
+  color: #f7e2a8;
+  text-shadow: 0 0 18px rgba(240, 212, 137, .32);
+}
+.transfer[data-status="complete"] .transfer__status { color: var(--og-gold-bright); }
+.transfer[data-status="failed"] .transfer__status,
+.transfer[data-status="rejected"] .transfer__status { color: var(--og-rose); }
+.transfer[data-status="cancelled"] .transfer__status { color: var(--og-muted); }
+
+/* ---------- 8 × 40 gold wall ---------- */
+.transfer__field {
+  position: relative;
+  padding: 6px 0 4px;
+}
+
+.transfer__glow-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  bottom: 4px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+.transfer__row-glow {
+  position: absolute;
+  width: 30%;
+  height: 26%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(214, 178, 94, .4), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.transfer__wall {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+}
+
+.transfer__row {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.transfer__cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 1.5px;
+  background: rgba(244, 230, 200, .065);
+  transform: scale(.82);
+  /* No will-change/box-shadow on 320 cells: the flash is one-shot, painted only
+     while a cell is fresh; flat gold + the row glow do the rest. */
+  transition: background-color 110ms linear, transform 130ms var(--og-ease);
+}
+
+.transfer__cell.lit {
+  background: var(--og-gold);
+  transform: scale(1);
+}
+
+.transfer__cell.lit.hot {
+  background: #fff2c8;
+  animation: transfer-cell-hot 260ms ease-out both;
+}
+
+@keyframes transfer-cell-hot {
+  0% {
+    background-color: #fff2c8;
+    box-shadow: 0 0 6px rgba(255, 231, 170, .95);
+  }
+  100% {
+    background-color: var(--og-gold);
+    box-shadow: 0 0 0 rgba(255, 231, 170, 0);
+  }
+}
+
+.transfer__particles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  bottom: 4px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.transfer__particles span {
+  position: absolute;
+  left: calc(var(--rp, 0) * 100% + var(--px, 0px));
+  top: calc(var(--rowTop, 50%) + var(--py, 0px));
+  width: var(--sz, 3px);
+  height: var(--sz, 3px);
+  margin: calc(var(--sz, 3px) / -2);
+  border-radius: 1px;
+  background: #f2d892;
+  box-shadow: 0 0 6px rgba(240, 212, 137, .8);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.transfer.is-animating .transfer__particles span {
+  animation: transfer-spark var(--dur, 900ms) linear var(--delay, 0ms) infinite;
+}
+
+@keyframes transfer-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(.55) rotate(0deg); }
+  18% { opacity: .95; }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -22px)) scale(.25) rotate(var(--rot, 70deg)); }
+}
+
+/* ---------- Gold landing burst ---------- */
+.transfer__burst {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.transfer__burst span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: hsl(var(--h, 46deg) 78% 72%);
+  opacity: 0;
+  box-shadow: 0 0 8px hsl(var(--h, 46deg) 85% 60% / .85);
+}
+
+.transfer__burst span:nth-child(1) { --bx: -38px; --by: -30px; --i: 0; --h: 38deg; }
+.transfer__burst span:nth-child(2) { --bx: -18px; --by: -44px; --i: 1; --h: 46deg; width: 3px; height: 3px; }
+.transfer__burst span:nth-child(3) { --bx: 2px; --by: -38px; --i: 2; --h: 50deg; }
+.transfer__burst span:nth-child(4) { --bx: 20px; --by: -28px; --i: 3; --h: 42deg; width: 3px; height: 3px; }
+.transfer__burst span:nth-child(5) { --bx: 30px; --by: -8px; --i: 4; --h: 36deg; }
+.transfer__burst span:nth-child(6) { --bx: -46px; --by: -10px; --i: 5; --h: 48deg; width: 3px; height: 3px; }
+.transfer__burst span:nth-child(7) { --bx: 6px; --by: 26px; --i: 6; --h: 52deg; width: 3px; height: 3px; }
+.transfer__burst span:nth-child(8) { --bx: -24px; --by: 22px; --i: 7; --h: 44deg; }
+.transfer__burst span:nth-child(9) { --bx: 22px; --by: 18px; --i: 8; --h: 38deg; width: 3px; height: 3px; }
+.transfer__burst span:nth-child(10) { --bx: -60px; --by: 8px; --i: 9; --h: 50deg; width: 3px; height: 3px; }
+.transfer__burst span:nth-child(11) { --bx: -10px; --by: 34px; --i: 10; --h: 46deg; width: 5px; height: 5px; }
+.transfer__burst span:nth-child(12) { --bx: 14px; --by: -50px; --i: 11; --h: 40deg; width: 2px; height: 2px; }
+
+.transfer.is-landed .transfer__burst span {
+  animation: transfer-burst 660ms var(--og-ease) both;
+  animation-delay: calc(var(--i, 0) * 16ms);
+}
+
+@keyframes transfer-burst {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(.4); }
+}
+
+/* ---------- Meta, errors, actions ---------- */
+.transfer__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--og-muted);
+}
+
+.transfer__stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 .35em;
+  margin-left: auto;
+  text-align: right;
+  color: var(--og-dim);
+}
+
+.transfer__eta:not(:empty)::before {
+  content: "·";
+  margin-right: .35em;
+  color: rgba(214, 178, 94, .6);
+}
+
+.transfer[data-status="complete"] .transfer__stats { color: #e6cd93; }
+
+.transfer__error {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--og-rose);
+  overflow-wrap: anywhere;
+}
+
+.transfer__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.transfer__actions .btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.transfer .btn:focus-visible { outline-color: var(--og-gold-bright); }
+
+.transfer .btn--quiet {
+  border: 1px solid rgba(214, 178, 94, .34);
+  background: rgba(214, 178, 94, .04);
+  color: #ecdfc0;
+}
+
+.transfer .btn--quiet:hover {
+  background: rgba(214, 178, 94, .1);
+  border-color: rgba(240, 212, 137, .55);
+  color: #fff3d6;
+}
+
+.transfer .btn--primary {
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(180deg, #efd38b, #c9a14b);
+  color: #161208;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+.transfer .btn--primary:hover { background: linear-gradient(180deg, #f4db99, #d4ad58); }
+
+@media (pointer: coarse) {
+  .transfer__actions .btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .transfer {
+    padding: 16px 14px 12px;
+    border-radius: 18px;
+  }
+  .transfer__thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .transfer__pct { font-size: 27px; }
+}
+
+/* ---------- Empty state (stays in the Fieldnote page palette) ---------- */
+.transfer-empty {
+  padding: var(--sp-8) var(--sp-4);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--r-md);
+  text-align: center;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transfer__cell { transition: none; }
+  .transfer__cell.hot { animation: none; }
+  .transfer.is-animating .transfer__particles span,
+  .transfer.is-landed .transfer__burst span { animation: none; opacity: 0; }
+  .transfer.is-landed .transfer__done {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin · Saves</title>
+<link rel="stylesheet" href="../mockups.css">
+</head>
+<body>
+<div class="stage"><div class="window"><div class="titlebar"><div class="tb-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg></span>DST Hosting <span class="sub">· Admin</span></div><div class="tb-actions">—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</div></div><div class="app-shell"><aside class="sidebar"><div class="side-logo"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg></span><div><div class="logo-name">DST Hosting</div><div class="logo-sub">Admin Console · VPS tools</div></div></div><div class="nav-label">Menu</div><div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/></svg><span>Connect</span></div><div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Install & Update</span></div><div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Server</span></div><div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span>Saves & Backups</span></div><div class="side-bottom"><div class="side-card"><div class="label">Last VPS</div><div class="value"><span>203.0.113.10</span><span class="badge ok"><span class="dot"></span>Online</span></div></div><div class="side-user"><div class="avatar">A</div><div><div class="name">admin</div><div class="role">Owner</div></div></div></div></aside><div class="main"><div class="page-head"><div><div class="crumb">Admin / Data</div><h1>Saves & backups</h1></div><div class="head-right"><span class="badge ok"><span class="dot"></span>Connected</span></div></div><div class="content">
+<div class="grid cols-2">
+  <div class="card">
+    <div class="card-head"><div><h2>Download saves from VPS</h2><div class="sub">Packs the cluster folder into a tar.gz and downloads it to your PC.</div></div><div class="icon" style="width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(57,208,255,.1);color:#7be1ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></div></div>
+    <div class="form-stack">
+      <div class="field-grid">
+        <div class="field"><label>Cluster</label><div class="input mono"><span>Cluster_1</span></div></div>
+        <div class="field"><label>Shards</label><div class="input mono"><span>Master + Caves</span></div></div>
+      </div>
+      <div class="callout info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>Server can stay running; saves are copied atomically from <span class="mono">/home/dst/.klei/DoNotStarveTogether/Cluster_1</span>.</div></div>
+      <div class="row">
+        <span class="btn primary "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download Cluster_1 saves (.tgz)</span>
+        <span class="btn ghost "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy path</span>
+      </div>
+      <div class="hint">Last downloaded: never · Last backup on VPS: 2 hours ago (12.4 MB)</div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h3>Quick actions</h3>
+      <div class="row wrap mt12">
+        <span class="btn primary "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Open web panel</span>
+        <span class="btn ghost "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>Check status</span>
+        <span class="btn ghost "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Open backups</span>
+        <span class="btn ghost "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>Download panel logs</span>
+      </div>
+      <div class="kv mt14"><span class="k">Panel URL</span><span class="v mono">http://203.0.113.10:8080</span></div>
+      <div class="kv"><span class="k">DNS / domain</span><span class="v">Not needed — IP:port</span></div>
+    </div>
+    <div class="card" style="border-color:rgba(255,107,107,.24);background:rgba(255,107,107,.035)">
+      <div class="card-head"><div><h2 style="color:#ffb3b3">Uninstall DST Hosting</h2><div class="sub">Stops and removes panel/game services and scripts.</div></div><span class="badge danger"><span class="dot"></span>Danger zone</span></div>
+      <div class="row between">
+        <span class="toggle-row"><span class="toggle"></span> Also purge saves, data, server files &amp; WireGuard config</span>
+        <span class="btn danger "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Uninstall...</span>
+      </div>
+      <div class="hint mt10">Without purge, your cluster saves and panel data stay on the VPS and can be reinstalled later.</div>
+    </div>
+  </div>
+</div>
+<div class="card mt14">
+  <div class="card-head"><div><h2>VPS backups</h2><div class="sub">Zips stored in <span class="mono">/var/lib/dst-host/backups</span> and managed from the panel.</div></div><span class="btn ghost sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>Refresh</span></div>
+  <table class="table">
+    <tr><th>Backup</th><th>Size</th><th>Created</th><th class="right">Action</th></tr>
+    <tr><td><div class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="mono">backup-20261222-211422-8f2a.zip</span> <span class="badge ok"><span class="dot"></span>Latest</span></div></td><td>12.4 MB</td><td>Today, 21:14</td><td class="right"><span class="btn ghost sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</span></td></tr>
+    <tr><td><div class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="mono">backup-20261221-190201-1c7d.zip</span></div></td><td>12.1 MB</td><td>Yesterday, 19:02</td><td class="right"><span class="btn ghost sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</span></td></tr>
+    <tr><td><div class="row gap6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="mono">backup-20261220-153344-b4e1.zip</span></div></td><td>11.8 MB</td><td>Dec 20, 15:33</td><td class="right"><span class="btn ghost sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</span></td></tr>
+  </table>
+</div>
+</div></div></div></div></div>
+</body>
+</html>

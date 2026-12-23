@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DST Hosting — Worlds mockup</title>
+<style>
+  :root { --bg:#060b14; --sidebar:#070d18; --panel:#0b1422; --panel-2:#0d192a; --line:#1d2d46; --line-soft:#17253a; --text:#e4effb; --muted:#8ea4c0; --faint:#5f7694; --cyan:#39d0ff; --gold:#ffc857; --green:#3ddc97; --red:#ff6b6b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; }
+  .app { display: grid; grid-template-columns: 198px 1fr; min-height: 100vh; }
+  .side { background: linear-gradient(180deg, #080f1c 0%, #060c16 100%); border-right: 1px solid var(--line-soft); display: flex; flex-direction: column; padding: 16px 12px 14px; }
+  .brand { display: flex; gap: 10px; align-items: center; padding: 0 4px 16px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(145deg, #16415b, #0b2237); border: 1px solid #275b7b; display: grid; place-items: center; color: #8ee7ff; font-size: 17px; }
+  .brand-name { font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+  .brand-sub { font-size: 9.5px; color: var(--faint); margin-top: 1px; }
+  .nav-label { font-size: 9px; letter-spacing: .16em; color: #506783; text-transform: uppercase; padding: 4px 10px 6px; }
+  .nav-item { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 9px; color: #8ea4c0; font-size: 11.5px; margin-bottom: 3px; }
+  .nav-item .dot { width: 5px; height: 5px; border-radius: 50%; background: #415b7b; }
+  .nav-item.active { color: #e8f5ff; background: linear-gradient(90deg, rgba(57,208,255,.15), rgba(57,208,255,.03)); border: 1px solid rgba(57,208,255,.26); }
+  .nav-item.active .dot { background: var(--cyan); box-shadow: 0 0 8px rgba(57,208,255,.8); }
+  .nav-count { margin-left: auto; background: rgba(255,107,107,.18); color: #ff9f9f; border-radius: 999px; font-size: 9px; padding: 1px 5px; }
+  .side-bottom { margin-top: auto; }
+  .server-card { background: #0b1524; border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .label { font-size: 8.5px; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); margin-bottom: 5px; }
+  .server-row { display: flex; align-items: center; gap: 6px; font-weight: 650; font-size: 11px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 8px; font-size: 9.5px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+  .pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .pill.ok { color: #8fe9c1; background: rgba(61,220,151,.1); border-color: rgba(61,220,151,.25); }
+  .pill.warn { color: #ffdc99; background: rgba(255,200,87,.1); border-color: rgba(255,200,87,.25); }
+  .pill.info { color: #8fdcff; background: rgba(57,208,255,.1); border-color: rgba(57,208,255,.24); }
+  .pill.neutral { color: #9cb0cb; background: rgba(130,155,190,.1); border-color: rgba(130,155,190,.2); }
+  .pill.danger { color: #ffacac; background: rgba(255,107,107,.1); border-color: rgba(255,107,107,.25); }
+  .user-card { display: flex; align-items: center; gap: 8px; padding: 4px; }
+  .avatar { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, #1d4a67, #10283e); color: #c8f0ff; font-weight: 700; font-size: 11px; border: 1px solid #2a5a78; }
+  .user-name { font-weight: 650; font-size: 11px; }
+  .user-role { color: var(--faint); font-size: 9.5px; margin-top: 1px; }
+  .main { padding: 22px 26px; min-width: 0; }
+  .crumb { font-size: 10px; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .page-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+  h1 { font-size: 23px; margin: 4px 0 0; letter-spacing: -.02em; }
+  .head-sub { color: var(--muted); margin-top: 8px; font-size: 12px; max-width: 640px; line-height: 1.55; }
+  .head-right { display: flex; align-items: center; gap: 10px; padding-top: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #0c1727; color: #dcecff; font-size: 11px; font-weight: 650; font-family: inherit; white-space: nowrap; }
+  .btn.primary { background: linear-gradient(180deg, #58dcff, #27b5e6); border-color: #6ae2ff; color: #05202d; }
+  .btn.ghost { background: rgba(10,19,33,.7); }
+  .btn.good { color: #8fe9c1; border-color: rgba(61,220,151,.28); background: rgba(61,220,151,.08); }
+  .btn.danger { color: #ffacac; border-color: rgba(255,107,107,.25); background: rgba(255,107,107,.06); }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 10.5px; border-radius: 7px; }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .section-label { display: flex; align-items: center; gap: 8px; margin: 4px 2px 10px; color: var(--faint); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+  .world-list { display: flex; flex-direction: column; gap: 10px; }
+  .world-item { display: grid; grid-template-columns: 46px minmax(0,1fr) auto; gap: 13px; align-items: center; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, rgba(13,25,42,.96), rgba(9,18,31,.96)); padding: 13px 14px; }
+  .world-item.current { border-color: rgba(57,208,255,.36); box-shadow: 0 0 0 1px rgba(57,208,255,.06), inset 3px 0 0 #39d0ff; background: linear-gradient(120deg, rgba(18,42,64,.9), rgba(11,22,38,.94)); }
+  .world-icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: rgba(57,208,255,.1); border: 1px solid rgba(57,208,255,.22); color: #8ee7ff; font-size: 18px; }
+  .world-item.saved .world-icon { background: rgba(255,200,87,.1); border-color: rgba(255,200,87,.24); color: var(--gold); }
+  .world-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .world-name { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+  .world-meta { margin-top: 4px; color: #93a9c4; font-size: 10.5px; line-height: 1.5; }
+  .world-meta b { color: #d4e3f4; font-weight: 600; }
+  .world-sub { margin-top: 3px; color: var(--faint); font-size: 10px; }
+  .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .icon-actions { display: flex; gap: 5px; }
+  .create-item { border: 1px dashed #2b4768; background: rgba(9,18,31,.52); border-radius: 13px; padding: 14px; display: flex; align-items: center; gap: 13px; }
+  .create-item .world-icon { background: rgba(57,208,255,.06); border-style: dashed; color: #7fdcff; font-size: 22px; }
+  .create-item .world-name { font-size: 13.5px; }
+  .create-item .world-meta { margin-top: 3px; }
+  .create-item .actions { margin-left: auto; }
+  .hint { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--faint); font-size: 10px; }
+  .hint .k { color: #b9cfe7; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <div class="brand-name">DST Hosting</div>
+        <div class="brand-sub">127.0.0.1:5099</div>
+      </div>
+    </div>
+    <div class="nav-label">Menu</div>
+    <div class="nav-item"><span class="dot"></span>Dashboard</div>
+    <div class="nav-item active"><span class="dot"></span>Hosting</div>
+    <div class="nav-item"><span class="dot"></span>Users <span class="nav-count">2</span></div>
+    <div class="nav-item"><span class="dot"></span>WireGuard</div>
+    <div class="nav-item"><span class="dot"></span>Console &amp; Logs</div>
+    <div class="nav-item"><span class="dot"></span>Backups</div>
+    <div class="nav-item"><span class="dot"></span>Public Page</div>
+    <div class="side-bottom">
+      <div class="server-card">
+        <div class="label">Server</div>
+        <div class="server-row"><span>Cluster_Online</span><span class="pill warn">Stopped</span></div>
+      </div>
+      <div class="user-card">
+        <div class="avatar">A</div>
+        <div><div class="user-name">admin</div><div class="user-role">Administrator</div></div>
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <div class="crumb">Panel / Hosting</div>
+        <h1>Worlds</h1>
+        <div class="head-sub">Pick a world to host or edit, load a saved world, or create a new one. Running hosts stay read-only until you save and stop them.</div>
+      </div>
+      <div class="head-right">
+        <span class="pill warn">Server stopped</span>
+        <span class="btn ghost sm">↻ Refresh</span>
+      </div>
+    </div>
+
+    <div class="section-label">Your worlds <span class="pill info" style="letter-spacing:0;text-transform:none">3 hosts</span></div>
+    <div class="world-list">
+      <div class="world-item current">
+        <div class="world-icon">⌂</div>
+        <div>
+          <div class="world-title-row">
+            <span class="world-name">NewDarwin</span>
+            <span class="pill info">Current host</span>
+            <span class="pill warn">Stopped</span>
+          </div>
+          <div class="world-meta"><b>Online</b> · Forest <b>SURVIVAL_TOGETHER</b> · Caves <b>enabled</b> · 190 overrides</div>
+          <div class="world-sub">Klei token present · World not generated yet</div>
+        </div>
+        <div class="actions">
+          <button class="btn primary sm">Open &amp; edit</button>
+          <button class="btn ghost sm">Save World</button>
+        </div>
+      </div>
+
+      <div class="world-item saved">
+        <div class="world-icon">◈</div>
+        <div>
+          <div class="world-title-row">
+            <span class="world-name">winter-co-op</span>
+            <span class="pill neutral">Saved world</span>
+          </div>
+          <div class="world-meta"><b>Forest</b> COMPLETE_DARKNESS · <b>Forest only</b> · 24.8 MB · saved 22 Dec 2026 18:40</div>
+          <div class="world-sub">World slot archive · includes saves + world settings</div>
+        </div>
+        <div class="actions">
+          <button class="btn good sm">Load</button>
+          <button class="btn ghost sm">Download</button>
+          <button class="btn danger sm">Delete</button>
+        </div>
+      </div>
+
+      <div class="world-item saved">
+        <div class="world-icon">◈</div>
+        <div>
+          <div class="world-title-row">
+            <span class="world-name">caves-run</span>
+            <span class="pill neutral">Saved world</span>
+          </div>
+          <div class="world-meta"><b>Forest</b> SURVIVAL_TOGETHER · <b>Caves enabled</b> · 31.2 MB · saved 20 Dec 2026 09:12</div>
+          <div class="world-sub">World slot archive · includes saves + world settings</div>
+        </div>
+        <div class="actions">
+          <button class="btn good sm">Load</button>
+          <button class="btn ghost sm">Download</button>
+          <button class="btn danger sm">Delete</button>
+        </div>
+      </div>
+
+      <div class="create-item">
+        <div class="world-icon">+</div>
+        <div>
+          <div class="world-name">Create new world</div>
+          <div class="world-meta">Start from a clean preset, configure Settings / Forest / Caves, then generate it.</div>
+        </div>
+        <div class="actions"><button class="btn primary sm">Create new world</button></div>
+      </div>
+    </div>
+
+    <div class="hint"><span class="k">Running host:</span> its row shows only <b>Save World</b> and <b>Stop Server</b> — editing is locked until stopped.</div>
+  </main>
+</div>
+</body>
+</html>
