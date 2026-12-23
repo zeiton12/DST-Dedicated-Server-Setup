@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { open } from "@tauri-apps/plugin-dialog";
 import { Icon, BrandMark, type IconName } from "./icons";
 import { TransferCard, type TransferActivity } from "./TransferCard";
 
@@ -15,6 +16,17 @@ type LocalMod = {
   sizeBytes: number;
   folderName: string;
   path: string;
+  workshopId: string;
+};
+
+type ManualModPreview = {
+  name: string;
+  displayName: string;
+  author: string;
+  description: string;
+  version: string;
+  sizeBytes: number;
+  folderName: string;
   workshopId: string;
 };
 
@@ -1242,6 +1254,10 @@ function ModsPage(props: {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [uploading, setUploading] = useState(false);
   const [activity, setActivity] = useState<TransferActivity | null>(null);
+  const [manualPath, setManualPath] = useState("");
+  const [manualPreview, setManualPreview] = useState<ManualModPreview | null>(null);
+  const [manualPicking, setManualPicking] = useState(false);
+  const [manualUploading, setManualUploading] = useState(false);
 
   async function scan(path: string) {
     if (!path.trim()) return;
@@ -1368,6 +1384,77 @@ function ModsPage(props: {
     }
   }
 
+  async function pickManualMod() {
+    setManualPicking(true);
+    try {
+      const selected = await open({
+        multiple: false,
+        directory: false,
+        title: "Choose DST mod ZIP",
+        filters: [{ name: "DST mod ZIP", extensions: ["zip"] }],
+      });
+      if (!selected || Array.isArray(selected)) return;
+      const preview = await invoke<ManualModPreview>("inspect_manual_mod_zip", { path: selected });
+      setManualPath(selected);
+      setManualPreview(preview);
+      setToast({ kind: "info", text: `Found "${preview.displayName}". Review it and confirm to upload.` });
+    } catch (e) {
+      setManualPath("");
+      setManualPreview(null);
+      setToast({ kind: "error", text: errText(e) });
+    } finally {
+      setManualPicking(false);
+    }
+  }
+
+  async function uploadManualMod() {
+    if (!panelAuth) {
+      setToast({ kind: "warn", text: "Sign in to the server panel first (see the sign-in card below)." });
+      return;
+    }
+    if (!manualPreview || !manualPath) return;
+    setManualUploading(true);
+    const startedAt = Date.now();
+    const peerHost = panelBase.replace(/^https?:\/\//, "").split(":")[0];
+    setActivity({
+      id: "manual-mod-upload",
+      direction: "out",
+      status: "transferring",
+      fileName: `${manualPreview.displayName} (${manualPreview.name})`,
+      size: Math.max(manualPreview.sizeBytes, 1),
+      bytes: 0,
+      startedAt,
+      peer: { name: "dst server", ip: peerHost },
+    });
+    try {
+      const base64 = await invoke<string>("create_manual_mod_zip_base64", { path: manualPath });
+      const zipBytes = base64ToBytes(base64);
+      setActivity((prev) => prev ? { ...prev, size: Math.max(zipBytes.length, 1), bytes: 0 } : prev);
+      const zipBuffer = zipBytes.buffer.slice(zipBytes.byteOffset, zipBytes.byteOffset + zipBytes.byteLength) as ArrayBuffer;
+      const form = new FormData();
+      form.append("file", new File([zipBuffer], `${manualPreview.name}.zip`, { type: "application/zip" }));
+      form.append("name", manualPreview.name);
+      const uploaded = await uploadModWithProgress<ModDto>(
+        `${panelBase.replace(/\/$/, "")}/api/mods/upload`,
+        panelAuth.token,
+        form,
+        (loaded) => {
+          setActivity((prev) => prev ? { ...prev, bytes: Math.min(prev.size, loaded) } : prev);
+        }
+      );
+      setActivity((prev) => prev ? { ...prev, size: zipBytes.length, bytes: zipBytes.length, status: "complete" } : prev);
+      setToast({ kind: "ok", text: `Uploaded ${uploaded.displayName || uploaded.name} to the server mod library.` });
+      setManualPreview(null);
+      setManualPath("");
+      onUploaded();
+    } catch (e) {
+      setActivity((prev) => prev ? { ...prev, status: "failed", error: errText(e) } : prev);
+      setToast({ kind: "error", text: errText(e) });
+    } finally {
+      setManualUploading(false);
+    }
+  }
+
   async function deleteServerMod(name: string) {
     if (!panelAuth) {
       setToast({ kind: "warn", text: "Sign in to the server panel first." });
@@ -1434,7 +1521,7 @@ function ModsPage(props: {
                 >
                   {uploadableMods.length > 0 && uploadableMods.every((m) => selected.has(m.path)) ? "Clear all" : "Select uploadable"}
                 </button>
-                <button type="button" className="btn primary sm" disabled={uploading || picked.length === 0} onClick={() => { void uploadSelected(); }}>
+                <button type="button" className="btn primary sm" disabled={uploading || manualUploading || manualPicking || picked.length === 0} onClick={() => { void uploadSelected(); }}>
                   {uploading ? <span className="spinner" /> : <Icon name="upload" />} Upload / update ({picked.length})
                 </button>
               </div>
@@ -1486,6 +1573,62 @@ function ModsPage(props: {
         </div>
 
         <div className="stack">
+          <div className="card compact">
+            <div className="card-head" style={{ marginBottom: 10 }}>
+              <div>
+                <h2>Upload mod ZIP manually</h2>
+                <div className="sub">Pick a downloaded DST Workshop ZIP. Review the mod name first, then confirm the upload.</div>
+              </div>
+              <button
+                type="button"
+                className="btn ghost sm"
+                disabled={manualPicking || manualUploading || uploading}
+                onClick={() => { void pickManualMod(); }}
+              >
+                {manualPicking ? <span className="spinner" /> : <Icon name="folder" />} Choose ZIP
+              </button>
+            </div>
+            {manualPreview ? (
+              <div>
+                <div className="mod-row">
+                  <div className="mod-icon">◈</div>
+                  <div className="grow">
+                    <div className="mod-name">{manualPreview.displayName}</div>
+                    <div className="mod-meta">
+                      {manualPreview.version ? `v${manualPreview.version} · ` : ""}
+                      {manualPreview.workshopId ? `Workshop ${manualPreview.workshopId} · ` : "Manual mod · "}
+                      {manualPreview.author ? `${manualPreview.author} · ` : ""}
+                      {formatBytes(manualPreview.sizeBytes)}
+                    </div>
+                    <div className="tiny faint mt6" style={{ overflowWrap: "anywhere" }}>
+                      Server name: <span className="mono">{manualPreview.name}</span>
+                      {manualPreview.description ? ` · ${manualPreview.description}` : ""}
+                    </div>
+                  </div>
+                </div>
+                <div className="row gap6" style={{ marginTop: 10 }}>
+                  <button
+                    type="button"
+                    className="btn primary sm"
+                    disabled={manualUploading || manualPicking}
+                    onClick={() => { void uploadManualMod(); }}
+                  >
+                    {manualUploading ? <span className="spinner" /> : <Icon name="upload" />} Confirm &amp; upload
+                  </button>
+                  <button
+                    type="button"
+                    className="btn ghost sm"
+                    disabled={manualUploading || manualPicking}
+                    onClick={() => { setManualPreview(null); setManualPath(""); }}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="small muted">No ZIP selected. Choose a .zip containing modinfo.lua to preview its name before uploading.</div>
+            )}
+          </div>
           {activity && <TransferCard activity={activity} />}
           <div className="card" style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
             <div className="card-head" style={{ marginBottom: 10 }}>
@@ -1511,7 +1654,7 @@ function ModsPage(props: {
                       <div className="mod-name">{m.displayName || m.name}</div>
                       <div className="mod-meta">{m.version ? `v${m.version} · ` : ""}Uploaded · {formatBytes(m.sizeBytes)} · {m.enabled ? "selected in current world" : "library only"}</div>
                     </div>
-                    <button type="button" className="btn danger sm" disabled={uploading || busy.startsWith("mod-")} onClick={() => { void deleteServerMod(m.name); }}>
+                    <button type="button" className="btn danger sm" disabled={uploading || manualUploading || busy.startsWith("mod-")} onClick={() => { void deleteServerMod(m.name); }}>
                       <Icon name="trash" /> Remove
                     </button>
                   </div>

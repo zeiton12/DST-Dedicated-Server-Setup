@@ -2,5 +2,5 @@
   "identifier": "default",
   "description": "Default capability for DST Hosting Admin",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "dialog:allow-open"]
 }

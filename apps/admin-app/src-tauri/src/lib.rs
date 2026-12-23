@@ -17,6 +17,9 @@ use tauri::{AppHandle, Emitter, Manager, State, WindowEvent};
 const PANEL_GZ_BYTES: &[u8] = include_bytes!("../resources/dst-panel.gz");
 const PLAYER_GZ_BYTES: &[u8] = include_bytes!("../resources/dst-player.exe.gz");
 const INSTALL_SH: &str = include_str!("../resources/install.sh");
+const MAX_MOD_ZIP_BYTES: u64 = 256 * 1024 * 1024;
+const MAX_MOD_EXTRACTED_BYTES: u64 = 512 * 1024 * 1024;
+const MAX_MOD_ZIP_ENTRIES: usize = 5000;
 
 #[derive(Clone, Default)]
 struct SharedState {
@@ -1295,6 +1298,258 @@ fn create_mod_zip_base64(path: String) -> Result<String, String> {
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
+struct ManualModPreview {
+    name: String,
+    display_name: String,
+    author: String,
+    description: String,
+    version: String,
+    size_bytes: u64,
+    folder_name: String,
+    workshop_id: String,
+}
+
+struct AnalyzedManualMod {
+    preview: ManualModPreview,
+    prefix: String,
+}
+
+fn normalize_zip_entry_name(raw: &str) -> Result<String, String> {
+    let replaced = raw.replace('\\', "/");
+    let mut parts = Vec::new();
+    for part in replaced.split('/') {
+        if part.is_empty() || part == "." {
+            continue;
+        }
+        if part == ".." {
+            return Err("Mod ZIP contains an unsafe path (..).".to_string());
+        }
+        if part.contains(':') {
+            return Err("Mod ZIP contains an unsafe absolute path.".to_string());
+        }
+        parts.push(part);
+    }
+    if parts.is_empty() {
+        return Err("Mod ZIP contains an empty path.".to_string());
+    }
+    Ok(parts.join("/"))
+}
+
+fn workshop_id_from_name(value: &str) -> Option<String> {
+    let candidate = value.trim().strip_prefix("workshop-").unwrap_or(value.trim());
+    if !candidate.is_empty()
+        && candidate.len() <= 20
+        && candidate.chars().all(|c| c.is_ascii_digit())
+    {
+        Some(candidate.to_string())
+    } else {
+        None
+    }
+}
+
+fn infer_workshop_id(prefix: &str, zip_path: &Path, modinfo: &str) -> String {
+    for key in ["workshop_id", "workshopId"] {
+        if let Some(value) = extract_modinfo_string(modinfo, key) {
+            if let Some(id) = workshop_id_from_name(&value) {
+                return id;
+            }
+        }
+    }
+    for segment in prefix.split('/').rev() {
+        if segment == "322330" {
+            continue;
+        }
+        if segment.starts_with("workshop-") || segment.chars().all(|c| c.is_ascii_digit()) {
+            if let Some(id) = workshop_id_from_name(segment) {
+                return id;
+            }
+        }
+    }
+    zip_path
+        .file_stem()
+        .and_then(|stem| stem.to_str())
+        .and_then(workshop_id_from_name)
+        .unwrap_or_default()
+}
+
+fn analyze_manual_mod_zip(path: &Path) -> Result<AnalyzedManualMod, String> {
+    let meta = fs::metadata(path).map_err(|e| format!("Cannot read selected ZIP: {e}"))?;
+    if !meta.is_file() {
+        return Err("Select a .zip mod file.".to_string());
+    }
+    if meta.len() == 0 {
+        return Err("Selected ZIP is empty.".to_string());
+    }
+    if meta.len() > MAX_MOD_ZIP_BYTES {
+        return Err("Mod ZIP is larger than 256 MB.".to_string());
+    }
+    let file = fs::File::open(path).map_err(|e| format!("Cannot open selected ZIP: {e}"))?;
+    let mut archive = zip::ZipArchive::new(file)
+        .map_err(|e| format!("Selected file is not a valid ZIP: {e}"))?;
+    if archive.len() > MAX_MOD_ZIP_ENTRIES {
+        return Err("Mod ZIP has more than 5000 entries.".to_string());
+    }
+
+    let mut candidates: Vec<(String, usize)> = Vec::new();
+    let mut total_uncompressed = 0u64;
+    for index in 0..archive.len() {
+        let entry = archive
+            .by_index(index)
+            .map_err(|e| format!("Cannot read ZIP entry: {e}"))?;
+        if entry.is_dir() {
+            continue;
+        }
+        let name = normalize_zip_entry_name(entry.name())?;
+        total_uncompressed = total_uncompressed.saturating_add(entry.size());
+        if total_uncompressed > MAX_MOD_EXTRACTED_BYTES {
+            return Err("Mod ZIP expands beyond the 512 MB limit.".to_string());
+        }
+        if name.eq_ignore_ascii_case("modinfo.lua")
+            || name.to_ascii_lowercase().ends_with("/modinfo.lua")
+        {
+            let cut = name.len() - "modinfo.lua".len();
+            let prefix = name[..cut].trim_end_matches('/').to_string();
+            candidates.push((prefix, index));
+        }
+    }
+    if candidates.is_empty() {
+        return Err("Mod ZIP does not contain modinfo.lua.".to_string());
+    }
+    if candidates.len() > 1 {
+        return Err("Mod ZIP contains multiple modinfo.lua files; upload one mod per ZIP.".to_string());
+    }
+
+    let (prefix, index) = candidates.remove(0);
+    let mut modinfo_entry = archive
+        .by_index(index)
+        .map_err(|e| format!("Cannot read modinfo.lua: {e}"))?;
+    if modinfo_entry.size() > 8 * 1024 * 1024 {
+        return Err("modinfo.lua is too large.".to_string());
+    }
+    let mut modinfo_bytes = Vec::new();
+    modinfo_entry
+        .read_to_end(&mut modinfo_bytes)
+        .map_err(|e| format!("Cannot extract modinfo.lua: {e}"))?;
+    if modinfo_bytes.len() as u64 > 8 * 1024 * 1024 {
+        return Err("modinfo.lua is too large.".to_string());
+    }
+    let modinfo = String::from_utf8_lossy(&modinfo_bytes);
+
+    let folder_name = prefix
+        .rsplit('/')
+        .next()
+        .filter(|part| !part.is_empty())
+        .map(|part| part.to_string())
+        .unwrap_or_else(|| {
+            path.file_stem()
+                .map(|s| s.to_string_lossy().to_string())
+                .filter(|s| !s.is_empty())
+                .unwrap_or_else(|| "mod".to_string())
+        });
+    let workshop_id = infer_workshop_id(&prefix, path, &modinfo);
+    let name = if workshop_id.is_empty() {
+        sanitize_mod_folder_name(&folder_name)
+    } else {
+        format!("workshop-{workshop_id}")
+    };
+    let display_name = extract_modinfo_string(&modinfo, "name").unwrap_or_else(|| folder_name.clone());
+    let author = extract_modinfo_string(&modinfo, "author").unwrap_or_default();
+    let description = extract_modinfo_string(&modinfo, "description").unwrap_or_default();
+    let version = extract_modinfo_string(&modinfo, "version").unwrap_or_default();
+
+    Ok(AnalyzedManualMod {
+        preview: ManualModPreview {
+            name,
+            display_name,
+            author,
+            description,
+            version,
+            size_bytes: meta.len(),
+            folder_name,
+            workshop_id,
+        },
+        prefix,
+    })
+}
+
+#[tauri::command]
+fn inspect_manual_mod_zip(path: String) -> Result<ManualModPreview, String> {
+    Ok(analyze_manual_mod_zip(Path::new(path.trim()))?.preview)
+}
+
+#[tauri::command]
+fn create_manual_mod_zip_base64(path: String) -> Result<String, String> {
+    let source = PathBuf::from(path.trim());
+    let analyzed = analyze_manual_mod_zip(&source)?;
+    let include_prefix = if analyzed.prefix.is_empty() {
+        String::new()
+    } else {
+        format!("{}/", analyzed.prefix)
+    };
+    let file = fs::File::open(&source).map_err(|e| format!("Cannot open selected ZIP: {e}"))?;
+    let mut archive = zip::ZipArchive::new(file)
+        .map_err(|e| format!("Selected file is not a valid ZIP: {e}"))?;
+    let opts = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated);
+    let mut writer = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    let mut total = 0u64;
+    let mut saw_modinfo = false;
+    for index in 0..archive.len() {
+        let mut entry = archive
+            .by_index(index)
+            .map_err(|e| format!("Cannot read ZIP entry: {e}"))?;
+        if entry.is_dir() {
+            continue;
+        }
+        let name = normalize_zip_entry_name(entry.name())?;
+        let relative = if include_prefix.is_empty() {
+            name.as_str()
+        } else {
+            let matches_prefix = name
+                .get(..include_prefix.len())
+                .map(|head| head.eq_ignore_ascii_case(&include_prefix))
+                .unwrap_or(false);
+            if !matches_prefix {
+                continue;
+            }
+            &name[include_prefix.len()..]
+        };
+        if relative.is_empty() {
+            continue;
+        }
+        if entry.size() > MAX_MOD_EXTRACTED_BYTES
+            || total.saturating_add(entry.size()) > MAX_MOD_EXTRACTED_BYTES
+        {
+            return Err("Mod ZIP expands beyond the 512 MB limit.".to_string());
+        }
+        let mut data = Vec::new();
+        entry
+            .read_to_end(&mut data)
+            .map_err(|e| format!("Cannot extract {name}: {e}"))?;
+        total = total.saturating_add(data.len() as u64);
+        if total > MAX_MOD_EXTRACTED_BYTES {
+            return Err("Mod ZIP expands beyond the 512 MB limit.".to_string());
+        }
+        if relative.eq_ignore_ascii_case("modinfo.lua") {
+            saw_modinfo = true;
+        }
+        let target = format!("{}/{}", analyzed.preview.name, relative);
+        writer
+            .start_file(target, opts)
+            .map_err(|e| format!("Zip entry failed: {e}"))?;
+        writer
+            .write_all(&data)
+            .map_err(|e| format!("Zip write failed: {e}"))?;
+    }
+    if !saw_modinfo {
+        return Err("Mod ZIP no longer contains modinfo.lua at its mod root.".to_string());
+    }
+    let cursor = writer.finish().map_err(|e| format!("Zip finish failed: {e}"))?;
+    Ok(base64::engine::general_purpose::STANDARD.encode(cursor.into_inner()))
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct PresenceProbe {
     local_ip: Option<String>,
     steam_playing: Option<String>,
@@ -1396,6 +1651,7 @@ fn setup_tray(app: &tauri::App) -> tauri::Result<()> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             show_main_window(app);
         }))
@@ -1429,6 +1685,8 @@ pub fn run() {
             scan_local_mods,
             scan_detected_mods,
             create_mod_zip_base64,
+            inspect_manual_mod_zip,
+            create_manual_mod_zip_base64,
             copy_text,
             open_url,
             probe_presence,
@@ -1496,6 +1754,76 @@ mod tests {
             .collect();
         assert!(names.iter().any(|name| name.ends_with("modinfo.lua")));
         assert!(names.iter().all(|name| name.starts_with("workshop-333/")));
+
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    fn write_test_zip(path: &Path, entries: &[(&str, &str)]) {
+        let file = fs::File::create(path).unwrap();
+        let mut writer = zip::ZipWriter::new(file);
+        let opts = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Deflated);
+        for (name, content) in entries {
+            writer.start_file(*name, opts).unwrap();
+            writer.write_all(content.as_bytes()).unwrap();
+        }
+        writer.finish().unwrap();
+    }
+
+    #[test]
+    fn manual_zip_preview_and_upload_use_canonical_workshop_name() {
+        let base = temp_dir("manual-zip");
+        let zip_path = base.join("123.zip");
+        write_test_zip(
+            &zip_path,
+            &[
+                (
+                    "123/modinfo.lua",
+                    "name = \"Preview Mod\"\nauthor = \"Tester\"\nversion = \"1.2\"\ndescription = \"Manual upload test\"\n",
+                ),
+                ("123/scripts/test.lua", "return true\n"),
+                ("readme.txt", "outside mod root\n"),
+            ],
+        );
+
+        let preview = inspect_manual_mod_zip(zip_path.to_string_lossy().to_string()).unwrap();
+        assert_eq!(preview.name, "workshop-123");
+        assert_eq!(preview.display_name, "Preview Mod");
+        assert_eq!(preview.author, "Tester");
+        assert_eq!(preview.version, "1.2");
+        assert_eq!(preview.workshop_id, "123");
+        assert_eq!(preview.folder_name, "123");
+
+        let encoded = create_manual_mod_zip_base64(zip_path.to_string_lossy().to_string()).unwrap();
+        let bytes = base64::engine::general_purpose::STANDARD.decode(encoded).unwrap();
+        let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).unwrap();
+        let names: Vec<String> = (0..archive.len())
+            .map(|index| archive.by_index(index).unwrap().name().to_string())
+            .collect();
+        assert!(names.iter().any(|name| name == "workshop-123/modinfo.lua"));
+        assert!(names.iter().any(|name| name == "workshop-123/scripts/test.lua"));
+        assert!(!names.iter().any(|name| name == "readme.txt"));
+        assert!(names.iter().all(|name| name.starts_with("workshop-123/")));
+
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn manual_zip_derives_workshop_id_from_numeric_filename_when_modinfo_is_at_root() {
+        let base = temp_dir("manual-root-zip");
+        let zip_path = base.join("987654.zip");
+        write_test_zip(
+            &zip_path,
+            &[
+                ("modinfo.lua", "name = \"Root Zip Mod\"\nversion = \"2.0\"\n"),
+                ("scripts/main.lua", "return 1\n"),
+            ],
+        );
+
+        let preview = inspect_manual_mod_zip(zip_path.to_string_lossy().to_string()).unwrap();
+        assert_eq!(preview.name, "workshop-987654");
+        assert_eq!(preview.display_name, "Root Zip Mod");
+        assert_eq!(preview.workshop_id, "987654");
 
         fs::remove_dir_all(&base).unwrap();
     }
