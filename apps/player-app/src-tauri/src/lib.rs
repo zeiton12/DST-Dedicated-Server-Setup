@@ -1,17 +1,41 @@
 use base64::Engine;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
+use std::collections::HashSet;
 use std::fs;
 use std::io::{Cursor, Read, Write};
 use std::path::{Component, Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
-use zip::ZipArchive;
+use zip::write::SimpleFileOptions;
+use zip::{CompressionMethod, ZipArchive, ZipWriter};
 
 const MAX_ZIP_BYTES: u64 = 256 * 1024 * 1024;
 const MAX_EXTRACTED_BYTES: u64 = 512 * 1024 * 1024;
 const MAX_ENTRIES: usize = 5000;
 const WIREGUARD_MSI: &[u8] = include_bytes!("../resources/wireguard-amd64-1.1.1.msi");
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct LocalWorld {
+    name: String,
+    world_id: String,
+    account_id: String,
+    path: String,
+    storage: String,
+    has_caves: bool,
+    size_bytes: u64,
+    modified_at: u64,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct PreparedWorldUpload {
+    file_name: String,
+    base64: String,
+    size_bytes: u64,
+    world_name: String,
+}
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -213,6 +237,495 @@ fn detect_mods_folder() -> String {
         .join("mods")
         .to_string_lossy()
         .to_string()
+}
+
+fn file_name_string(path: &Path) -> String {
+    path.file_name()
+        .map(|name| name.to_string_lossy().to_string())
+        .unwrap_or_default()
+}
+
+fn dir_has_entries(path: &Path) -> bool {
+    fs::read_dir(path)
+        .map(|mut entries| entries.next().is_some())
+        .unwrap_or(false)
+}
+
+fn is_valid_world_dir(path: &Path) -> bool {
+    if !path.join("cluster.ini").is_file() {
+        return false;
+    }
+    path.join("Master.zip").is_file() || dir_has_entries(&path.join("Master").join("save"))
+}
+
+fn world_has_caves(path: &Path) -> bool {
+    path.join("Caves.zip").is_file() || dir_has_entries(&path.join("Caves").join("save"))
+}
+
+fn ini_get(text: &str, wanted_section: &str, wanted_key: &str) -> Option<String> {
+    let mut section = String::new();
+    for raw in text.lines() {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with(';') || line.starts_with('#') {
+            continue;
+        }
+        if line.starts_with('[') && line.ends_with(']') {
+            section = line[1..line.len() - 1].trim().to_string();
+            continue;
+        }
+        if !section.eq_ignore_ascii_case(wanted_section) {
+            continue;
+        }
+        let Some(eq) = line.find('=') else { continue };
+        if !line[..eq].trim().eq_ignore_ascii_case(wanted_key) {
+            continue;
+        }
+        let mut value = line[eq + 1..].trim().to_string();
+        if value.len() >= 2
+            && ((value.starts_with('"') && value.ends_with('"'))
+                || (value.starts_with('\'') && value.ends_with('\'')))
+        {
+            value = value[1..value.len() - 1].to_string();
+        }
+        return Some(value);
+    }
+    None
+}
+
+fn clean_world_name(raw: &str) -> Option<String> {
+    let cleaned: String = raw
+        .chars()
+        .filter(|c| !c.is_control())
+        .collect::<String>()
+        .trim()
+        .chars()
+        .take(80)
+        .collect();
+    let cleaned = cleaned.trim().to_string();
+    if cleaned.is_empty() {
+        None
+    } else {
+        Some(cleaned)
+    }
+}
+
+fn world_display_name(world: &Path) -> String {
+    let ini = fs::read_to_string(world.join("cluster.ini")).unwrap_or_default();
+    if let Some(raw) = ini_get(&ini, "NETWORK", "cluster_name") {
+        if let Some(cleaned) = clean_world_name(&raw) {
+            return cleaned;
+        }
+    }
+    let folder = file_name_string(world);
+    clean_world_name(&folder).unwrap_or_else(|| "Imported World".to_string())
+}
+
+fn accumulate_world_file(path: &Path, stats: &mut (u64, u64)) {
+    let Ok(meta) = fs::metadata(path) else { return };
+    if !meta.is_file() {
+        return;
+    }
+    stats.0 = stats.0.saturating_add(meta.len());
+    if let Ok(modified) = meta.modified() {
+        if let Ok(duration) = modified.duration_since(UNIX_EPOCH) {
+            stats.1 = stats.1.max(duration.as_secs());
+        }
+    }
+}
+
+fn accumulate_world_dir(dir: &Path, stats: &mut (u64, u64)) {
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(current) = stack.pop() {
+        let Ok(entries) = fs::read_dir(&current) else { continue };
+        for entry in entries.flatten() {
+            let Ok(file_type) = entry.file_type() else { continue };
+            let path = entry.path();
+            if file_type.is_dir() {
+                stack.push(path);
+            } else if file_type.is_file() {
+                accumulate_world_file(&path, stats);
+            }
+        }
+    }
+}
+
+fn world_stats(world: &Path) -> (u64, u64) {
+    let mut stats = (0u64, 0u64);
+    accumulate_world_file(&world.join("cluster.ini"), &mut stats);
+    for shard in ["Master", "Caves"] {
+        let zip_path = world.join(format!("{shard}.zip"));
+        if zip_path.is_file() {
+            accumulate_world_file(&zip_path, &mut stats);
+            continue;
+        }
+        let shard_dir = world.join(shard);
+        accumulate_world_dir(&shard_dir.join("save"), &mut stats);
+        for meta in ["leveldataoverride.lua", "worldgenoverride.lua", "modoverrides.lua"] {
+            accumulate_world_file(&shard_dir.join(meta), &mut stats);
+        }
+    }
+    stats
+}
+
+fn account_id_for(world: &Path, root: &Path) -> String {
+    let parts: Vec<String> = world
+        .strip_prefix(root)
+        .ok()
+        .map(|rel| {
+            rel.components()
+                .filter_map(|c| match c {
+                    Component::Normal(value) => Some(value.to_string_lossy().to_string()),
+                    _ => None,
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    match parts.as_slice() {
+        [account, cloud, _] if cloud.eq_ignore_ascii_case("CloudSaves") => account.clone(),
+        [account, _] => account.clone(),
+        _ => "Local".to_string(),
+    }
+}
+
+fn add_local_world(
+    world: &Path,
+    root: &Path,
+    storage: &str,
+    out: &mut Vec<LocalWorld>,
+    seen: &mut HashSet<String>,
+) {
+    let key = world.to_string_lossy().replace('/', "\\").to_ascii_lowercase();
+    if !seen.insert(key) {
+        return;
+    }
+    let (size_bytes, modified_at) = world_stats(world);
+    out.push(LocalWorld {
+        name: world_display_name(world),
+        world_id: file_name_string(world),
+        account_id: account_id_for(world, root),
+        path: world.to_string_lossy().to_string(),
+        storage: storage.to_string(),
+        has_caves: world_has_caves(world),
+        size_bytes,
+        modified_at,
+    });
+}
+
+fn collect_cloud_saves(
+    cloud_dir: &Path,
+    root: &Path,
+    out: &mut Vec<LocalWorld>,
+    seen: &mut HashSet<String>,
+) {
+    let Ok(entries) = fs::read_dir(cloud_dir) else { return };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() && is_valid_world_dir(&path) {
+            add_local_world(&path, root, "Cloud save", out, seen);
+        }
+    }
+}
+
+fn collect_cluster_children(
+    dir: &Path,
+    root: &Path,
+    storage: &str,
+    out: &mut Vec<LocalWorld>,
+    seen: &mut HashSet<String>,
+) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() && is_valid_world_dir(&path) {
+            add_local_world(&path, root, storage, out, seen);
+        }
+    }
+}
+
+fn collect_worlds_in(root: &Path, out: &mut Vec<LocalWorld>, seen: &mut HashSet<String>) {
+    let Ok(entries) = fs::read_dir(root) else { return };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if !path.is_dir() {
+            continue;
+        }
+        let folder = file_name_string(&path);
+        if folder.eq_ignore_ascii_case("CloudSaves") {
+            collect_cloud_saves(&path, root, out, seen);
+            continue;
+        }
+        if folder.eq_ignore_ascii_case("backup")
+            || folder.eq_ignore_ascii_case("client_save")
+            || folder.eq_ignore_ascii_case("cached_mod_manifests")
+            || folder.eq_ignore_ascii_case("motd_cache")
+            || folder.eq_ignore_ascii_case("trash")
+        {
+            continue;
+        }
+        if is_valid_world_dir(&path) {
+            add_local_world(&path, root, "Local cluster", out, seen);
+            continue;
+        }
+        if folder.eq_ignore_ascii_case("MyDedicatedServer") {
+            collect_cluster_children(&path, root, "Local dedicated", out, seen);
+            continue;
+        }
+        // Player account folder: CloudSaves plus local Cluster_* worlds.
+        let Ok(children) = fs::read_dir(&path) else { continue };
+        for child in children.flatten() {
+            let child_path = child.path();
+            if !child_path.is_dir() {
+                continue;
+            }
+            let child_name = file_name_string(&child_path);
+            if child_name.eq_ignore_ascii_case("CloudSaves") {
+                collect_cloud_saves(&child_path, root, out, seen);
+            } else if child_name.eq_ignore_ascii_case("MyDedicatedServer") {
+                collect_cluster_children(&child_path, root, "Local dedicated", out, seen);
+            } else if !child_name.eq_ignore_ascii_case("client_save")
+                && is_valid_world_dir(&child_path)
+            {
+                add_local_world(&child_path, root, "Local cluster", out, seen);
+            }
+        }
+    }
+}
+
+fn sort_local_worlds(worlds: &mut [LocalWorld]) {
+    worlds.sort_by(|a, b| {
+        b.modified_at
+            .cmp(&a.modified_at)
+            .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+    });
+}
+
+#[cfg(test)]
+fn scan_worlds_in(root: &Path) -> Vec<LocalWorld> {
+    let mut worlds = Vec::new();
+    let mut seen = HashSet::new();
+    collect_worlds_in(root, &mut worlds, &mut seen);
+    sort_local_worlds(&mut worlds);
+    worlds
+}
+
+fn dst_data_roots() -> Vec<PathBuf> {
+    let mut candidates = Vec::new();
+    if let Ok(profile) = std::env::var("USERPROFILE") {
+        candidates.push(PathBuf::from(profile).join("Documents").join("Klei").join("DoNotStarveTogether"));
+    }
+    for key in ["OneDrive", "OneDriveConsumer", "OneDriveCommercial"] {
+        if let Ok(onedrive) = std::env::var(key) {
+            candidates.push(PathBuf::from(onedrive).join("Documents").join("Klei").join("DoNotStarveTogether"));
+        }
+    }
+    let mut seen = HashSet::new();
+    candidates
+        .into_iter()
+        .filter(|path| {
+            path.is_dir()
+                && seen.insert(path.to_string_lossy().replace('/', "\\").to_ascii_lowercase())
+        })
+        .collect()
+}
+
+#[tauri::command]
+fn scan_local_worlds() -> Result<Vec<LocalWorld>, String> {
+    let roots = dst_data_roots();
+    if roots.is_empty() {
+        return Err(
+            "No Don't Starve Together folder was found at Documents\\Klei\\DoNotStarveTogether."
+                .to_string(),
+        );
+    }
+    let mut worlds = Vec::new();
+    let mut seen = HashSet::new();
+    for root in roots {
+        collect_worlds_in(&root, &mut worlds, &mut seen);
+    }
+    sort_local_worlds(&mut worlds);
+    Ok(worlds)
+}
+
+fn allowed_world_path(path: &Path) -> Result<PathBuf, String> {
+    let canonical = fs::canonicalize(path).map_err(|e| format!("Cannot read world folder: {e}"))?;
+    if !is_valid_world_dir(&canonical) {
+        return Err(
+            "That folder is not a DST world (expected cluster.ini plus Master.zip or Master/save)."
+                .to_string(),
+        );
+    }
+    let roots = dst_data_roots();
+    let target = canonical.to_string_lossy().replace('/', "\\").to_ascii_lowercase();
+    for root in roots {
+        let root_canon = fs::canonicalize(&root).unwrap_or(root);
+        let root_text = root_canon
+            .to_string_lossy()
+            .replace('/', "\\")
+            .trim_end_matches('\\')
+            .to_ascii_lowercase();
+        if target == root_text || target.starts_with(&format!("{root_text}\\")) {
+            return Ok(canonical);
+        }
+    }
+    Err("Only worlds under Documents\\Klei\\DoNotStarveTogether can be uploaded.".to_string())
+}
+
+fn sanitize_world_file_name(name: &str) -> String {
+    let mut out = String::new();
+    for ch in name.chars() {
+        if out.len() >= 48 {
+            break;
+        }
+        if ch.is_ascii_alphanumeric() || matches!(ch, '_' | '.' | '-') {
+            out.push(ch);
+        } else if !out.is_empty() && !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    let trimmed = out.trim_matches(|c| c == '.' || c == '-' || c == '_');
+    if trimmed.is_empty() {
+        "world".to_string()
+    } else {
+        trimmed.chars().take(48).collect()
+    }
+}
+
+fn add_zip_file(
+    writer: &mut ZipWriter<Cursor<Vec<u8>>>,
+    source: &Path,
+    entry_name: &str,
+    options: SimpleFileOptions,
+) -> Result<(), String> {
+    writer
+        .start_file(entry_name, options)
+        .map_err(|e| format!("Cannot add {entry_name} to world zip: {e}"))?;
+    let mut input =
+        fs::File::open(source).map_err(|e| format!("Cannot read {}: {e}", source.display()))?;
+    let mut buffer = [0u8; 65536];
+    loop {
+        let read = input
+            .read(&mut buffer)
+            .map_err(|e| format!("Cannot read {}: {e}", source.display()))?;
+        if read == 0 {
+            break;
+        }
+        writer
+            .write_all(&buffer[..read])
+            .map_err(|e| format!("Cannot write {entry_name} to world zip: {e}"))?;
+    }
+    Ok(())
+}
+
+fn add_zip_dir(
+    writer: &mut ZipWriter<Cursor<Vec<u8>>>,
+    source_dir: &Path,
+    zip_prefix: &str,
+    options: SimpleFileOptions,
+) -> Result<(), String> {
+    if !source_dir.is_dir() {
+        return Ok(());
+    }
+    let mut stack = vec![(source_dir.to_path_buf(), zip_prefix.trim_end_matches('/').to_string())];
+    while let Some((dir, prefix)) = stack.pop() {
+        let entries = fs::read_dir(&dir)
+            .map_err(|e| format!("Cannot read {}: {e}", dir.display()))?;
+        let mut items: Vec<(String, PathBuf, fs::FileType)> = Vec::new();
+        for entry in entries.flatten() {
+            let Ok(file_type) = entry.file_type() else { continue };
+            items.push((
+                entry.file_name().to_string_lossy().to_string(),
+                entry.path(),
+                file_type,
+            ));
+        }
+        items.sort_by(|a, b| a.0.to_lowercase().cmp(&b.0.to_lowercase()));
+        for (name, path, file_type) in items {
+            let entry_name = format!("{prefix}/{}", name.replace('\\', "/"));
+            if file_type.is_dir() {
+                stack.push((path, entry_name));
+            } else if file_type.is_file() {
+                add_zip_file(writer, &path, &entry_name, options)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn add_world_shard(
+    writer: &mut ZipWriter<Cursor<Vec<u8>>>,
+    world: &Path,
+    shard: &str,
+    deflated: SimpleFileOptions,
+    stored: SimpleFileOptions,
+) -> Result<bool, String> {
+    let zip_path = world.join(format!("{shard}.zip"));
+    if zip_path.is_file() {
+        add_zip_file(writer, &zip_path, &format!("{shard}.zip"), stored)?;
+        return Ok(true);
+    }
+    let shard_dir = world.join(shard);
+    let save_dir = shard_dir.join("save");
+    if !dir_has_entries(&save_dir) {
+        return Ok(false);
+    }
+    add_zip_dir(writer, &save_dir, &format!("{shard}/save"), deflated)?;
+    for meta in ["leveldataoverride.lua", "worldgenoverride.lua", "modoverrides.lua"] {
+        let path = shard_dir.join(meta);
+        if path.is_file() {
+            add_zip_file(writer, &path, &format!("{shard}/{meta}"), deflated)?;
+        }
+    }
+    Ok(true)
+}
+
+fn prepare_world_upload(world: &Path) -> Result<PreparedWorldUpload, String> {
+    if !is_valid_world_dir(world) {
+        return Err(
+            "This folder is not a DST world (expected cluster.ini plus Master.zip or Master/save)."
+                .to_string(),
+        );
+    }
+    let world_name = world_display_name(world);
+    let file_name = format!("{}.zip", sanitize_world_file_name(&world_name));
+    let deflated = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
+    let stored = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
+
+    let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
+    add_zip_file(
+        &mut writer,
+        &world.join("cluster.ini"),
+        "cluster.ini",
+        deflated,
+    )?;
+    if !add_world_shard(&mut writer, world, "Master", deflated, stored)? {
+        return Err("This world folder has no Master.zip or Master/save to upload.".to_string());
+    }
+    let _ = add_world_shard(&mut writer, world, "Caves", deflated, stored)?;
+    let cursor = writer
+        .finish()
+        .map_err(|e| format!("Cannot finish world zip: {e}"))?;
+    let bytes = cursor.into_inner();
+    if bytes.is_empty() {
+        return Err("Prepared world zip is empty.".to_string());
+    }
+    if bytes.len() as u64 > MAX_ZIP_BYTES {
+        return Err("World zip is larger than 256 MB. Upload a smaller save or clean old logs/snapshots.".to_string());
+    }
+    let size_bytes = bytes.len() as u64;
+    let base64 = base64::engine::general_purpose::STANDARD.encode(&bytes);
+    Ok(PreparedWorldUpload {
+        file_name,
+        base64,
+        size_bytes,
+        world_name,
+    })
+}
+
+#[tauri::command]
+fn prepare_world_zip_base64(path: String) -> Result<PreparedWorldUpload, String> {
+    let raw = PathBuf::from(path.trim());
+    let canonical = allowed_world_path(&raw)?;
+    prepare_world_upload(&canonical)
 }
 
 #[derive(Deserialize)]
@@ -663,6 +1176,8 @@ pub fn run() {
             open_url,
             copy_text,
             probe_presence,
+            scan_local_worlds,
+            prepare_world_zip_base64,
         ])
         .run(tauri::generate_context!())
         .expect("error while running DST Hosting Player");
@@ -671,8 +1186,6 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use zip::write::SimpleFileOptions;
-    use zip::{CompressionMethod, ZipWriter};
 
     fn temp_root(label: &str) -> PathBuf {
         let nonce = SystemTime::now()
@@ -789,6 +1302,87 @@ mod tests {
         let err = install_mod_zip(no_encoded, "mod".into(), no_sha, root.to_string_lossy().to_string()).unwrap_err();
         assert!(err.contains("modinfo.lua"), "{err}");
         assert!(!root.join("mod").exists());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn scan_worlds_in_detects_cloud_and_local_clusters() {
+        let root = temp_root("scanworlds");
+        let cloud = root
+            .join("12345")
+            .join("CloudSaves")
+            .join("75074B99A57B3147");
+        fs::create_dir_all(&cloud).unwrap();
+        fs::write(
+            cloud.join("cluster.ini"),
+            "[NETWORK]\ncluster_name = NewDarwin\n[SHARD]\nshard_enabled = true\n",
+        )
+        .unwrap();
+        fs::write(
+            cloud.join("Master.zip"),
+            zip_bytes(&[("save/saveindex", b"master-data")]),
+        )
+        .unwrap();
+        fs::write(
+            cloud.join("Caves.zip"),
+            zip_bytes(&[("save/saveindex", b"caves-data")]),
+        )
+        .unwrap();
+
+        let local = root.join("12345").join("Cluster_Local");
+        fs::create_dir_all(local.join("Master").join("save")).unwrap();
+        fs::create_dir_all(local.join("Caves").join("save")).unwrap();
+        fs::write(
+            local.join("cluster.ini"),
+            "[NETWORK]\ncluster_name = Local World\n[SHARD]\nshard_enabled = true\n",
+        )
+        .unwrap();
+        fs::write(local.join("Master").join("save").join("saveindex"), "m").unwrap();
+        fs::write(local.join("Caves").join("save").join("saveindex"), "c").unwrap();
+        fs::write(local.join("Master").join("server_log.txt"), "ignore").unwrap();
+        fs::create_dir_all(root.join("12345").join("client_save")).unwrap();
+
+        let worlds = scan_worlds_in(&root);
+        assert_eq!(worlds.len(), 2);
+        let cloud_world = worlds.iter().find(|w| w.name == "NewDarwin").unwrap();
+        assert_eq!(cloud_world.storage, "Cloud save");
+        assert_eq!(cloud_world.world_id, "75074B99A57B3147");
+        assert_eq!(cloud_world.account_id, "12345");
+        assert!(cloud_world.has_caves);
+        assert!(cloud_world.size_bytes > 0);
+
+        let local_world = worlds.iter().find(|w| w.name == "Local World").unwrap();
+        assert_eq!(local_world.storage, "Local cluster");
+        assert!(local_world.has_caves);
+
+        let cloud_prepared = prepare_world_upload(&cloud).unwrap();
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(cloud_prepared.base64.as_bytes())
+            .unwrap();
+        let mut zip = ZipArchive::new(Cursor::new(bytes)).unwrap();
+        let mut names: Vec<String> = (0..zip.len())
+            .map(|i| zip.by_index(i).unwrap().name().to_string())
+            .collect();
+        names.sort();
+        assert_eq!(names, vec!["Caves.zip", "Master.zip", "cluster.ini"]);
+
+        let local_prepared = prepare_world_upload(&local).unwrap();
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(local_prepared.base64.as_bytes())
+            .unwrap();
+        let mut zip = ZipArchive::new(Cursor::new(bytes)).unwrap();
+        let mut names: Vec<String> = (0..zip.len())
+            .map(|i| zip.by_index(i).unwrap().name().to_string())
+            .collect();
+        names.sort();
+        assert!(names.contains(&"cluster.ini".to_string()));
+        assert!(names.contains(&"Master/save/saveindex".to_string()));
+        assert!(names.contains(&"Caves/save/saveindex".to_string()));
+        assert!(!names.iter().any(|n| n.contains("server_log")));
+
+        let invalid = root.join("12345").join("not-a-world");
+        fs::create_dir_all(&invalid).unwrap();
+        assert!(prepare_world_upload(&invalid).is_err());
         let _ = fs::remove_dir_all(&root);
     }
 }

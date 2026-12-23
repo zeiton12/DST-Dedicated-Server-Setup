@@ -120,6 +120,21 @@ curl -fsS -X POST "$BASE/api/worlds/smoke-world/load" -H "$AUTH" | jq -e '.succe
 curl -fsS -X DELETE "$BASE/api/worlds/smoke-world" -H "$AUTH" | jq -e '.success == true' >/dev/null
 curl -fsS "$BASE/api/worlds" -H "$AUTH" | jq -e 'length == 0' >/dev/null
 
+say "player world import: approved player uploads CloudSave ZIP into Hosting saved worlds"
+python - <<'PY'
+import io, zipfile
+master = io.BytesIO()
+with zipfile.ZipFile(master, 'w') as z:
+    z.writestr('save/saveindex', 'import-master')
+    z.writestr('leveldataoverride.lua', 'return {\n id="SURVIVAL_TOGETHER",\n name="Survival",\n desc="Smoke",\n location="forest",\n overrides={}\n}\n')
+with zipfile.ZipFile('cloud-import.zip', 'w') as z:
+    z.writestr('cluster.ini', '[NETWORK]\ncluster_name = Imported Smoke\n[SHARD]\nshard_enabled = false\n')
+    z.writestr('Master.zip', master.getvalue())
+PY
+curl -fsS -X POST "$BASE/api/worlds/import" -H "Authorization: Bearer $UTOKEN" -F "file=@cloud-import.zip" | tee imported-world.json | jq -e '.success == true and (.output | contains("Imported-Smoke"))' >/dev/null
+curl -fsS "$BASE/api/worlds" -H "$AUTH" | jq -e 'any(.[]; .name == "Imported-Smoke" and .clusterName == "Imported Smoke")' >/dev/null
+curl -fsS -X DELETE "$BASE/api/worlds/Imported-Smoke" -H "$AUTH" | jq -e '.success == true' >/dev/null
+
 say "hosting: settings, schema, presets, mod configs, regenerate"
 curl -fsS "$BASE/hosting-schema.json" | jq -e '(.cluster | length) > 0 and (.world | length) > 100' >/dev/null
 curl -fsS "$BASE/api/hosting/settings" -H "$AUTH" | jq -e '.cluster.cluster_name != null and .masterPreset != null' >/dev/null

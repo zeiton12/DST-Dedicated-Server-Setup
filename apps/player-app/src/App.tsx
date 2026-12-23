@@ -12,8 +12,11 @@ type PeerConfigDto = { name: string; address: string; config: string };
 type JoinInfoDto = { mode: string; requiresTunnel: boolean; connectHost: string; port: number; password: string | null; clusterName: string; cavesEnabled: boolean };
 type WgStatus = { installed: boolean; exePath: string; configPath: string; configExists: boolean; tunnelRunning: boolean };
 type ImportedMod = { name: string; sha256: string; sizeBytes: number; path: string; files: number };
+type LocalWorld = { name: string; worldId: string; accountId: string; path: string; storage: string; hasCaves: boolean; sizeBytes: number; modifiedAt: number };
+type PreparedWorldUpload = { fileName: string; base64: string; sizeBytes: number; worldName: string };
+type CommandResult = { success: boolean; output: string; error?: string | null };
 type RegistrationConfig = { open: boolean };
-type Page = "home" | "mods" | "wireguard" | "account" | "commands";
+type Page = "home" | "mods" | "import" | "wireguard" | "account" | "commands";
 type SyncState = { running: boolean; current: string; done: number; total: number; log: string[] };
 type Toast = { kind: "ok" | "error" | "warn" | "info"; text: string };
 
@@ -73,6 +76,54 @@ function bytesToBase64(bytes: Uint8Array): string {
     binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
   }
   return btoa(binary);
+}
+function base64ToBytes(value: string): Uint8Array {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+function formatEpochDate(seconds: number): string {
+  if (!seconds) return "Unknown";
+  const d = new Date(seconds * 1000);
+  return Number.isNaN(d.getTime()) ? "Unknown" : d.toLocaleString();
+}
+function parseUploadResponse(value: unknown): CommandResult | null {
+  if (!value || typeof value !== "object") return null;
+  const success = "success" in value && typeof value.success === "boolean" ? value.success : true;
+  const output = "output" in value && typeof value.output === "string" ? value.output : "";
+  const error = "error" in value && typeof value.error === "string" ? value.error : undefined;
+  return { success, output, error };
+}
+function uploadWithProgress(
+  url: string,
+  token: string,
+  form: FormData,
+  onProgress?: (loaded: number, total: number) => void,
+): Promise<CommandResult> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", url);
+    xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+    xhr.setRequestHeader("X-DSTHost-Client", "player");
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress?.(e.loaded, e.total); };
+    xhr.onerror = () => reject(new Error("Upload failed (network error)."));
+    xhr.onload = () => {
+      let data: CommandResult | null = null;
+      try {
+        const raw: unknown = JSON.parse(xhr.responseText);
+        data = parseUploadResponse(raw);
+      } catch { /* not JSON */ }
+      const message = data?.error || data?.output;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        if (data && !data.success) reject(new ApiError(xhr.status, message || "Upload failed."));
+        else resolve(data ?? { success: true, output: "" });
+      } else {
+        reject(new ApiError(xhr.status, message || `HTTP ${xhr.status}`));
+      }
+    };
+    xhr.send(form);
+  });
 }
 function formatBytes(n: number): string {
   if (n >= 1e9) return `${(n / 1e9).toFixed(2)} GB`;
@@ -135,6 +186,7 @@ function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; c
 const navItems: { page: Page; label: string; icon: IconName }[] = [
   { page: "home", label: "Home", icon: "home" },
   { page: "mods", label: "Mods", icon: "puzzle" },
+  { page: "import", label: "Import", icon: "upload" },
   { page: "wireguard", label: "WireGuard", icon: "shield" },
   { page: "account", label: "Account", icon: "user" },
   { page: "commands", label: "Commands", icon: "terminal" },
@@ -142,6 +194,7 @@ const navItems: { page: Page; label: string; icon: IconName }[] = [
 const pageMeta: Record<Page, { crumb: string; title: string }> = {
   home: { crumb: "Player / Home", title: "Home" },
   mods: { crumb: "Player / Mods", title: "Mods" },
+  import: { crumb: "Player / Import", title: "Import World" },
   wireguard: { crumb: "Player / WireGuard", title: "WireGuard" },
   account: { crumb: "Player / Account", title: "Account" },
   commands: { crumb: "Player / Commands", title: "Commands & Help" },
@@ -170,6 +223,12 @@ export default function App() {
   const [modsFolder, setModsFolder] = useState(() => localStorage.getItem(LS_MODS) ?? "");
   const [installedMods, setInstalledMods] = useState<ModCheckResult[]>([]);
   const [transferActivity, setTransferActivity] = useState<TransferActivity | null>(null);
+  const [localWorlds, setLocalWorlds] = useState<LocalWorld[]>([]);
+  const [localWorldsLoading, setLocalWorldsLoading] = useState(false);
+  const [localWorldsError, setLocalWorldsError] = useState("");
+  const [worldBusy, setWorldBusy] = useState("");
+  const [worldTransfer, setWorldTransfer] = useState<TransferActivity | null>(null);
+  const [worldImportMessage, setWorldImportMessage] = useState("");
   const [sync, setSync] = useState<SyncState>({ running: false, current: "", done: 0, total: 0, log: [] });
   const [peer, setPeer] = useState<PeerConfigDto | null>(null);
   const [peerError, setPeerError] = useState("");
@@ -200,6 +259,12 @@ export default function App() {
     setHealthError("");
     setMods([]);
     setModsError("");
+    setLocalWorlds([]);
+    setLocalWorldsLoading(false);
+    setLocalWorldsError("");
+    setWorldBusy("");
+    setWorldTransfer(null);
+    setWorldImportMessage("");
     setSync({ running: false, current: "", done: 0, total: 0, log: [] });
     setPage("home");
     setAuthMode("login");
@@ -435,6 +500,25 @@ export default function App() {
     if (!isApproved) return;
     void loadMods();
   }, [isApproved, loadMods]);
+
+  const loadLocalWorlds = useCallback(async () => {
+    setLocalWorldsLoading(true);
+    try {
+      const list = await invoke<LocalWorld[]>("scan_local_worlds");
+      setLocalWorlds(list);
+      setLocalWorldsError("");
+    } catch (e) {
+      setLocalWorlds([]);
+      setLocalWorldsError(errText(e));
+    } finally {
+      setLocalWorldsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isApproved || page !== "import") return;
+    void loadLocalWorlds();
+  }, [isApproved, page, loadLocalWorlds]);
 
   useEffect(() => {
     if (!isApproved || !offlineMode) return;
@@ -730,6 +814,84 @@ export default function App() {
     }
   }
 
+  function serverHostname(): string {
+    try { return new URL(serverUrl).hostname; } catch { return "server"; }
+  }
+
+  async function uploadWorldArchive(fileName: string, blob: Blob, displayName: string, sizeBytes: number): Promise<string> {
+    if (!serverUrl || !token) throw new Error("Sign in to upload worlds.");
+    const startedAt = Date.now();
+    setWorldTransfer({
+      id: `world-upload-${startedAt}`,
+      direction: "out",
+      status: "transferring",
+      fileName,
+      size: Math.max(1, sizeBytes),
+      bytes: 0,
+      startedAt,
+      peer: { name: displayName || "Server", ip: serverHostname() },
+    });
+    const form = new FormData();
+    form.append("file", blob, fileName);
+    const result = await uploadWithProgress(`${serverUrl}/api/worlds/import`, token, form, (loaded) => {
+      setWorldTransfer((prev) => prev ? { ...prev, bytes: Math.min(prev.size, loaded) } : prev);
+    });
+    setWorldTransfer((prev) => prev ? { ...prev, bytes: prev.size, status: "complete" } : prev);
+    return result.output || "World uploaded to Hosting saved worlds.";
+  }
+
+  async function uploadDetectedWorld(world: LocalWorld) {
+    if (worldBusy) return;
+    setWorldBusy(`local:${world.path}`);
+    setWorldImportMessage("");
+    const startedAt = Date.now();
+    setWorldTransfer({
+      id: `world-prep-${startedAt}`,
+      direction: "out",
+      status: "connecting",
+      fileName: `${world.worldId}.zip`,
+      size: Math.max(1, world.sizeBytes),
+      bytes: 0,
+      startedAt,
+      peer: { name: world.name, ip: serverHostname() },
+    });
+    try {
+      const prepared = await invoke<PreparedWorldUpload>("prepare_world_zip_base64", { path: world.path });
+      const bytes = base64ToBytes(prepared.base64);
+      const blob = new Blob([bytes.slice()], { type: "application/zip" });
+      const message = await uploadWorldArchive(prepared.fileName, blob, prepared.worldName || world.name, bytes.length);
+      setWorldImportMessage(message);
+      setToast({ kind: "ok", text: message });
+    } catch (e) {
+      const message = errText(e);
+      setWorldTransfer((prev) => prev ? { ...prev, status: "failed", error: message } : prev);
+      if (apiStatus(e) === 401) clearAuth(message);
+      else setToast({ kind: "error", text: message });
+    } finally {
+      setWorldBusy("");
+    }
+  }
+
+  async function uploadManualWorld(file: File): Promise<boolean> {
+    if (worldBusy) return false;
+    setWorldBusy("manual");
+    setWorldImportMessage("");
+    try {
+      const message = await uploadWorldArchive(file.name, file, "Manual import", file.size);
+      setWorldImportMessage(message);
+      setToast({ kind: "ok", text: message });
+      return true;
+    } catch (e) {
+      const message = errText(e);
+      setWorldTransfer((prev) => prev ? { ...prev, status: "failed", error: message } : prev);
+      if (apiStatus(e) === 401) clearAuth(message);
+      else setToast({ kind: "error", text: message });
+      return false;
+    } finally {
+      setWorldBusy("");
+    }
+  }
+
   async function saveKleiId(kleiId: string) {
     try {
       const updated = await request<UserDto>(serverUrl, "/api/auth/klei-id", { method: "POST", token, body: { kleiId: kleiId.trim() || null } });
@@ -926,6 +1088,19 @@ export default function App() {
               installedMods={installedMods}
               transferActivity={transferActivity}
               clusterName={health?.clusterName || "the server"}
+            />
+          )}
+          {page === "import" && (
+            <ImportPage
+              worlds={localWorlds}
+              loading={localWorldsLoading}
+              error={localWorldsError}
+              onRefresh={() => { void loadLocalWorlds(); }}
+              busy={worldBusy}
+              onUploadWorld={(world) => { void uploadDetectedWorld(world); }}
+              onUploadManual={uploadManualWorld}
+              transferActivity={worldTransfer}
+              importMessage={worldImportMessage}
             />
           )}
           {page === "wireguard" && (
@@ -1578,6 +1753,178 @@ function ModsPage(props: {
               </div>
             </div>
           )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ImportPage(props: {
+  worlds: LocalWorld[];
+  loading: boolean;
+  error: string;
+  onRefresh: () => void;
+  busy: string;
+  onUploadWorld: (world: LocalWorld) => void;
+  onUploadManual: (file: File) => Promise<boolean>;
+  transferActivity: TransferActivity | null;
+  importMessage: string;
+}) {
+  const { worlds, loading, error, onRefresh, busy, onUploadWorld, onUploadManual, transferActivity, importMessage } = props;
+  const [manualFile, setManualFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const manualBusy = busy === "manual";
+
+  async function handleManualUpload() {
+    if (!manualFile || busy) return;
+    const ok = await onUploadManual(manualFile);
+    if (ok) {
+      setManualFile(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
+
+  return (
+    <div style={{ height: "100%", overflow: "auto", paddingBottom: 8 }}>
+      <div className="mod-two-col">
+        <div className="stack">
+          <div className="card compact hero mod-hero">
+            <div className="card-head" style={{ marginBottom: 8 }}>
+              <div>
+                <h2>Import a world to the server</h2>
+                <div className="sub">Detect worlds saved on this PC and upload a copy to the server&apos;s Hosting saved worlds.</div>
+              </div>
+              <button type="button" className="btn ghost sm" disabled={loading || Boolean(busy)} onClick={onRefresh}>
+                {loading ? <span className="spinner" /> : <Icon name="refresh" />} Rescan
+              </button>
+            </div>
+            <div className="callout info">
+              <Icon name="info" />
+              <div>Uploading does not replace the active server world. After upload, open the web panel → <b>Hosting</b>, stop the server, then <b>Load</b> the new saved world.</div>
+            </div>
+            {importMessage && (
+              <div className="callout info" style={{ marginTop: 12 }}>
+                <Icon name="check" />
+                <div>{importMessage}</div>
+              </div>
+            )}
+          </div>
+
+          <div className="card">
+            <div className="card-head" style={{ marginBottom: 10 }}>
+              <div>
+                <h2>Worlds on this PC</h2>
+                <div className="sub">Detected under <span className="mono">Documents\Klei\DoNotStarveTogether</span> — account CloudSaves and local Cluster folders.</div>
+              </div>
+              <Badge tone={worlds.length ? "info" : "pending"}>{worlds.length} found</Badge>
+            </div>
+            {error && (
+              <div className="callout danger" style={{ marginBottom: 12 }}>
+                <Icon name="alert" />
+                <div>{error}</div>
+              </div>
+            )}
+            {loading ? (
+              <div className="row small muted"><span className="spinner" /> Scanning local DST worlds…</div>
+            ) : worlds.length === 0 ? (
+              <div className="callout">
+                <Icon name="folder" />
+                <div>
+                  <b>No DST worlds detected.</b> Host or enter a world in DST once so it saves under <span className="mono">Documents\Klei\DoNotStarveTogether\&lt;account&gt;</span>, then press Rescan. You can still upload a ZIP manually on the right.
+                </div>
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+                {worlds.map((world) => {
+                  const thisBusy = busy === `local:${world.path}`;
+                  return (
+                    <div key={world.path} className="mod-row">
+                      <div className="mod-icon installed"><Icon name="archive" /></div>
+                      <div className="grow">
+                        <div className="mod-name">{world.name}</div>
+                        <div className="mod-meta">
+                          {world.storage} · folder <span className="mono">{world.worldId}</span> · account <span className="mono">{world.accountId}</span>
+                        </div>
+                        <div className="mod-meta">
+                          {formatBytes(world.sizeBytes)} · {world.hasCaves ? "Forest + Caves" : "Forest only"} · modified {formatEpochDate(world.modifiedAt)}
+                        </div>
+                      </div>
+                      <button type="button" className="btn primary sm" disabled={Boolean(busy)} onClick={() => onUploadWorld(world)}>
+                        {thisBusy ? <span className="spinner" /> : <Icon name="upload" />} {thisBusy ? "Uploading…" : "Upload"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="stack">
+          {transferActivity && <TransferCard activity={transferActivity} />}
+
+          <div className="card">
+            <h2>Manual import</h2>
+            <div className="sub">Choose a ZIP that already contains your world files. The server validates it and adds it as a saved world.</div>
+            <div className="stack gap12" style={{ marginTop: 12 }}>
+              <label className="btn ghost block" style={{ cursor: manualBusy ? "default" : "pointer" }}>
+                <Icon name="archive" /> {manualFile ? "Change world ZIP" : "Choose world ZIP"}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".zip,application/zip"
+                  style={{ display: "none" }}
+                  disabled={Boolean(busy)}
+                  onChange={(e) => { setManualFile(e.target.files?.[0] ?? null); }}
+                />
+              </label>
+              {manualFile && (
+                <div className="folder-pill">
+                  <Icon name="archive" />
+                  <span>{manualFile.name} · {formatBytes(manualFile.size)}</span>
+                </div>
+              )}
+              <button type="button" className="btn primary block" disabled={!manualFile || Boolean(busy)} onClick={() => { void handleManualUpload(); }}>
+                {manualBusy ? <span className="spinner" /> : <Icon name="upload" />} {manualBusy ? "Uploading…" : "Upload ZIP to server"}
+              </button>
+            </div>
+          </div>
+
+          <div className="card">
+            <h2>What to include in the ZIP</h2>
+            <div className="stack gap12" style={{ marginTop: 10 }}>
+              <div className="setup-note">
+                <Badge tone="info" dot={false}>1</Badge>
+                <div>
+                  <b>Easiest — CloudSave world</b><br />
+                  Zip the world folder from <span className="mono">...\CloudSaves\&lt;world-id&gt;</span>. It contains:
+                  <div className="codebox mt6">{`cluster.ini
+Master.zip     (save/ + world overrides)
+Caves.zip      (optional)`}</div>
+                </div>
+              </div>
+              <div className="setup-note">
+                <Badge tone="info" dot={false}>2</Badge>
+                <div>
+                  <b>Local / dedicated cluster folder</b><br />
+                  Zip the <span className="mono">Cluster_*</span> folder (or its contents) with:
+                  <div className="codebox mt6">{`cluster.ini
+Master/save/...
+Caves/save/...                 (optional)
+Master/leveldataoverride.lua   (optional)
+Master/modoverrides.lua        (optional)`}</div>
+                </div>
+              </div>
+              <div className="setup-note">
+                <Badge tone="info" dot={false}>3</Badge>
+                <div><b>Saved-world download</b><br />A ZIP downloaded from Hosting (<span className="mono">world.json</span> + <span className="mono">Master/save</span>) can also be uploaded here.</div>
+              </div>
+              <div className="callout">
+                <Icon name="alert" />
+                <div>Do not upload only <span className="mono">client_save</span>, mods, logs, or an unzipped folder. Maximum upload is 300 MB; keep the app open until the progress card completes.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -36,6 +36,7 @@ public interface IServerControl
     Task<RollbackInfoDto> GetRollbackInfoAsync(CancellationToken ct = default);
     Task<CommandResult> RollbackAsync(int count, CancellationToken ct = default);
     Task<List<SavedWorldDto>> ListSavedWorldsAsync(CancellationToken ct = default);
+    Task<CommandResult> ImportSavedWorldAsync(Stream zipStream, string? suggestedName = null, CancellationToken ct = default);
     Task<CommandResult> SaveWorldAsync(string name, CancellationToken ct = default);
     Task<CommandResult> LoadWorldAsync(string name, CancellationToken ct = default);
     Task<CommandResult> DeleteCurrentWorldAsync(CancellationToken ct = default);

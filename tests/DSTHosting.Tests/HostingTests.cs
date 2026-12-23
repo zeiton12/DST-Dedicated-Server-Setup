@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Text;
 using DSTHosting.Core;
 using DSTHosting.Panel;
 using Xunit;
@@ -497,6 +498,127 @@ public class HostingTests
     }
 
     [Fact]
+    public async Task MockControl_ImportSavedWorldFromCloudSaveZip()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "dst-import-cloud-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var options = MakeOptions(root);
+            var control = new MockServerControl(options);
+            Directory.CreateDirectory(Path.Combine(options.ModsDir, "coolmod"));
+            var masterZip = ZipBytes(
+                ("save/saveindex", Encoding.UTF8.GetBytes("master-data")),
+                ("save/session/S1/data", Encoding.UTF8.GetBytes("session-data")),
+                ("leveldataoverride.lua", Encoding.UTF8.GetBytes("return {\n  desc=\"Dark\",\n  id=\"COMPLETE_DARKNESS\",\n  location=\"forest\",\n  name=\"Darkness\",\n  overrides={}\n}\n")),
+                ("modoverrides.lua", Encoding.UTF8.GetBytes("return {\n  [\"coolmod\"] = { enabled = true, configuration_options = {} },\n}\n")),
+                ("server_log.txt", Encoding.UTF8.GetBytes("ignore this log")));
+            var cavesZip = ZipBytes(
+                ("save/saveindex", Encoding.UTF8.GetBytes("caves-data")),
+                ("leveldataoverride.lua", Encoding.UTF8.GetBytes("return {\n  desc=\"Caves\",\n  id=\"DST_CAVE\",\n  location=\"cave\",\n  name=\"Caves\",\n  overrides={}\n}\n")));
+
+            using var outer = OuterZip(
+                ("cluster.ini", Encoding.UTF8.GetBytes("[GAMEPLAY]\ngame_mode = survival\n[NETWORK]\ncluster_name = Imported Host\n[SHARD]\nshard_enabled = true\n")),
+                ("Master.zip", masterZip),
+                ("Caves.zip", cavesZip));
+            var imported = await control.ImportSavedWorldAsync(outer, "irrelevant-file-name");
+            Assert.True(imported.Success, imported.Error);
+            Assert.Contains("Imported-Host", imported.Output);
+
+            var slot = Assert.Single(await control.ListSavedWorldsAsync());
+            Assert.Equal("Imported-Host", slot.Name);
+            Assert.Equal("Imported Host", slot.ClusterName);
+            Assert.True(slot.CavesEnabled);
+            Assert.Equal("COMPLETE_DARKNESS", slot.MasterPreset);
+            Assert.Equal("DST_CAVE", slot.CavesPreset);
+            Assert.Contains("coolmod", slot.EnabledMods ?? new List<string>());
+
+            // Same content upload is recognized instead of creating a duplicate slot.
+            using var duplicateStream = OuterZip(
+                ("cluster.ini", Encoding.UTF8.GetBytes("[NETWORK]\ncluster_name = Imported Host\n")),
+                ("Master.zip", masterZip),
+                ("Caves.zip", cavesZip));
+            var duplicate = await control.ImportSavedWorldAsync(duplicateStream, "Imported Host");
+            Assert.True(duplicate.Success, duplicate.Error);
+            Assert.Contains("Imported-Host", duplicate.Output);
+            Assert.Single(await control.ListSavedWorldsAsync());
+
+            using (var saved = ZipFile.OpenRead(Path.Combine(options.DataDir, "worlds", slot.Name + ".zip")))
+            {
+                Assert.Null(saved.GetEntry("Master/server_log.txt"));
+                Assert.NotNull(saved.GetEntry("Master/save/saveindex"));
+                Assert.NotNull(saved.GetEntry("Caves/save/saveindex"));
+                Assert.NotNull(saved.GetEntry("Master/modoverrides.lua"));
+            }
+
+            var loaded = await control.LoadWorldAsync(slot.Name);
+            Assert.True(loaded.Success, loaded.Error);
+            Assert.Equal("master-data", File.ReadAllText(Path.Combine(options.MasterDir, "save", "saveindex")));
+            Assert.Equal("caves-data", File.ReadAllText(Path.Combine(options.CavesDir, "save", "saveindex")));
+            var cluster = IniDocument.Parse(File.ReadAllText(Path.Combine(options.ClusterDir, "cluster.ini")));
+            Assert.Equal("Imported Host", cluster.Get("NETWORK", "cluster_name"));
+            Assert.True(cluster.GetBool("SHARD", "shard_enabled"));
+            Assert.Contains("coolmod", File.ReadAllText(Path.Combine(options.MasterDir, "modoverrides.lua")));
+            Assert.True(Directory.Exists(Path.Combine(options.ServerDir, "mods", "coolmod")));
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, true);
+        }
+    }
+
+    [Fact]
+    public async Task MockControl_ImportSavedWorldFromDedicatedClusterLayoutAndRejectsMissingSave()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "dst-import-local-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var options = MakeOptions(root);
+            var control = new MockServerControl(options);
+            using var outer = OuterZip(
+                ("Cluster_1/cluster.ini", Encoding.UTF8.GetBytes("[NETWORK]\ncluster_name = My World! 2026\n[SHARD]\nshard_enabled = false\n")),
+                ("Cluster_1/Master/save/saveindex", Encoding.UTF8.GetBytes("local-master")),
+                ("Cluster_1/Master/leveldataoverride.lua", Encoding.UTF8.GetBytes("return {\n  desc=\"Survival\",\n  id=\"SURVIVAL_TOGETHER\",\n  location=\"forest\",\n  name=\"Survival\",\n  overrides={}\n}\n")),
+                ("Cluster_1/Master/worldgenoverride.lua", Encoding.UTF8.GetBytes("return { preset = \"SURVIVAL_TOGETHER\", seed = \"seed-55\" }\n")),
+                ("Cluster_1/Master/server_log.txt", Encoding.UTF8.GetBytes("ignore this log")));
+            var imported = await control.ImportSavedWorldAsync(outer, "zip-name");
+            Assert.True(imported.Success, imported.Error);
+            var slot = Assert.Single(await control.ListSavedWorldsAsync());
+            Assert.Equal("My-World-2026", slot.Name);
+            Assert.Equal("My World! 2026", slot.ClusterName);
+            Assert.False(slot.CavesEnabled);
+            Assert.Equal("SURVIVAL_TOGETHER", slot.MasterPreset);
+            using (var saved = ZipFile.OpenRead(Path.Combine(options.DataDir, "worlds", slot.Name + ".zip")))
+            {
+                Assert.Null(saved.GetEntry("Master/server_log.txt"));
+                Assert.NotNull(saved.GetEntry("Master/worldgenoverride.lua"));
+                using var reader = new StreamReader(saved.GetEntry("world.json")!.Open());
+                Assert.Contains("\"Seed\":\"seed-55\"", reader.ReadToEnd());
+            }
+
+            // Different content with the same cluster name gets a unique slot suffix.
+            using var second = OuterZip(
+                ("Cluster_1/cluster.ini", Encoding.UTF8.GetBytes("[NETWORK]\ncluster_name = My World! 2026\n")),
+                ("Cluster_1/Master/save/saveindex", Encoding.UTF8.GetBytes("different-master")));
+            var importedSecond = await control.ImportSavedWorldAsync(second, "zip-name");
+            Assert.True(importedSecond.Success, importedSecond.Error);
+            var slots = await control.ListSavedWorldsAsync();
+            Assert.Equal(2, slots.Count);
+            Assert.Contains(slots, s => s.Name == "My-World-2026-2");
+
+            using var missingSave = OuterZip(
+                ("cluster.ini", Encoding.UTF8.GetBytes("[NETWORK]\ncluster_name = Empty World\n")),
+                ("readme.txt", Encoding.UTF8.GetBytes("no save here")));
+            var rejected = await control.ImportSavedWorldAsync(missingSave, "empty");
+            Assert.False(rejected.Success);
+            Assert.Contains("Master", rejected.Error ?? rejected.Output);
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, true);
+        }
+    }
+
+    [Fact]
     public async Task MockControl_RollbackListsSynchronizedMasterDaysAndSendsCommand()
     {
         var root = Path.Combine(Path.GetTempPath(), "dst-rollback-" + Guid.NewGuid().ToString("N"));
@@ -539,5 +661,27 @@ public class HostingTests
         {
             if (Directory.Exists(root)) Directory.Delete(root, true);
         }
+    }
+
+    private static byte[] ZipBytes(params (string Name, byte[] Data)[] entries)
+    {
+        using var ms = new MemoryStream();
+        using (var zip = new ZipArchive(ms, ZipArchiveMode.Create, true))
+        {
+            foreach (var (name, data) in entries)
+            {
+                var entry = zip.CreateEntry(name, CompressionLevel.Optimal);
+                using var output = entry.Open();
+                output.Write(data, 0, data.Length);
+            }
+        }
+        return ms.ToArray();
+    }
+
+    private static MemoryStream OuterZip(params (string Name, byte[] Data)[] entries)
+    {
+        var ms = new MemoryStream(ZipBytes(entries));
+        ms.Position = 0;
+        return ms;
     }
 }

@@ -111,6 +111,7 @@ public static class Endpoints
         app.MapPost("/api/world/new", CreateWorld);
         app.MapGet("/api/worlds", GetSavedWorlds);
         app.MapPost("/api/worlds", SaveWorld);
+        app.MapPost("/api/worlds/import", ImportSavedWorld);
         app.MapDelete("/api/world/current", DeleteCurrentWorld);
         app.MapPost("/api/worlds/{name}/load", LoadSavedWorld);
         app.MapGet("/api/worlds/{name}/download", DownloadSavedWorld);
@@ -570,6 +571,23 @@ public static class Endpoints
     {
         if (ApiAuth.Authorize(ctx, store, false, out _) is { } err) return err;
         return Ok(await control.ListSavedWorldsAsync(ct).ConfigureAwait(false));
+    }
+
+    private static async Task<IResult> ImportSavedWorld(HttpContext ctx, PanelStore store, IServerControl control, CancellationToken ct)
+    {
+        if (ApiAuth.Authorize(ctx, store, false, out var user) is { } err) return err;
+        if (user.Status != UserStatus.Approved)
+            return Err("An approved player account is required to import worlds.", 403);
+        if (!ctx.Request.HasFormContentType) return Err("Expected multipart/form-data upload.");
+        var form = await ctx.Request.ReadFormAsync(ct).ConfigureAwait(false);
+        var file = form.Files.GetFile("file") ?? form.Files.FirstOrDefault();
+        if (file == null) return Err("No file uploaded (field name 'file').");
+        if (file.Length == 0) return Err("Uploaded world archive is empty.");
+        if (file.Length > 300L * 1024 * 1024) return Err("World archive is larger than 300 MB.");
+        var suggestedName = form["name"].FirstOrDefault();
+        if (string.IsNullOrWhiteSpace(suggestedName)) suggestedName = Path.GetFileNameWithoutExtension(file.FileName);
+        await using var stream = file.OpenReadStream();
+        return Command(await control.ImportSavedWorldAsync(stream, suggestedName, ct).ConfigureAwait(false));
     }
 
     private static async Task<IResult> SaveWorld(HttpContext ctx, SaveWorldRequest req, PanelStore store, IServerControl control, CancellationToken ct)

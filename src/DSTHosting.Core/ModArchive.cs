@@ -141,12 +141,17 @@ public static class ModArchive
         }
     }
 
-    public static void ExtractZipToDirectory(Stream zipStream, string destinationRoot)
+    public static void ExtractZipToDirectory(
+        Stream zipStream,
+        string destinationRoot,
+        long maxExtractedBytes = MaxExtractedBytes,
+        int maxEntries = MaxEntries)
     {
         using var archive = new ZipArchive(zipStream, ZipArchiveMode.Read, leaveOpen: true);
-        if (archive.Entries.Count > MaxEntries) throw new InvalidOperationException("Zip has too many files.");
+        if (archive.Entries.Count > maxEntries) throw new InvalidOperationException("Zip has too many files.");
         ValidateEntries(archive);
         Directory.CreateDirectory(destinationRoot);
+        long extracted = 0;
         foreach (var entry in archive.Entries)
         {
             var name = entry.FullName.Replace('\\', '/');
@@ -158,7 +163,17 @@ public static class ModArchive
             }
             var dest = Validation.SafeCombine(destinationRoot, name);
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-            entry.ExtractToFile(dest, overwrite: true);
+            using var input = entry.Open();
+            using var output = new FileStream(dest, FileMode.Create, FileAccess.Write, FileShare.None);
+            var buffer = new byte[81920];
+            int read;
+            while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                extracted += read;
+                if (extracted > maxExtractedBytes)
+                    throw new InvalidOperationException($"Extracted archive is larger than {maxExtractedBytes / (1024 * 1024)} MB.");
+                output.Write(buffer, 0, read);
+            }
         }
     }
 

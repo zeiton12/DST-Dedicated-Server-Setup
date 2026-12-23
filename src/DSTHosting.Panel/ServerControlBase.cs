@@ -534,9 +534,11 @@ public abstract class ServerControlBase : IServerControl
             ReadEnabledMods()));
     }
 
-    private List<string> ReadEnabledMods()
+    private List<string> ReadEnabledMods() => ReadEnabledModsFrom(MasterDir);
+
+    private static List<string> ReadEnabledModsFrom(string shardDir)
     {
-        var overridePath = Path.Combine(MasterDir, "modoverrides.lua");
+        var overridePath = Path.Combine(shardDir, "modoverrides.lua");
         if (!File.Exists(overridePath)) return new List<string>();
         var states = ModInfoParser.ParseModOverrides(File.ReadAllText(overridePath));
         return states.Where(kv => kv.Value.Enabled).Select(kv => kv.Key).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
@@ -963,6 +965,8 @@ public abstract class ServerControlBase : IServerControl
     // ---------- Saved worlds (world slots) ----------
 
     private string SavedWorldsDir => Path.Combine(Opt.DataDir, "worlds");
+    private const long MaxWorldImportExtractedBytes = 1024L * 1024 * 1024;
+    private const int MaxWorldImportEntries = 20000;
 
     private sealed class SavedWorldMeta
     {
@@ -991,11 +995,17 @@ public abstract class ServerControlBase : IServerControl
         return ArchivedWorldMetadataFiles.Contains(fullName, StringComparer.Ordinal);
     }
 
-    private string ComputeCurrentWorldContentHash()
+    private string ComputeCurrentWorldContentHash() => ComputeWorldContentHashFromDir(ClusterDir);
+
+    private static string ComputeWorldContentHashFromDir(string root)
     {
         using var sha = System.Security.Cryptography.SHA256.Create();
         var files = new List<(string Rel, string Path)>();
-        foreach (var (dir, prefix) in new[] { (Path.Combine(MasterDir, "save"), "Master/save"), (Path.Combine(CavesDir, "save"), "Caves/save") })
+        foreach (var (dir, prefix) in new[]
+        {
+            (Path.Combine(root, "Master", "save"), "Master/save"),
+            (Path.Combine(root, "Caves", "save"), "Caves/save")
+        })
         {
             if (!Directory.Exists(dir)) continue;
             foreach (var file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
@@ -1006,17 +1016,15 @@ public abstract class ServerControlBase : IServerControl
         }
         foreach (var rel in ArchivedWorldMetadataFiles)
         {
-            var file = Path.Combine(ClusterDir, rel.Replace('/', Path.DirectorySeparatorChar));
+            var file = Path.Combine(root, rel.Replace('/', Path.DirectorySeparatorChar));
             if (File.Exists(file)) files.Add((rel, file));
         }
         files.Sort((a, b) => string.CompareOrdinal(a.Rel, b.Rel));
-        var pathBytes = new List<byte>();
         foreach (var (rel, path) in files)
         {
-            pathBytes.Clear();
-            pathBytes.AddRange(Encoding.UTF8.GetBytes(rel));
-            pathBytes.Add(0);
-            sha.TransformBlock(pathBytes.ToArray(), 0, pathBytes.Count, null, 0);
+            var relBytes = Encoding.UTF8.GetBytes(rel);
+            sha.TransformBlock(relBytes, 0, relBytes.Length, null, 0);
+            sha.TransformBlock(new byte[] { 0 }, 0, 1, null, 0);
             using var stream = File.OpenRead(path);
             var buffer = new byte[81920];
             int read;
@@ -1142,6 +1150,258 @@ public abstract class ServerControlBase : IServerControl
         if (entry == null) return null;
         using var stream = entry.Open();
         return JsonSerializer.Deserialize<SavedWorldMeta>(stream);
+    }
+
+    private static SavedWorldMeta? ReadSavedWorldMetaFromDir(string directory)
+    {
+        var path = Path.Combine(directory, "world.json");
+        if (!File.Exists(path)) return null;
+        try
+        {
+            using var stream = File.OpenRead(path);
+            return JsonSerializer.Deserialize<SavedWorldMeta>(stream);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static string? FirstNonEmpty(params string?[] values) =>
+        values.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v))?.Trim();
+
+    private static string CleanWorldDisplayName(string? value, string fallback)
+    {
+        var cleaned = new string((value ?? string.Empty).Where(c => !char.IsControl(c)).ToArray()).Trim();
+        if (cleaned.Length == 0) cleaned = fallback;
+        return cleaned.Length > 80 ? cleaned[..80].TrimEnd() : cleaned;
+    }
+
+    private static string SanitizeWorldSlotName(string? raw)
+    {
+        var sb = new StringBuilder();
+        foreach (var ch in (raw ?? string.Empty).Trim())
+        {
+            if (sb.Length >= 48) break;
+            var allowed = (ch is >= 'A' and <= 'Z') || (ch is >= 'a' and <= 'z') ||
+                          (ch is >= '0' and <= '9') || ch is '_' or '.' or '-';
+            if (allowed) sb.Append(ch);
+            else if (sb.Length > 0 && sb[^1] != '-') sb.Append('-');
+        }
+        var name = sb.ToString().Trim('.', '-', '_');
+        while (name.Contains("..", StringComparison.Ordinal))
+            name = name.Replace("..", ".", StringComparison.Ordinal);
+        name = name.Trim('.', '-', '_');
+        if (name.Length == 0) return "Imported-World";
+        var first = name[0];
+        if (!((first >= 'A' && first <= 'Z') || (first >= 'a' && first <= 'z') || (first >= '0' && first <= '9')))
+            name = "World-" + name;
+        if (name.Length > 48) name = name[..48].TrimEnd('.', '-', '_');
+        return name.Length == 0 ? "Imported-World" : name;
+    }
+
+    private string UniqueWorldSlotName(string baseName)
+    {
+        var candidate = baseName;
+        for (var i = 2; File.Exists(SavedWorldPath(candidate)); i++)
+            candidate = $"{baseName}-{i}";
+        return candidate;
+    }
+
+    private static bool LooksLikeImportWorld(string dir) =>
+        File.Exists(Path.Combine(dir, "cluster.ini")) ||
+        File.Exists(Path.Combine(dir, "world.json")) ||
+        File.Exists(Path.Combine(dir, "Master.zip")) ||
+        Directory.Exists(Path.Combine(dir, "Master", "save")) ||
+        Directory.Exists(Path.Combine(dir, "save")) ||
+        File.Exists(Path.Combine(dir, "Caves.zip")) ||
+        Directory.Exists(Path.Combine(dir, "Caves", "save"));
+
+    private static string? FindImportWorldSource(string root)
+    {
+        if (LooksLikeImportWorld(root)) return root;
+        var dirs = Directory.GetDirectories(root)
+            .Where(d => !Path.GetFileName(d).StartsWith(".", StringComparison.Ordinal))
+            .ToList();
+        if (dirs.Count == 1 && LooksLikeImportWorld(dirs[0])) return dirs[0];
+        foreach (var dir in dirs)
+        {
+            if (LooksLikeImportWorld(dir)) return dir;
+            var nested = Directory.GetDirectories(dir)
+                .Where(d => !Path.GetFileName(d).StartsWith(".", StringComparison.Ordinal))
+                .ToList();
+            if (nested.Count == 1 && LooksLikeImportWorld(nested[0])) return nested[0];
+            foreach (var n in nested)
+                if (LooksLikeImportWorld(n)) return n;
+        }
+        return null;
+    }
+
+    private static string? FindShardSaveRoot(string root)
+    {
+        if (Directory.Exists(Path.Combine(root, "save"))) return root;
+        var dirs = Directory.GetDirectories(root);
+        foreach (var dir in dirs)
+            if (Directory.Exists(Path.Combine(dir, "save"))) return dir;
+        foreach (var dir in dirs)
+            foreach (var nested in Directory.GetDirectories(dir))
+                if (Directory.Exists(Path.Combine(nested, "save"))) return nested;
+        return null;
+    }
+
+    private static void CopyImportedShard(string sourceShard, string destShard, CancellationToken ct)
+    {
+        Directory.CreateDirectory(destShard);
+        var saveSource = Path.Combine(sourceShard, "save");
+        if (Directory.Exists(saveSource))
+        {
+            ct.ThrowIfCancellationRequested();
+            CopyDirectory(saveSource, Path.Combine(destShard, "save"));
+        }
+        foreach (var name in new[] { "worldgenoverride.lua", "leveldataoverride.lua", "modoverrides.lua" })
+        {
+            ct.ThrowIfCancellationRequested();
+            var src = Path.Combine(sourceShard, name);
+            if (File.Exists(src)) File.Copy(src, Path.Combine(destShard, name), overwrite: true);
+        }
+    }
+
+    private static bool HasShardSave(string shardDir)
+    {
+        var save = Path.Combine(shardDir, "save");
+        return Directory.Exists(save) && Directory.EnumerateFileSystemEntries(save).Any();
+    }
+
+    private static bool PrepareImportedShard(string source, string shard, string workRoot, string tempRoot, CancellationToken ct)
+    {
+        var destShard = Path.Combine(workRoot, shard);
+        var sourceShard = Path.Combine(source, shard);
+        if (Directory.Exists(Path.Combine(sourceShard, "save")))
+        {
+            CopyImportedShard(sourceShard, destShard, ct);
+            return HasShardSave(destShard);
+        }
+        var zipPath = Path.Combine(source, shard + ".zip");
+        if (File.Exists(zipPath))
+        {
+            var extract = Path.Combine(tempRoot, ".extract-" + shard + "-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                Directory.CreateDirectory(extract);
+                using (var fs = File.OpenRead(zipPath))
+                {
+                    ModArchive.ExtractZipToDirectory(fs, extract, MaxWorldImportExtractedBytes, MaxWorldImportEntries);
+                }
+                var shardRoot = FindShardSaveRoot(extract)
+                    ?? throw new InvalidOperationException($"{shard}.zip does not contain a save folder.");
+                CopyImportedShard(shardRoot, destShard, ct);
+            }
+            finally
+            {
+                try { if (Directory.Exists(extract)) Directory.Delete(extract, recursive: true); } catch { /* ignore */ }
+            }
+            return HasShardSave(destShard);
+        }
+        if (shard == "Master" && Directory.Exists(Path.Combine(source, "save")))
+        {
+            CopyImportedShard(source, destShard, ct);
+            return HasShardSave(destShard);
+        }
+        return false;
+    }
+
+    public async Task<CommandResult> ImportSavedWorldAsync(Stream zipStream, string? suggestedName = null, CancellationToken ct = default)
+    {
+        var tempRoot = Path.Combine(Opt.DataDir, "tmp-world-import-" + Guid.NewGuid().ToString("N"));
+        string? partialPath = null;
+        try
+        {
+            Directory.CreateDirectory(tempRoot);
+            ModArchive.ExtractZipToDirectory(zipStream, tempRoot, MaxWorldImportExtractedBytes, MaxWorldImportEntries);
+            var source = FindImportWorldSource(tempRoot)
+                ?? throw new InvalidOperationException(
+                    "Archive does not contain a DST world. Upload a CloudSaves world folder ZIP (cluster.ini + Master.zip), " +
+                    "a cluster folder ZIP (cluster.ini + Master/save), or an exported saved-world ZIP.");
+            var work = Path.Combine(tempRoot, ".work");
+            Directory.CreateDirectory(work);
+            if (!PrepareImportedShard(source, "Master", work, tempRoot, ct))
+                throw new InvalidOperationException("Archive does not contain a Master world save. Include Master.zip or Master/save inside the ZIP.");
+            var hasCaves = PrepareImportedShard(source, "Caves", work, tempRoot, ct);
+            var masterDir = Path.Combine(work, "Master");
+            var cavesDir = Path.Combine(work, "Caves");
+
+            var originalMeta = ReadSavedWorldMetaFromDir(source);
+            var clusterPath = Path.Combine(source, "cluster.ini");
+            var clusterDoc = File.Exists(clusterPath) ? IniDocument.Parse(File.ReadAllText(clusterPath)) : null;
+            var rawClusterName = FirstNonEmpty(originalMeta?.ClusterName, clusterDoc?.Get("NETWORK", "cluster_name"), suggestedName);
+            var displayName = CleanWorldDisplayName(rawClusterName, "Imported World");
+            var slotName = UniqueWorldSlotName(SanitizeWorldSlotName(displayName));
+
+            var masterPreset = ReadShardPreset(masterDir, "SURVIVAL_TOGETHER");
+            var cavesPreset = ReadShardPreset(cavesDir, "DST_CAVE");
+            var seed = ReadSeed(masterDir);
+            var enabledMods = ReadEnabledModsFrom(masterDir);
+            if (enabledMods.Count == 0 && originalMeta?.EnabledMods is { Count: > 0 } originalMods)
+            {
+                enabledMods = originalMods
+                    .Where(m => !string.IsNullOrWhiteSpace(m))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(m => m, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+            }
+
+            var contentHash = ComputeWorldContentHashFromDir(work);
+            var existingSlot = FindExistingWorldSlotByHash(contentHash);
+            if (existingSlot != null)
+                return new CommandResult(true, $"This world is already saved on the server as '{existingSlot}'. Open Hosting to load it.");
+
+            var meta = new SavedWorldMeta
+            {
+                Name = slotName,
+                CreatedAt = DateTimeOffset.UtcNow,
+                MasterPreset = masterPreset,
+                CavesPreset = cavesPreset,
+                CavesEnabled = hasCaves,
+                Seed = seed,
+                ClusterName = displayName,
+                EnabledMods = enabledMods,
+                ContentHash = contentHash
+            };
+
+            Directory.CreateDirectory(SavedWorldsDir);
+            var finalPath = SavedWorldPath(slotName);
+            partialPath = finalPath + ".tmp-" + Guid.NewGuid().ToString("N");
+            using (var fs = new FileStream(partialPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            using (var archive = new ZipArchive(fs, ZipArchiveMode.Create, leaveOpen: false))
+            {
+                var metaEntry = archive.CreateEntry("world.json", CompressionLevel.Optimal);
+                using (var ms = metaEntry.Open()) JsonSerializer.Serialize(ms, meta);
+                AddDirectoryToZip(archive, Path.Combine(masterDir, "save"), "Master/save", ct);
+                if (hasCaves) AddDirectoryToZip(archive, Path.Combine(cavesDir, "save"), "Caves/save", ct);
+                foreach (var rel in ArchivedWorldMetadataFiles)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var file = Path.Combine(work, rel.Replace('/', Path.DirectorySeparatorChar));
+                    if (File.Exists(file)) archive.CreateEntryFromFile(file, rel, CompressionLevel.Optimal);
+                }
+            }
+            File.Move(partialPath, finalPath, overwrite: false);
+            partialPath = null;
+            FixOwnership(finalPath);
+            return new CommandResult(true, $"Imported '{displayName}' into Hosting as saved world '{slotName}'. Stop the server and load it from the Hosting tab when ready.");
+        }
+        catch (Exception ex)
+        {
+            return new CommandResult(false, string.Empty, ex.Message);
+        }
+        finally
+        {
+            if (partialPath != null)
+            {
+                try { if (File.Exists(partialPath)) File.Delete(partialPath); } catch { /* best effort */ }
+            }
+            try { if (Directory.Exists(tempRoot)) Directory.Delete(tempRoot, recursive: true); } catch { /* ignore */ }
+        }
     }
 
     public async Task<CommandResult> SaveWorldAsync(string name, CancellationToken ct = default)

@@ -1,5 +1,6 @@
 using DSTHosting.Core;
 using DSTHosting.Panel;
+using Microsoft.AspNetCore.Http.Features;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,10 @@ builder.WebHost.ConfigureKestrel(o =>
 {
     o.Limits.MaxRequestBodySize = 300L * 1024 * 1024;
     o.AllowSynchronousIO = true;
+});
+builder.Services.Configure<FormOptions>(o =>
+{
+    o.MultipartBodyLengthLimit = 300L * 1024 * 1024;
 });
 
 var options = PanelOptions.FromEnvironment();

@@ -5,7 +5,7 @@ Windows **Tauri Admin app** + **Tauri Player app** + self-hosted Linux VPS **web
 > **Offline installation is not included in this version.** This release supports normal online installation (the VPS downloads DST app `343050` with SteamCMD) and an **Offline runtime mode** (WireGuard/LAN after installation). A bundled/air-gapped **Offline installation** that uploads pre-downloaded DST server files from the Admin app does **not** exist here; the VPS needs outbound internet during installation. `--skip-server-download` only skips the download if `/opt/dst/server` is already preloaded manually.
 
 - **Admin app (`DST Hosting Admin`)** — SSH into a Linux VPS with pinned host-key verification, run preflight checks, install / update / uninstall, start/stop/restart shards, download cluster saves, manage VPS backups, **detect local DST mods and upload selected mods to the server with a LocalShare-style progress card**, and open/sign in to the web panel. Embeds the Linux panel binary and installer script, so it is a single standalone `.exe`.
-- **Player app (`DST Hosting Player`)** — Register or sign in with the panel URL, wait in a pending-approval screen until the admin approves the account, **check the local DST mods folder against server-required mods, download only missing mods with a LocalShare-style progress card and verify SHA-256 before installing**, download/save your WireGuard config, start/stop the WireGuard tunnel, launch DST, and copy `c_connect`.
+- **Player app (`DST Hosting Player`)** — Register or sign in with the panel URL, wait in a pending-approval screen until the admin approves the account, **check the local DST mods folder against server-required mods, download only missing mods with a LocalShare-style progress card and verify SHA-256 before installing**, **Import worlds from this PC into the server's Hosting saved worlds** (auto-detected saves or a manual ZIP with upload progress), download/save your WireGuard config, start/stop the WireGuard tunnel, launch DST, and copy `c_connect`.
 - **VPS web panel** — ASP.NET Core self-contained single binary + SQLite + embedded dark UI (`http://VPS_IP:8080`). Login page and public page offer the uploaded **DST Hosting Player** download; public status & mod downloads; login for Dashboard, Hosting (worlds/settings/forest/caves/presets/rollback), user approvals, WireGuard peers, console/logs, commands/help, backups, and update checks.
 - **VPS installer** — `scripts/install.sh`: Debian/Ubuntu x64. Installs packages, SteamCMD, DST dedicated server (app 343050), creates `dst` user, configures cluster, systemd units (`dst-master`, `dst-caves`, `dst-panel`), WireGuard hub `10.8.0.1/24` (UDP 51820), UFW rules. The Admin app embeds the Player client and installer installs it to `/opt/dst-host/client/DST-Hosting-Player.exe` for the login-page download. Idempotent updates, uninstall / purge, `--dry-run`.
 - **Online mode** — direct internet join, no WireGuard/tunnel required. The server is searchable in DST's browser (with a Klei token) and protected by an auto-generated join password visible to approved players in the Player app and web panel. WireGuard is always stopped/disabled and its UDP port is closed in online mode.
@@ -82,12 +82,24 @@ cd apps\player-app; npm install; cargo tauri dev
 - **Dashboard** — master/caves service state, mode switcher, updates (SteamCMD update), ports health, CPU/RAM/disk metrics.
 - **Users & approvals** — pending registration queue (Approve / Deny), open/close registration, user table with status, linked WireGuard peer, reset password, revoke, delete, create user, change own password.
 - **WireGuard** — peer list (account-linked + manual peers), create peer, show client config, copy config, delete peer, `wg show` status.
-- **Hosting** — world picker with the active host, archived old worlds, **Start Server**, **Create new world**, **Make current**, **Delete**, and download actions. Opening a host gives **Settings**, **Forest**, **Caves**, **Mods**, and **In-game Rollback** tabs: full DST world-settings schema, presets, per-world mod selection, generate-and-start fresh worlds, and snapshot rollback days.
+- **Hosting** — world picker with the active host, saved worlds (including worlds uploaded from the Player app), **Start Server**, **Create new world**, **Load**, **Delete**, and download actions. Opening a host gives **Settings**, **Forest**, **Caves**, **Mods**, and **In-game Rollback** tabs: full DST world-settings schema, presets, per-world mod selection, generate-and-start fresh worlds, and snapshot rollback days.
 - Mods are managed from the Windows **Admin app** (detect local mods → select → upload) and **Player app** (installed/missing check → download only missing). The browser panel has no Mods tab and no raw Config tab.
 - **Console & Logs** — run DST console commands per shard, view last 300 log lines.
 - **Backups** — create, download, restore, delete server backups (`/var/lib/dst-host/backups`).
 - **Public Page** — no-login server status + public mod downloads + Player app download, also reachable by players.
 - **Commands & Help** — role-aware command/help reference for Mods and players (`Commands` tab in Player app).
+
+## Player world import
+
+The Player app's **Import** tab uploads an approved player's local DST world into the server's Hosting saved-world list. Uploading never replaces the active server world; after upload, stop the server and **Load** the new saved world from Hosting.
+
+- **Detected worlds** — scans `Documents\Klei\DoNotStarveTogether\<account>\CloudSaves\<world-id>` (Cloud saves) and local/dedicated `Cluster_*` folders for `cluster.ini` plus `Master.zip` or `Master/save`.
+- **Manual ZIP** — accepts:
+  - CloudSave world folder ZIP: `cluster.ini`, `Master.zip`, optional `Caves.zip`.
+  - Cluster folder ZIP: `cluster.ini`, `Master/save/...`, optional `Caves/save/...` and shard override `.lua` files.
+  - Saved-world export ZIP downloaded from Hosting: `world.json`, `Master/save/...`, optional `Caves/save/...`.
+- **Transport** — the Player app packages the world as a ZIP, uploads it with progress to `POST /api/worlds/import` using the player token (approved accounts only), and the panel normalizes/deduplicates it into the saved-world store. Maximum upload is 300 MB; ZIP extraction rejects traversal/symlink entries and oversized archives.
+- **Mods** — mod folder contents are not uploaded with the world. Upload mods separately from the Admin app, then select them in Hosting; imported `modoverrides.lua` references are applied only for mods already present on the server.
 
 ## VPS requirements
 

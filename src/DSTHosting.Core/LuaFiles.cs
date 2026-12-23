@@ -169,6 +169,9 @@ public static class LuaFiles
     public static string? ParsePreset(string lua, string? fallback = null)
     {
         var m = System.Text.RegularExpressions.Regex.Match(lua, @"(?:preset|settings_id|worldgen_id)\s*=\s*""([^""]+)""");
+        if (m.Success) return m.Groups[1].Value;
+        // DST leveldataoverride.lua stores the preset in a top-level `id` field.
+        m = System.Text.RegularExpressions.Regex.Match(lua, @"(?m)^\s*id\s*=\s*""([^""]+)""");
         return m.Success ? m.Groups[1].Value : fallback;
     }
 
