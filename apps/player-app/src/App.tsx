@@ -400,7 +400,7 @@ export default function App() {
         if (cancelled || !s.tunnelRunning) return;
         await invoke<string>("stop_tunnel");
         if (!cancelled) {
-          setToast({ kind: "info", text: "Server switched to Online mode — WireGuard tunnel disconnected." });
+          setToast({ kind: "info", text: "Server switched to Online mode. WireGuard tunnel disconnected." });
         }
       } catch (e) {
         if (!cancelled) {
@@ -762,7 +762,7 @@ export default function App() {
       id: "mod-download-batch",
       direction: "in",
       status: "transferring",
-      fileName: `${pending.length} mod${pending.length === 1 ? "" : "s"} (${missing.length} missing, ${updates.length} update) · ${pending.map((m) => m.name).join(" + ")}`,
+      fileName: `${pending.length} mod${pending.length === 1 ? "" : "s"} (${missing.length} missing, ${updates.length} update) / ${pending.map((m) => m.name).join(" + ")}`,
       size: totalBytes,
       bytes: 0,
       startedAt,
@@ -794,7 +794,7 @@ export default function App() {
         bytesDone += bytes.length;
         done++;
         setTransferActivity((prev) => prev ? { ...prev, bytes: Math.min(prev.size, bytesDone) } : prev);
-        push(`  ${isUpdate ? "Updated" : "Installed"} ${result.name} · ${result.files} files · SHA-256 verified · ${result.path}`);
+        push(`  ${isUpdate ? "Updated" : "Installed"} ${result.name} / ${result.files} files / SHA-256 verified / ${result.path}`);
       } catch (e) {
         failed++;
         lastError = errText(e);
@@ -992,7 +992,7 @@ export default function App() {
           <BrandMark size={26} />
           <div>
             <div className="logo-name">DST Hosting</div>
-            <div className="logo-sub">Player · Connect &amp; play</div>
+            <div className="logo-sub">Player / Connect &amp; play</div>
           </div>
         </div>
         <div className="nav-label">Menu</div>
@@ -1241,30 +1241,23 @@ function AuthScreen(props: {
   const registrationClosed = mode === "register" && regOpen === false;
 
   return (
-    <div className="auth-layout" style={{ height: "100vh" }}>
+    <div className="auth-layout">
       <div className="auth-art">
         <div>
-          <div className="row gap12" style={{ marginBottom: 46 }}>
-            <span className="big-logo"><Icon name="flame" size={30} /></span>
+          <div className="row gap12" style={{ marginBottom: 42 }}>
+            <span className="big-logo"><Icon name="flame" size={24} /></span>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 15 }}>DST Hosting</div>
-              <div className="tiny faint">Player · Connect &amp; play</div>
+              <div className="logo-name">DST Hosting</div>
+              <div className="logo-sub">Player app</div>
             </div>
           </div>
-          <h2>Play together —<br />anywhere.</h2>
+          <h2>Connect to a server</h2>
           <p>
-            Join your friends&apos; dedicated Don&apos;t Starve Together world directly when it&apos;s online, or through a private WireGuard tunnel during offline mode.
-            Sync the server&apos;s mods automatically and keep playing even when the internet is having a bad day.
+            Sign in with the local account for your DST dedicated server. After a mod approves the account, this app can sync the server&apos;s mods, open
+            the WireGuard tunnel when the server is offline, and launch Don&apos;t Starve Together with the right connect command.
           </p>
         </div>
-        <div>
-          <div className="feature-row">
-            <span className="mini-feature"><Icon name="shield" /> Online or tunnel join</span>
-            <span className="mini-feature"><Icon name="puzzle" /> Mod sync</span>
-            <span className="mini-feature"><Icon name="wifi" /> Offline ready</span>
-          </div>
-          <div className="tiny faint" style={{ marginTop: 14 }}>Local player account — no email, no verification.</div>
-        </div>
+        <div className="tiny faint">Accounts belong to one server. No email address or verification code is required.</div>
       </div>
       <div className="auth-form-side">
         <form className="auth-card" onSubmit={(e) => { e.preventDefault(); submit(); }}>
@@ -1277,7 +1270,7 @@ function AuthScreen(props: {
           {serverInfo && (
             <div className="row wrap" style={{ marginBottom: 14 }}>
               <Badge tone={serverInfo.status === "ok" ? "ok" : "warn"}>{serverInfo.status === "ok" ? "Panel online" : serverInfo.status}</Badge>
-              <span className="tiny faint">v{serverInfo.version} · {serverInfo.clusterName} · {serverInfo.mode}</span>
+              <span className="tiny faint">v{serverInfo.version} / {serverInfo.clusterName} / {serverInfo.mode}</span>
             </div>
           )}
           <div className="form-stack">
@@ -1285,6 +1278,7 @@ function AuthScreen(props: {
               <label>Panel URL</label>
               <input
                 className="input mono"
+                aria-label="Panel URL"
                 placeholder="http://203.0.113.10:8080"
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
@@ -1294,13 +1288,14 @@ function AuthScreen(props: {
             </div>
             <div className="field">
               <label>Username</label>
-              <input className="input" placeholder="player_one" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" />
+              <input className="input" aria-label="Username" placeholder="player_one" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" />
             </div>
             <div className="field">
               <label>Password</label>
               <div className="row" style={{ gap: 6 }}>
                 <input
                   className="input"
+                  aria-label="Password"
                   style={{ flex: 1 }}
                   type={visible ? "text" : "password"}
                   placeholder={mode === "register" ? "At least 6 characters" : "Your password"}
@@ -1314,7 +1309,7 @@ function AuthScreen(props: {
             {mode === "register" && (
               <div className="field">
                 <label>Confirm password</label>
-                <input className="input" type={visible ? "text" : "password"} placeholder="Repeat password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
+                <input className="input" aria-label="Confirm password" type={visible ? "text" : "password"} placeholder="Repeat password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
               </div>
             )}
             {notice && <div className="callout info"><Icon name="info" /><div>{notice}</div></div>}
@@ -1339,7 +1334,7 @@ function AuthScreen(props: {
           </div>
           <div className="auth-foot">
             {mode === "login"
-              ? "Player app only — the server admin manages users, mods and worlds from the web panel."
+              ? "This app is for players. The server admin manages users, mods and worlds from the web panel."
               : "Approval unlocks the server password or WireGuard config plus mod sync."}
           </div>
         </form>
@@ -1358,25 +1353,23 @@ function PendingScreen(props: {
 }) {
   const { user, serverUrl, busy, revoked, onRefresh, onSignOut } = props;
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "radial-gradient(900px 500px at 15% 0%,rgba(57,208,255,.10),transparent 60%),radial-gradient(800px 500px at 95% 100%,rgba(139,92,246,.12),transparent 62%),#060a11" }}>
-      <div className="row between" style={{ padding: "14px 20px", borderBottom: "1px solid var(--border-soft)" }}>
+    <div className="pending-shell">
+      <div className="pending-bar">
         <div className="row gap12">
           <BrandMark size={26} />
-          <div>
-            <div style={{ fontWeight: 650 }}>DST Hosting <span className="faint" style={{ fontWeight: 400 }}>· Player</span></div>
-          </div>
+          <div className="logo-name">DST Hosting <span className="logo-sub">Player</span></div>
         </div>
         <Badge tone={revoked ? "danger" : "pending"}>{revoked ? "Access revoked" : "Awaiting admin review"}</Badge>
       </div>
       <div className="center-wrap" style={{ flex: 1 }}>
         <div className="card pending-card">
-          <div className="pending-icon" style={revoked ? { color: "#ffb3b3", borderColor: "rgba(255,107,107,.35)" } : undefined}>
-            <Icon name={revoked ? "lock" : "clock"} size={30} />
+          <div className={`pending-icon ${revoked ? "tone-danger" : ""}`}>
+            <Icon name={revoked ? "lock" : "clock"} size={24} />
           </div>
           <div style={{ marginBottom: 10 }}>
             <Badge tone={revoked ? "danger" : "pending"}>{revoked ? "Approval removed" : "Awaiting admin review"}</Badge>
           </div>
-          <h2 style={{ fontSize: 26, margin: "4px 0 10px" }}>{revoked ? `Access for ${user.username} was revoked` : `You're almost in, ${user.username}`}</h2>
+          <h2>{revoked ? `Access for ${user.username} was revoked` : `Awaiting approval for ${user.username}`}</h2>
           <p className="muted" style={{ maxWidth: 560, margin: "0 auto", lineHeight: 1.6 }}>
             {revoked
               ? "Your account was disabled by the server admin. You can no longer sync mods or receive server access. Contact the admin if you think this is a mistake."
@@ -1386,7 +1379,7 @@ function PendingScreen(props: {
             <div className="timeline">
               <div className="tl-step done">
                 <div className="tl-icon"><Icon name="check" size={13} /></div>
-                <div><div className="t">Account created</div><div className="m">{user.username} · {formatDateOnly(user.createdAt)}</div></div>
+                <div><div className="t">Account created</div><div className="m">{user.username} / {formatDateOnly(user.createdAt)}</div></div>
               </div>
               <div className="tl-step active">
                 <div className="tl-icon"><Icon name="clock" size={13} /></div>
@@ -1450,7 +1443,7 @@ function HomePage(props: {
         <div>
           <div className="row gap6" style={{ marginBottom: 8 }}>
             <Badge tone={health?.status === "ok" ? "ok" : "warn"}>{health ? (health.gameServerActive ? "Server running" : "Server stopped") : "Checking server…"}</Badge>
-            {health && <span className="tiny faint">{health.clusterName} · {health.mode} mode</span>}
+            {health && <span className="tiny faint">{health.clusterName} / {health.mode} mode</span>}
           </div>
           <h2>Ready to play, {user.username}</h2>
           <div className="muted small" style={{ lineHeight: 1.55 }}>
@@ -1472,12 +1465,12 @@ function HomePage(props: {
       </div>
 
       <div className="grid cols-4 mt14">
-        <div className="stat"><div className="label">Server</div><div className="value" style={{ color: serverActive ? "#7ee7ba" : "#ffd197" }}>{health ? (serverActive ? "Running" : "Stopped") : "—"}</div><div className="sub">{health?.clusterName ?? "Waiting for panel"}</div></div>
+        <div className="stat"><div className="label">Server</div><div className={`value ${health ? (serverActive ? "tone-good" : "tone-warn") : "tone-muted"}`}>{health ? (serverActive ? "Running" : "Stopped") : "—"}</div><div className="sub">{health?.clusterName ?? "Waiting for panel"}</div></div>
         <div className="stat"><div className="label">Mode</div><div className="value" style={{ textTransform: "capitalize" }}>{health?.mode ?? "—"}</div><div className="sub">{health?.mode === "offline" ? "Works during blackouts" : "Klei/Steam features"}</div></div>
         {onlineMode ? (
           <div className="stat"><div className="label">Join</div><div className="value mono" style={{ fontSize: 15 }}>{connectHost}:{connectPort}</div><div className="sub">{onlinePassword ? "Password ready" : "Waiting for server password"}</div></div>
         ) : (
-          <div className="stat"><div className="label">Tunnel</div><div className="value" style={{ color: wg?.tunnelRunning ? "#7ee7ba" : "#ffd197" }}>{wg?.tunnelRunning ? "Up" : wg?.installed ? "Down" : "—"}</div><div className="sub">{peer ? peer.address : peerError ? "Peer not ready" : "Checking config"}</div></div>
+          <div className="stat"><div className="label">Tunnel</div><div className={`value ${wg?.tunnelRunning ? "tone-good" : "tone-warn"}`}>{wg?.tunnelRunning ? "Up" : wg?.installed ? "Down" : "—"}</div><div className="sub">{peer ? peer.address : peerError ? "Peer not ready" : "Checking config"}</div></div>
         )}
         <div className="stat"><div className="label">Mods</div><div className="value">{enabledMods} <span className="faint" style={{ fontSize: 13, fontWeight: 500 }}>enabled</span></div><div className="sub">{mods.length} on server</div></div>
       </div>
@@ -1489,7 +1482,7 @@ function HomePage(props: {
               <h2>{onlineMode ? "Join the online server" : "Connect to the server"}</h2>
               <div className="sub">
                 {onlineMode
-                  ? "Direct connection over the internet — no tunnel or WireGuard needed. Search the server browser or use the console command."
+                  ? "Direct connection over the internet. No tunnel or WireGuard needed. Search the server browser or use the console command."
                   : "Join via the WireGuard tunnel. DST sees 10.8.0.0/24 as local."}
               </div>
             </div>
@@ -1508,7 +1501,7 @@ function HomePage(props: {
               </div>
             </>
           )}
-          <div className="section-title">{onlineMode ? `Direct address ${connectHost}:${connectPort} — console command` : "In-game console command"}</div>
+          <div className="section-title">{onlineMode ? `Direct address ${connectHost}:${connectPort} / console command` : "In-game console command"}</div>
           <div className="conn-box">
             <code>{connectCmd}</code>
             <button type="button" className="btn ghost sm" onClick={onCopyConnect}><Icon name="copy" /> Copy command</button>
@@ -1548,7 +1541,7 @@ function HomePage(props: {
                   ok={serverActive}
                   icon="wifi"
                   title="Online server running"
-                  meta={serverActive ? `${connectHost}:${connectPort} · listed as ${clusterName}` : "Waiting for the admin to start the server"}
+                  meta={serverActive ? `${connectHost}:${connectPort} / listed as ${clusterName}` : "Waiting for the admin to start the server"}
                 />
                 <ChecklistItem
                   ok={!!onlinePassword}
@@ -1563,21 +1556,21 @@ function HomePage(props: {
                   ok={!!peer}
                   icon="shield"
                   title="WireGuard peer released"
-                  meta={peer ? `${peer.name} · ${peer.address}` : peerError || "Waiting for the admin to assign your peer"}
+                  meta={peer ? `${peer.name} / ${peer.address}` : peerError || "Waiting for the admin to assign your peer"}
                   action={!peer ? <button type="button" className="btn ghost sm" onClick={onGoWireGuard}>Open</button> : undefined}
                 />
                 <ChecklistItem
                   ok={!!wg?.installed}
                   icon="lock"
                   title="WireGuard for Windows installed"
-                  meta={wg?.installed ? wg.exePath : "Required for offline tunnel — the app can install it for you"}
+                  meta={wg?.installed ? wg.exePath : "Required for offline tunnel. The app can install it for you."}
                   action={!wg?.installed ? <button type="button" className="btn ghost sm" disabled={wgBusy === "install"} onClick={onInstallWireGuard}>{wgBusy === "install" ? "Installing…" : "Install"}</button> : undefined}
                 />
                 <ChecklistItem
                   ok={!!wg?.tunnelRunning}
                   icon="wifi"
                   title="Tunnel dsthost running"
-                  meta={wg?.tunnelRunning ? "Traffic to 10.8.0.0/24 is routed through the VPS" : wg?.configExists ? "Config saved — start the tunnel on the WireGuard page" : "Download your config first"}
+                  meta={wg?.tunnelRunning ? "Traffic to 10.8.0.0/24 is routed through the VPS" : wg?.configExists ? "Config saved. Start the tunnel on the WireGuard page." : "Download your config first"}
                   action={<button type="button" className="btn ghost sm" onClick={onGoWireGuard}>{wg?.tunnelRunning ? "Manage" : "Start"}</button>}
                 />
               </>
@@ -1587,10 +1580,10 @@ function HomePage(props: {
               icon="puzzle"
               title="Server mods synced"
               meta={enabledMods === 0
-                ? "No server mods enabled — you can jump straight in"
+                ? "No server mods enabled. You can jump straight in."
                 : modsSynced
                   ? `Synced ${sync.done}/${sync.total} enabled mod(s) in this session`
-                  : `${enabledMods} enabled mod(s) ready — run Sync from Mods`}
+                  : `${enabledMods} enabled mod(s) ready. Run Sync from Mods.`}
               action={<button type="button" className="btn ghost sm" onClick={onGoMods}>Mods</button>}
             />
           </div>
@@ -1663,22 +1656,22 @@ function ModsPage(props: {
               </div>
             </div>
             <div className="sync-summary">
-              <div className="sync-ring" data-label={`${installedCount}/${total}`} style={{ background: `conic-gradient(#39d0ff 0 ${pct}%, #1b2d47 ${pct}% 100%)` }} />
+              <div className="sync-ring" data-label={`${installedCount}/${total}`} aria-hidden="true" />
               <div>
-                <div style={{ fontWeight: 650, fontSize: 13, color: "#e4effb" }}>{installedCount} of {total} mods installed and up to date</div>
+                <div className="small"><strong>{installedCount} of {total} mods installed and up to date</strong></div>
                 <div className="small muted mt6">
-                  {total === 0 ? "No server mods are selected for this world." : pending.length === 0 ? "All required server mods are installed and up to date." : `${missing.length} missing · ${updates.length} update${updates.length === 1 ? "" : "s"} available.`}
+                  {total === 0 ? "No server mods are selected for this world." : pending.length === 0 ? "All required server mods are installed and up to date." : `${missing.length} missing / ${updates.length} update${updates.length === 1 ? "" : "s"} available.`}
                 </div>
               </div>
               <div className="grow" />
               {pending.length > 0 && (
-                <div className="mini-stat"><div><div className="n" style={{ color: "#ffd08b" }}>{formatBytes(pendingBytes)}</div><div className="l">Download size</div></div></div>
+                <div className="mini-stat"><div><div className="n tone-warn">{formatBytes(pendingBytes)}</div><div className="l">Download size</div></div></div>
               )}
             </div>
             <div className="field-grid mt14" style={{ gridTemplateColumns: "1fr auto" }}>
               <div className="field">
                 <label>DST mods folder</label>
-                <input className="input mono" value={modsFolder} onChange={(e) => onFolderChange(e.target.value)} placeholder={String.raw`C:\Program Files (x86)\Steam\steamapps\common\Don't Starve Together\mods`} />
+                <input className="input mono" aria-label="DST mods folder" value={modsFolder} onChange={(e) => onFolderChange(e.target.value)} placeholder={String.raw`C:\Program Files (x86)\Steam\steamapps\common\Don't Starve Together\mods`} />
               </div>
               <div className="field">
                 <label>&nbsp;</label>
@@ -1692,7 +1685,7 @@ function ModsPage(props: {
             <div className="card-head" style={{ marginBottom: 10 }}>
               <div>
                 <h2>Server mod list</h2>
-                <div className="sub">Uploaded by the admin · downloaded automatically when missing.</div>
+                <div className="sub">Uploaded by the admin / downloaded automatically when missing.</div>
               </div>
               <Badge tone="info">{total} required</Badge>
             </div>
@@ -1706,15 +1699,17 @@ function ModsPage(props: {
                   const needsUpdate = Boolean(check?.installed && check.needsUpdate);
                   return (
                     <div key={m.name} className={`mod-row ${installed && !needsUpdate ? "" : "missing"}`}>
-                      <div className={`mod-icon ${installed && !needsUpdate ? "installed" : "missing"}`}>{needsUpdate ? "↻" : installed ? "✓" : "↓"}</div>
+                      <div className={`mod-icon ${installed && !needsUpdate ? "installed" : "missing"}`} aria-hidden="true">
+                        <Icon name={needsUpdate ? "refresh" : installed ? "check" : "download"} size={14} />
+                      </div>
                       <div className="grow">
                         <div className="mod-name">{m.displayName || m.name}</div>
                         <div className="mod-meta">
-                          {m.version ? `v${m.version} · ` : ""}{m.author ? `by ${m.author} · ` : ""}{m.workshopId ? `Workshop ${m.workshopId} · ` : ""}{formatBytes(m.sizeBytes)}
+                          {m.version ? `v${m.version} / ` : ""}{m.author ? `by ${m.author} / ` : ""}{m.workshopId ? `Workshop ${m.workshopId} / ` : ""}{formatBytes(m.sizeBytes)}
                         </div>
                         {m.description && <div className="mod-meta">{m.description}</div>}
                         <div className="mod-meta">
-                          <span className="mono">{m.name}</span> · SHA-256 <span className="mono">{m.sha256.slice(0, 12)}…</span> · {needsUpdate ? `update available (local v${check?.localVersion || "older"})` : installed ? `installed in mods\\${m.name}` : "not found in your local mods folder"}
+                          <span className="mono">{m.name}</span> / SHA-256 <span className="mono">{m.sha256.slice(0, 12)}…</span> / {needsUpdate ? `update available (local v${check?.localVersion || "older"})` : installed ? `installed in mods\\${m.name}` : "not found in your local mods folder"}
                         </div>
                       </div>
                       <Badge tone={needsUpdate ? "gold" : installed ? "ok" : "warn"}>{needsUpdate ? "Update available" : installed ? "Installed" : "Missing"}</Badge>
@@ -1814,7 +1809,7 @@ function ImportPage(props: {
             <div className="card-head" style={{ marginBottom: 10 }}>
               <div>
                 <h2>Worlds on this PC</h2>
-                <div className="sub">Detected under <span className="mono">Documents\Klei\DoNotStarveTogether</span> — account CloudSaves and local Cluster folders.</div>
+                <div className="sub">Detected under <span className="mono">Documents\Klei\DoNotStarveTogether</span>: account CloudSaves and local Cluster folders.</div>
               </div>
               <Badge tone={worlds.length ? "info" : "pending"}>{worlds.length} found</Badge>
             </div>
@@ -1843,10 +1838,10 @@ function ImportPage(props: {
                       <div className="grow">
                         <div className="mod-name">{world.name}</div>
                         <div className="mod-meta">
-                          {world.storage} · folder <span className="mono">{world.worldId}</span> · account <span className="mono">{world.accountId}</span>
+                          {world.storage} / folder <span className="mono">{world.worldId}</span> / account <span className="mono">{world.accountId}</span>
                         </div>
                         <div className="mod-meta">
-                          {formatBytes(world.sizeBytes)} · {world.hasCaves ? "Forest + Caves" : "Forest only"} · modified {formatEpochDate(world.modifiedAt)}
+                          {formatBytes(world.sizeBytes)} / {world.hasCaves ? "Forest + Caves" : "Forest only"} / modified {formatEpochDate(world.modifiedAt)}
                         </div>
                       </div>
                       <button type="button" className="btn primary sm" disabled={Boolean(busy)} onClick={() => onUploadWorld(world)}>
@@ -1881,7 +1876,7 @@ function ImportPage(props: {
               {manualFile && (
                 <div className="folder-pill">
                   <Icon name="archive" />
-                  <span>{manualFile.name} · {formatBytes(manualFile.size)}</span>
+                  <span>{manualFile.name} / {formatBytes(manualFile.size)}</span>
                 </div>
               )}
               <button type="button" className="btn primary block" disabled={!manualFile || Boolean(busy)} onClick={() => { void handleManualUpload(); }}>
@@ -1896,7 +1891,7 @@ function ImportPage(props: {
               <div className="setup-note">
                 <Badge tone="info" dot={false}>1</Badge>
                 <div>
-                  <b>Easiest — CloudSave world</b><br />
+                  <b>Easiest: CloudSave world</b><br />
                   Zip the world folder from <span className="mono">...\CloudSaves\&lt;world-id&gt;</span>. It contains:
                   <div className="codebox mt6">{`cluster.ini
 Master.zip     (save/ + world overrides)
@@ -2006,7 +2001,7 @@ function WireGuardPage(props: {
           {peer ? (
             <>
               <div className="row between wrap" style={{ marginBottom: 10 }}>
-                <div className="small muted">Peer <b style={{ color: "#dbe9fa" }}>{peer.name}</b> · address <span className="mono">{peer.address}</span></div>
+                <div className="small muted">Peer <b>{peer.name}</b> / address <span className="mono">{peer.address}</span></div>
                 <div className="row gap6">
                   <button type="button" className="btn ghost sm" onClick={onSaveConfig}><Icon name="save" /> Save config</button>
                   <button type="button" className="btn ghost sm" onClick={onCopyConfig}><Icon name="copy" /> Copy</button>
@@ -2147,7 +2142,7 @@ function AccountPage(props: {
           </div>
           <div className="field">
             <label>Klei ID (KU_xxxxxxxx)</label>
-            <input className="input mono" value={kleiDraft} onChange={(e) => setKleiDraft(e.target.value)} placeholder="KU_xxxxxxxx" />
+            <input className="input mono" aria-label="Klei ID" value={kleiDraft} onChange={(e) => setKleiDraft(e.target.value)} placeholder="KU_xxxxxxxx" />
           </div>
           <div className="row mt10">
             <button type="button" className="btn primary sm" onClick={() => onSaveKleiId(kleiDraft)}><Icon name="save" /> Save Klei ID</button>
@@ -2160,7 +2155,7 @@ function AccountPage(props: {
           <div className="card-head">
             <div>
               <h2>Change password</h2>
-              <div className="sub">Local account password only — no email recovery.</div>
+              <div className="sub">Local account password only. No email recovery.</div>
             </div>
           </div>
           <form
@@ -2173,11 +2168,11 @@ function AccountPage(props: {
             </div>
             <div className="field">
               <label>New password</label>
-              <input className="input" type="password" value={next} onChange={(e) => setNext(e.target.value)} placeholder="At least 6 characters" autoComplete="new-password" />
+              <input className="input" aria-label="New password" type="password" value={next} onChange={(e) => setNext(e.target.value)} placeholder="At least 6 characters" autoComplete="new-password" />
             </div>
             <div className="field">
               <label>Confirm new password</label>
-              <input className="input" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat new password" autoComplete="new-password" />
+              <input className="input" aria-label="Confirm new password" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat new password" autoComplete="new-password" />
             </div>
             {passwordError && <div className="callout danger"><Icon name="alert" /><div>{passwordError}</div></div>}
             <div>

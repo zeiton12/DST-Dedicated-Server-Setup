@@ -1,0 +1,2039 @@
+{
+  "version": 1,
+  "targets": [
+    "apps/admin-app/src",
+    "apps/player-app/src",
+    "apps/shared",
+    "src/DSTHosting.Panel/wwwroot"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "apps/admin-app/src/App.tsx",
+      "file": "apps/admin-app/src/App.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClick",
+      "line": 242,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPage",
+      "line": 1028,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick disconnect",
+      "line": 1062,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onConnect handleConnect",
+      "line": 1076,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTest handleTestConnection",
+      "line": 1077,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUseProfile applyProfile",
+      "line": 1078,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDeleteProfile deleteProfile",
+      "line": 1079,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onContinue setPage",
+      "line": 1084,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefreshState refreshInstallState",
+      "line": 1093,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSaveToken saveClusterToken",
+      "line": 1094,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onServerNameChange setServerNameDraft",
+      "line": 1096,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSaveName saveClusterName",
+      "line": 1097,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoConnect setPage",
+      "line": 1103,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCheckUpdates checkUpdates",
+      "line": 1106,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPreflight runPreflight",
+      "line": 1107,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onInstall runInstall",
+      "line": 1108,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUpdatePanel runInstall",
+      "line": 1109,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUpdateServer runInstall",
+      "line": 1110,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenPanel openPanel",
+      "line": 1111,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenServer setPage",
+      "line": 1112,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClearLog setLogs",
+      "line": 1113,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRegenerate setInstallCfg",
+      "line": 1114,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignIn signInPanelForm",
+      "line": 1126,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCheckUpdates checkUpdates",
+      "line": 1146,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAction serverAction",
+      "line": 1152,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh setRefreshTick",
+      "line": 1153,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenPanel openPanel",
+      "line": 1154,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUpdatePanel setPage",
+      "line": 1155,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUpdateServer setPage",
+      "line": 1156,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoConnect setPage",
+      "line": 1157,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignIn signInPanelForm",
+      "line": 1168,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoServer setPage",
+      "line": 1171,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUploaded setRefreshTick",
+      "line": 1172,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignIn signInPanelForm",
+      "line": 1185,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClearLog setLogs",
+      "line": 1190,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDownloadSaves downloadSaves",
+      "line": 1192,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCopyPath if",
+      "line": 1193,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLoadBackups loadBackups",
+      "line": 1196,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDownloadBackup downloadBackup",
+      "line": 1197,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUninstall runUninstall",
+      "line": 1200,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenPanel openPanel",
+      "line": 1201,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoServer setPage",
+      "line": 1202,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoConnect setPage",
+      "line": 1203,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick cancelModal",
+      "line": 1216,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 1217,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick cancelModal",
+      "line": 1221,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick confirmModal",
+      "line": 1224,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onServerCount mods.filter",
+      "line": 1325,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick autoDetect",
+      "line": 1484,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick scan",
+      "line": 1487,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFolder",
+      "line": 1494,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelected",
+      "line": 1520,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick uploadSelected",
+      "line": 1524,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick if",
+      "line": 1546,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick pickManualMod",
+      "line": 1586,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick uploadManualMod",
+      "line": 1614,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setManualPreview",
+      "line": 1622,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick deleteServerMod",
+      "line": 1657,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignIn onSignIn",
+      "line": 1675,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patch",
+      "line": 1716,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patch",
+      "line": 1720,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patch",
+      "line": 1726,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patch",
+      "line": 1730,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patch",
+      "line": 1739,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patch",
+      "line": 1751,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown if",
+      "line": 1752,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSecretVisible",
+      "line": 1754,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onConnect",
+      "line": 1760,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onTest",
+      "line": 1764,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onContinue",
+      "line": 1768,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUseProfile",
+      "line": 1789,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onDeleteProfile",
+      "line": 1790,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoConnect",
+      "line": 1887,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefreshState",
+      "line": 1896,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUpdatePanel",
+      "line": 1937,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCheckUpdates",
+      "line": 1940,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUpdateServer",
+      "line": 1944,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenServer",
+      "line": 1948,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenPanel",
+      "line": 1949,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefreshState",
+      "line": 1950,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPass",
+      "line": 1965,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onServerNameChange",
+      "line": 1972,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSaveName",
+      "line": 1973,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 1984,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSaveToken",
+      "line": 1985,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClearLog",
+      "line": 2003,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2048,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2053,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPass",
+      "line": 2054,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRegenerate",
+      "line": 2055,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2062,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2066,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2070,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2076,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick patchInstall",
+      "line": 2081,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick patchInstall",
+      "line": 2082,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick patchInstall",
+      "line": 2092,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick patchInstall",
+      "line": 2093,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2097,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onInstall",
+      "line": 2100,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onPreflight",
+      "line": 2103,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUpdatePanel",
+      "line": 2106,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUpdateServer",
+      "line": 2110,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenServer",
+      "line": 2114,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenPanel",
+      "line": 2139,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClearLog",
+      "line": 2151,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPassword",
+      "line": 2191,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown if",
+      "line": 2191,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSignIn",
+      "line": 2196,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoConnect",
+      "line": 2253,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignIn onSignIn",
+      "line": 2264,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAction",
+      "line": 2299,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAction",
+      "line": 2300,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAction",
+      "line": 2301,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenPanel",
+      "line": 2302,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefresh",
+      "line": 2303,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUpdatePanel",
+      "line": 2323,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCheckUpdates",
+      "line": 2324,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUpdateServer",
+      "line": 2328,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoConnect",
+      "line": 2425,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange patchInstall",
+      "line": 2443,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onDownloadSaves",
+      "line": 2455,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCopyPath",
+      "line": 2458,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenPanel",
+      "line": 2469,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoServer",
+      "line": 2470,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onLoadBackups",
+      "line": 2471,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPurge",
+      "line": 2485,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUninstall",
+      "line": 2486,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignIn onSignIn",
+      "line": 2499,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onLoadBackups",
+      "line": 2509,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onDownloadBackup",
+      "line": 2527,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClearLog",
+      "line": 2542,
+      "file": "apps/admin-app/src/App.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "apps/admin-app/src/icons.tsx",
+      "file": "apps/admin-app/src/icons.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "apps/admin-app/src/main.tsx",
+      "file": "apps/admin-app/src/main.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "apps/admin-app/src/TransferCard.tsx",
+      "file": "apps/admin-app/src/TransferCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "apps/player-app/src/App.tsx",
+      "file": "apps/player-app/src/App.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClick",
+      "line": 179,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit submitAuth",
+      "line": 947,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh setPendingBusy",
+      "line": 961,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignOut signOut",
+      "line": 962,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh refreshPending",
+      "line": 977,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignOut signOut",
+      "line": 978,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPage",
+      "line": 1000,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLaunch launchDst",
+      "line": 1069,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCopyConnect copyText",
+      "line": 1070,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCopyPassword if",
+      "line": 1071,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoWireGuard setPage",
+      "line": 1072,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoMods setPage",
+      "line": 1073,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onInstallWireGuard installWireGuard",
+      "line": 1074,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFolderChange updateModsFolder",
+      "line": 1083,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDetectFolder detectFolder",
+      "line": 1084,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh loadMods",
+      "line": 1085,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSync syncEnabledMods",
+      "line": 1086,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefresh loadLocalWorlds",
+      "line": 1098,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUploadWorld uploadDetectedWorld",
+      "line": 1100,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUploadManual uploadManualWorld",
+      "line": 1101,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefreshPeer setPeerTick",
+      "line": 1111,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRefreshWg refreshWg",
+      "line": 1114,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStart startTunnel",
+      "line": 1115,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStop stopTunnel",
+      "line": 1116,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSaveConfig persistConfig",
+      "line": 1117,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCopyConfig if",
+      "line": 1118,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onInstallWireGuard installWireGuard",
+      "line": 1119,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLaunch launchDst",
+      "line": 1120,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCopyConnect copyText",
+      "line": 1121,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChangePassword changePassword",
+      "line": 1138,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSaveKleiId saveKleiId",
+      "line": 1139,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSignOut signOut",
+      "line": 1140,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit e.preventDefault",
+      "line": 1270,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setUrlInput",
+      "line": 1290,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setUsername",
+      "line": 1297,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPassword",
+      "line": 1308,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setVisible",
+      "line": 1311,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setConfirm",
+      "line": 1317,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 1335,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 1337,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefresh",
+      "line": 1402,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSignOut",
+      "line": 1405,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onLaunch",
+      "line": 1468,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCopyPassword",
+      "line": 1507,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCopyConnect",
+      "line": 1514,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onLaunch",
+      "line": 1517,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoWireGuard",
+      "line": 1518,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoMods",
+      "line": 1519,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoWireGuard",
+      "line": 1567,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onInstallWireGuard",
+      "line": 1574,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoWireGuard",
+      "line": 1581,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoMods",
+      "line": 1594,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefresh",
+      "line": 1657,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSync",
+      "line": 1660,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onFolderChange",
+      "line": 1681,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onDetectFolder",
+      "line": 1685,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefresh",
+      "line": 1797,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUploadWorld",
+      "line": 1852,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setManualFile",
+      "line": 1878,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleManualUpload",
+      "line": 1887,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onInstallWireGuard",
+      "line": 1974,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStart",
+      "line": 1978,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStop",
+      "line": 1981,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefreshWg",
+      "line": 1984,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefreshPeer",
+      "line": 2002,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSaveConfig",
+      "line": 2011,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCopyConfig",
+      "line": 2012,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRefreshPeer",
+      "line": 2013,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onLaunch",
+      "line": 2040,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCopyConnect",
+      "line": 2041,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onInstallWireGuard",
+      "line": 2048,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSignOut",
+      "line": 2098,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setKleiDraft",
+      "line": 2150,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSaveKleiId",
+      "line": 2153,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setKleiDraft",
+      "line": 2154,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit e.preventDefault",
+      "line": 2168,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCurrent",
+      "line": 2172,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNext",
+      "line": 2176,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setConfirm",
+      "line": 2180,
+      "file": "apps/player-app/src/App.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "apps/player-app/src/icons.tsx",
+      "file": "apps/player-app/src/icons.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "apps/player-app/src/main.tsx",
+      "file": "apps/player-app/src/main.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "apps/player-app/src/TransferCard.tsx",
+      "file": "apps/player-app/src/TransferCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "apps/shared/transfer-ui.css",
+      "file": "apps/shared/transfer-ui.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "apps/shared/transfer-ui.js",
+      "file": "apps/shared/transfer-ui.js",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onCancel typeof",
+      "line": 577,
+      "file": "apps/shared/transfer-ui.js"
+    },
+    {
+      "kind": "handler",
+      "value": "onSave typeof",
+      "line": 578,
+      "file": "apps/shared/transfer-ui.js"
+    },
+    {
+      "kind": "file",
+      "value": "apps/shared/ui.css",
+      "file": "apps/shared/ui.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/DSTHosting.Panel/wwwroot/app.js",
+      "file": "src/DSTHosting.Panel/wwwroot/app.js",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "#",
+      "line": 190,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "link",
+      "value": "dashboard",
+      "line": 267,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-page-retry",
+      "line": 327,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-dashboard-refresh",
+      "line": 398,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-dash-public",
+      "line": 399,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "mode-switch",
+      "line": 408,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "server-name-input",
+      "line": 426,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-save-name",
+      "line": 427,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "token-input",
+      "line": 433,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-save-token",
+      "line": 434,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-update-dst",
+      "line": 446,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-check-updates",
+      "line": 447,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-toggle-registration",
+      "line": 625,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-users-refresh",
+      "line": 633,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-toggle-create-user",
+      "line": 634,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-toggle-change-pass",
+      "line": 635,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "create-user-panel",
+      "line": 638,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "new-user-name",
+      "line": 640,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "new-user-pass",
+      "line": 641,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "new-user-role",
+      "line": 642,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-user-create",
+      "line": 643,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "change-pass-panel",
+      "line": 647,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "cur-pass",
+      "line": 649,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "new-pass",
+      "line": 650,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-change-pass",
+      "line": 651,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "reset-pass-input",
+      "line": 715,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "reset-pass-cancel",
+      "line": 721,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "reset-pass-apply",
+      "line": 722,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-copy-peer-config",
+      "line": 819,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-peer-status",
+      "line": 834,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "peer-name",
+      "line": 836,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-peer-create",
+      "line": 837,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "hosting-cluster-password",
+      "line": 927,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "hosting-preset-select",
+      "line": 1006,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-preset-apply",
+      "line": 1010,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-preset-save",
+      "line": 1011,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-preset-delete",
+      "line": 1012,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-rollback-refresh",
+      "line": 1041,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-editor-generate",
+      "line": 1066,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-save",
+      "line": 1067,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-worlds-refresh",
+      "line": 1104,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-active-rollback",
+      "line": 1120,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-active-delete",
+      "line": 1121,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-stop-active",
+      "line": 1122,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-worlds-refresh",
+      "line": 1141,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-start-current",
+      "line": 1157,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-edit-current",
+      "line": 1158,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-delete-current",
+      "line": 1159,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-create-new",
+      "line": 1170,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-banner-generate",
+      "line": 1239,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-mode",
+      "line": 1243,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-editor-generate",
+      "line": 1246,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-save",
+      "line": 1247,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "hosting-master-preset",
+      "line": 1258,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "hosting-caves-preset",
+      "line": 1258,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "hosting-seed",
+      "line": 1259,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "hosting-caves-enabled",
+      "line": 1259,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-save",
+      "line": 1261,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-reset-defaults",
+      "line": 1261,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-generate",
+      "line": 1261,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-hosting-editor-back",
+      "line": 1274,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "rollback-modal-close",
+      "line": 1439,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "console-shard",
+      "line": 1655,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "console-cmd",
+      "line": 1656,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-console-send",
+      "line": 1657,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "log-shard",
+      "line": 1665,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-load-logs",
+      "line": 1666,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "logs-output",
+      "line": 1669,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-backup-create",
+      "line": 1713,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "btn-backups-refresh",
+      "line": 1713,
+      "file": "src/DSTHosting.Panel/wwwroot/app.js"
+    },
+    {
+      "kind": "file",
+      "value": "src/DSTHosting.Panel/wwwroot/index.html",
+      "file": "src/DSTHosting.Panel/wwwroot/index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/styles.css",
+      "line": 7,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "/api/public/client/download",
+      "line": 64,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "/api/public/client/download",
+      "line": 116,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "boot-view",
+      "line": 10,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-view",
+      "line": 15,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-form",
+      "line": 40,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-user",
+      "line": 46,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-pass",
+      "line": 50,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-error",
+      "line": 52,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-client-info",
+      "line": 62,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-client-download",
+      "line": 64,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-server-info",
+      "line": 67,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "show-public",
+      "line": 68,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-view",
+      "line": 76,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-auth-btn",
+      "line": 87,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-health",
+      "line": 91,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-title",
+      "line": 92,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-lead",
+      "line": 93,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-cluster",
+      "line": 95,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-mode",
+      "line": 96,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-version",
+      "line": 97,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-mod-count",
+      "line": 104,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-mods",
+      "line": 106,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-client-download",
+      "line": 116,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "app-view",
+      "line": 125,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "side-panel-host",
+      "line": 133,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "pending-count",
+      "line": 139,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "side-cluster",
+      "line": 148,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "side-server-badge",
+      "line": 148,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "side-avatar",
+      "line": 151,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "side-username",
+      "line": 153,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "side-role",
+      "line": 154,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "btn-logout",
+      "line": 157,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "page-crumb",
+      "line": 163,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "page-title",
+      "line": 164,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "head-pending",
+      "line": 167,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "head-pending-text",
+      "line": 167,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "head-server-badge",
+      "line": 168,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "head-avatar",
+      "line": 169,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "page-content",
+      "line": 172,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast",
+      "line": 176,
+      "file": "src/DSTHosting.Panel/wwwroot/index.html"
+    },
+    {
+      "kind": "file",
+      "value": "src/DSTHosting.Panel/wwwroot/styles.css",
+      "file": "src/DSTHosting.Panel/wwwroot/styles.css",
+      "line": 1
+    }
+  ]
+}

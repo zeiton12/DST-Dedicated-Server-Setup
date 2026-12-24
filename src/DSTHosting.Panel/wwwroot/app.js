@@ -81,7 +81,7 @@
   const badge = (text, tone = '') => `<span class="badge ${tone}"><span class="dot"></span>${esc(text)}</span>`;
   const kv = (k, v) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   const loadingHtml = '<div class="row small muted"><span class="spinner"></span> Loading…</div>';
-  const errorHtml = (msg) => `<div class="callout danger"><span>⚠</span><div>${esc(msg)}</div></div>`;
+  const errorHtml = (msg) => `<div class="callout danger"><div>${esc(msg)}</div></div>`;
 
   function toast(msg, isError = false) {
     const t = $('toast');
@@ -176,7 +176,7 @@
     try {
       const info = await publicApi('/api/public/client/info');
       const text = info.available
-        ? `${info.fileName} · ${fmtBytes(info.sizeBytes)} · Windows x64`
+        ? `${info.fileName} / ${fmtBytes(info.sizeBytes)} / Windows x64`
         : 'Player app is not uploaded on this server yet.';
       const loginInfo = $('login-client-info');
       if (loginInfo) loginInfo.textContent = text;
@@ -204,9 +204,9 @@
       const h = await publicApi('/api/health');
       state.health = h;
       state.publicUrl = h.publicUrl || location.origin;
-      $('login-server-info').textContent = `${location.host} · panel v${h.version}${h.mock ? ' (mock)' : ''}`;
+      $('login-server-info').textContent = `${location.host} / panel v${h.version}${h.mock ? ' (mock)' : ''}`;
     } catch {
-      $('login-server-info').textContent = `${location.host} · server unreachable`;
+      $('login-server-info').textContent = `${location.host} / server unreachable`;
     }
   }
 
@@ -227,10 +227,10 @@
       state.health = health;
       state.publicUrl = health.publicUrl || location.origin;
       $('public-health').className = `badge ${health.gameServerActive ? 'ok' : 'warn'}`;
-      $('public-health').innerHTML = `<span class="dot"></span>${health.gameServerActive ? 'Server online' : 'Server offline'}`;
+      $('public-health').textContent = health.gameServerActive ? 'Server online' : 'Server offline';
       $('public-cluster').textContent = `Cluster ${health.clusterName}`;
       $('public-mode').textContent = `Mode ${health.mode}`;
-      $('public-version').textContent = `Panel v${health.version}${health.mock ? ' · mock' : ''}`;
+      $('public-version').textContent = `Panel v${health.version}${health.mock ? ' / mock' : ''}`;
       $('public-mod-count').textContent = `${mods.length} mod${mods.length === 1 ? '' : 's'}`;
       const list = $('public-mods');
       if (!mods.length) {
@@ -238,10 +238,9 @@
       } else {
         list.innerHTML = mods.map((m) => `
           <div class="list-item ${m.enabled ? 'highlight' : ''}">
-            <div class="icon ${m.enabled ? 'green' : 'purple'}">${m.enabled ? '✓' : '◇'}</div>
             <div style="min-width:0">
               <div class="title">${esc(m.name)} ${m.enabled ? badge('Server enabled', 'ok') : badge('Not enabled', '')}</div>
-              <div class="meta">${fmtBytes(m.sizeBytes)} · SHA-256 <span class="mono">${esc(m.sha256.slice(0, 16))}…</span></div>
+              <div class="meta">${fmtBytes(m.sizeBytes)} / SHA-256 <span class="mono">${esc(m.sha256.slice(0, 16))}…</span></div>
             </div>
             <div class="right"><a class="btn ghost sm" href="/api/public/mods/${encodeURIComponent(m.name)}/download">Download</a></div>
           </div>`).join('');
@@ -383,8 +382,8 @@
     }
     content().innerHTML = `
       <div class="grid cols-4">
-        <div class="stat"><div class="label">Master shard</div><div class="value" style="color:${active ? '#7ee7ba' : '#ffb3b3'}">${active ? 'Running' : 'Stopped'}</div><div class="sub">${esc(s.master.state)}/${esc(s.master.subState)}${s.master.mainPid ? ` · PID ${s.master.mainPid}` : ''}</div></div>
-        <div class="stat"><div class="label">Caves shard</div><div class="value" style="color:${!s.cavesEnabled ? '#8196b3' : cavesActive ? '#7ee7ba' : '#ffd197'}">${s.cavesEnabled ? (cavesActive ? 'Running' : 'Stopped') : 'Disabled'}</div><div class="sub">${s.cavesEnabled ? `${esc(s.caves.state)}/${esc(s.caves.subState)}${s.caves.mainPid ? ` · PID ${s.caves.mainPid}` : ''}` : 'Master only'}</div></div>
+        <div class="stat"><div class="label">Master shard</div><div class="value ${active ? 'tone-good' : 'tone-danger'}">${active ? 'Running' : 'Stopped'}</div><div class="sub">${esc(s.master.state)}/${esc(s.master.subState)}${s.master.mainPid ? ` / PID ${s.master.mainPid}` : ''}</div></div>
+        <div class="stat"><div class="label">Caves shard</div><div class="value ${!s.cavesEnabled ? 'tone-muted' : cavesActive ? 'tone-good' : 'tone-warn'}">${s.cavesEnabled ? (cavesActive ? 'Running' : 'Stopped') : 'Disabled'}</div><div class="sub">${s.cavesEnabled ? `${esc(s.caves.state)}/${esc(s.caves.subState)}${s.caves.mainPid ? ` / PID ${s.caves.mainPid}` : ''}` : 'Master only'}</div></div>
         <div class="stat"><div class="label">Mode</div><div class="value" style="text-transform:capitalize">${esc(s.mode)}</div><div class="sub">${mode === 'offline' ? 'Offline LAN / WireGuard' : 'Online Klei / Steam'}</div></div>
         <div class="stat"><div class="label">Cluster</div><div class="value" style="font-size:18px">${esc(s.clusterName)}</div><div class="sub">${badge('Panel v' + s.panelVersion, 'info')} ${s.mock ? badge('MOCK', 'gold') : ''}</div></div>
       </div>
@@ -430,7 +429,7 @@
           <div class="field mt10">
             <label class="small muted">Klei cluster token ${badge(tokenPresent ? 'Present' : 'Missing', tokenPresent ? 'ok' : 'warn')}</label>
             <div class="row mt6">
-              <input class="input mono" id="token-input" type="password" autocomplete="off" placeholder="Paste only the token (pds-g^KU_...)" />
+              <input class="input mono" id="token-input" aria-label="Klei cluster token" type="password" autocomplete="off" placeholder="Paste only the token (pds-g^KU_...)" />
               <button class="btn ghost sm" id="btn-save-token">Save token</button>
             </div>
             <div class="tiny faint mt6">Saved on the VPS only and never shown again. Online mode requires a token; offline mode does not.</div>
@@ -438,7 +437,7 @@
         </div>
         <div class="card">
           <div class="card-head"><div><h2>Updates</h2><div class="sub">Panel payload updates come from the Admin app; DST updates use SteamCMD.</div></div>${updatesBadge}</div>
-          ${kv('Panel component', `<span>v${esc(s.panelVersion)} <span class="muted">· bundled payload</span></span>`)}
+          ${kv('Panel component', `<span>v${esc(s.panelVersion)} <span class="muted">(bundled payload)</span></span>`)}
           ${kv('DST dedicated server', `<span class="mono">${esc((updates && updates.installedBuildId) || s.dstVersion || 'unknown')}</span>`)}
           ${updates ? kv('Latest DST build', `<span class="mono">${esc(updates.latestBuildId || 'unknown')}</span>`) : ''}
           ${kv('SteamCMD', updates ? badge(updates.steamCmdAvailable ? 'available' : 'missing', updates.steamCmdAvailable ? 'ok' : 'warn') : '<span class="muted">not checked</span>')}
@@ -446,7 +445,7 @@
             ${updates && updates.updateAvailable ? '<button class="btn warn" id="btn-update-dst">Update DST server</button>' : ''}
             <button class="btn ${updates && updates.updateAvailable ? 'ghost' : 'primary'}" id="btn-check-updates">Check updates</button>
           </div>
-          ${updates && updates.notes ? `<div class="callout info mt14"><span>ℹ</span><div>${esc(updates.notes)}</div></div>` : ''}
+          ${updates && updates.notes ? `<div class="callout info mt14"><div>${esc(updates.notes)}</div></div>` : ''}
         </div>
       </div>
       <div class="panel-grid-2 mt14">
@@ -457,13 +456,13 @@
         </div>
         <div class="card">
           <div class="card-head"><div><h2>Resources</h2><div class="sub">Live from /proc on the VPS.</div></div><span class="muted small">load ${(m.load1 ?? 0).toFixed(2)}</span></div>
-          <div class="small muted">CPU <span style="float:right;color:#b9cfe6">${Math.round(m.cpuPercent || 0)}%</span></div>
+          <div class="small muted">CPU <span class="metric-value">${Math.round(m.cpuPercent || 0)}%</span></div>
           <div class="bar-track mt6"><span style="width:${Math.min(100, Math.max(2, m.cpuPercent || 0))}%"></span></div>
-          <div class="small muted mt14">RAM <span style="float:right;color:#b9cfe6">${m.memoryUsedMb || 0} / ${m.memoryTotalMb || 0} MB</span></div>
+          <div class="small muted mt14">RAM <span class="metric-value">${m.memoryUsedMb || 0} / ${m.memoryTotalMb || 0} MB</span></div>
           <div class="bar-track mt6"><span style="width:${m.memoryTotalMb ? Math.min(100, Math.round((m.memoryUsedMb / m.memoryTotalMb) * 100)) : 2}%"></span></div>
-          <div class="small muted mt14">Disk <span style="float:right;color:#b9cfe6">${m.diskUsedGb || 0} / ${m.diskTotalGb || 0} GB</span></div>
+          <div class="small muted mt14">Disk <span class="metric-value">${m.diskUsedGb || 0} / ${m.diskTotalGb || 0} GB</span></div>
           <div class="bar-track mt6"><span style="width:${m.diskTotalGb ? Math.min(100, Math.round((m.diskUsedGb / m.diskTotalGb) * 100)) : 2}%"></span></div>
-          ${(s.notes || []).length ? `<div class="callout info mt14" style="padding:8px 10px"><span>ℹ</span><div>${s.notes.map(esc).join('<br>')}</div></div>` : ''}
+          ${(s.notes || []).length ? `<div class="callout info mt14" style="padding:8px 10px"><div>${s.notes.map(esc).join('<br>')}</div></div>` : ''}
         </div>
       </div>`;
 
@@ -585,7 +584,7 @@
         <div class="avatar">${esc(initial(u.username))}</div>
         <div style="min-width:0">
           <div class="title">${esc(u.username)}</div>
-          <div class="meta">registered ${esc(fmtDate(u.createdAt))} · player app · waiting for review</div>
+          <div class="meta">registered ${esc(fmtDate(u.createdAt))} / player app / waiting for review</div>
         </div>
         <div class="right">
           <button class="btn primary sm" data-approve="${u.id}">Approve</button>
@@ -622,7 +621,7 @@
       <div class="card">
         <div class="card-head">
           <div><h2>Pending approval ${pending.length ? badge(pending.length + ' waiting', 'pending') : ''}</h2><div class="sub">${onlineMode ? 'Approving unlocks direct server access, the join password and mod sync in the Player app. Online mode does not use WireGuard.' : "Approving creates the player's WireGuard keypair and fixed IP, applies wg0 syncconf and unlocks config + mod sync in the Player app."}</div></div>
-          ${isStaff() ? `<button class="btn ${state.registrationOpen ? 'good' : 'ghost'} sm" id="btn-toggle-registration">${state.registrationOpen ? '● Registration open' : '○ Registration closed'}</button>` : ''}
+          ${isStaff() ? `<button class="btn ${state.registrationOpen ? 'good' : 'ghost'} sm" id="btn-toggle-registration">${state.registrationOpen ? 'Registration open' : 'Registration closed'}</button>` : ''}
         </div>
         <div class="stack gap6">${pendingHtml}</div>
       </div>
@@ -630,15 +629,15 @@
         <div class="card-head">
           <div><h2>Accounts</h2><div class="sub">Local username/password accounts. No email or verification is required.</div></div>
           <div class="row gap6">
-            <button class="btn ghost sm" id="btn-users-refresh">↻ Refresh</button>
-            <button class="btn ghost sm" id="btn-toggle-create-user">+ Create user</button>
+            <button class="btn ghost sm" id="btn-users-refresh">Refresh</button>
+            <button class="btn ghost sm" id="btn-toggle-create-user">Create user</button>
             <button class="btn ghost sm" id="btn-toggle-change-pass">Change my password</button>
           </div>
         </div>
         <div id="create-user-panel" class="hidden" style="margin-bottom:14px">
           <div class="inline-form">
-            <div class="field"><label>Username</label><input class="input" id="new-user-name" placeholder="player_name" /></div>
-            <div class="field"><label>Password</label><div class="row gap6"><input class="input mono" id="new-user-pass" type="text" autocomplete="off" placeholder="min 6 chars" /><button type="button" class="btn ghost sm" data-randomize-password="new-user-pass">Randomize</button><button type="button" class="btn ghost sm" data-copy-password="new-user-pass">Copy</button></div></div>
+            <div class="field"><label>Username</label><input class="input" id="new-user-name" aria-label="New username" placeholder="player_name" /></div>
+            <div class="field"><label>Password</label><div class="row gap6"><input class="input mono" id="new-user-pass" aria-label="New user password" type="text" autocomplete="off" placeholder="min 6 chars" /><button type="button" class="btn ghost sm" data-randomize-password="new-user-pass">Randomize</button><button type="button" class="btn ghost sm" data-copy-password="new-user-pass">Copy</button></div></div>
             <div class="field"><label>Role</label><select class="input" id="new-user-role"><option value="user">Player</option><option value="mod">Mod</option></select></div>
             <button class="btn primary" id="btn-user-create">Create user</button>
           </div>
@@ -647,7 +646,7 @@
         <div id="change-pass-panel" class="hidden" style="margin-bottom:14px">
           <div class="inline-form">
             <div class="field"><label>Current password</label><input class="input" id="cur-pass" type="password" /></div>
-            <div class="field"><label>New password</label><input class="input" id="new-pass" type="password" placeholder="min 6 chars" /></div>
+            <div class="field"><label>New password</label><input class="input" id="new-pass" aria-label="New password" type="password" placeholder="min 6 chars" /></div>
             <button class="btn primary" id="btn-change-pass">Update password</button>
           </div>
         </div>
@@ -658,7 +657,7 @@
           </table>
         </div>
       </div>
-      <div class="callout info mt14"><span>🛡</span><div><b>Approval gate:</b> ${onlineMode ? 'pending users can sign in to the Player app and see the waiting screen, but the server join password is locked (<span class="mono">/api/join</span> returns 403) until you approve them. Revoking blocks login and removes access.' : 'pending users can sign in to the Player app and see the waiting screen, but <span class="mono">/api/peers/self</span> returns 403/404 and no WireGuard config is generated until you approve them. Revoking deletes the peer from wg0.'}</div></div>`;
+      <div class="callout info mt14"><div><b>Approval gate:</b> ${onlineMode ? 'pending users can sign in to the Player app and see the waiting screen, but the server join password is locked (<span class="mono">/api/join</span> returns 403) until you approve them. Revoking blocks login and removes access.' : 'pending users can sign in to the Player app and see the waiting screen, but <span class="mono">/api/peers/self</span> returns 403/404 and no WireGuard config is generated until you approve them. Revoking deletes the peer from wg0.'}</div></div>`;
 
     content().querySelectorAll('[data-approve]').forEach((btn) => {
       btn.onclick = async () => {
@@ -707,8 +706,8 @@
         const overlay = document.createElement('div');
         overlay.className = 'modal-backdrop';
         overlay.id = 'reset-password-modal';
-        overlay.innerHTML = `<div class="modal-card" onclick="event.stopPropagation()">
-          <h2>Reset password for ${esc(username)}</h2>
+        overlay.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reset-pass-title">
+          <h2 id="reset-pass-title">Reset password for ${esc(username)}</h2>
           <p>Enter a new password or generate a random one. The user signs in with this password immediately; share it with them privately.</p>
           <div class="field"><label>New password</label>
             <div class="row gap6">
@@ -723,6 +722,7 @@
           </div>
         </div>`;
         document.body.appendChild(overlay);
+        overlay.querySelector('.modal-card').addEventListener('click', (e) => e.stopPropagation());
         bindPasswordTools(overlay);
         const input = overlay.querySelector('#reset-pass-input');
         const close = () => overlay.remove();
@@ -816,7 +816,7 @@
     state.peers = peers;
     const configBox = state.peerConfig ? `
       <div class="card mt14">
-        <div class="card-head"><div><h2>WireGuard client config · ${esc(state.peerConfig.name)}</h2><div class="sub">${esc(state.peerConfig.address)} · hand this to the player (the Player app fetches it automatically after approval).</div></div><button class="btn ghost sm" id="btn-copy-peer-config">Copy config</button></div>
+        <div class="card-head"><div><h2>WireGuard client config: ${esc(state.peerConfig.name)}</h2><div class="sub">${esc(state.peerConfig.address)}. Hand this to the player. The Player app fetches it automatically after approval.</div></div><button class="btn ghost sm" id="btn-copy-peer-config">Copy config</button></div>
         <div class="codebox" style="max-height:320px;overflow:auto;white-space:pre">${esc(state.peerConfig.config)}</div>
       </div>` : '';
     const statusBox = state.peerStatus ? `<div class="card mt14"><div class="card-head"><div><h2>WireGuard status</h2><div class="sub">Output of <span class="mono">wg show</span> on the VPS.</div></div></div><div class="codebox" style="max-height:220px;overflow:auto;white-space:pre">${esc(state.peerStatus)}</div></div>` : '';
@@ -833,7 +833,7 @@
       <div class="card">
         <div class="card-head"><div><h2>Add manual peer</h2><div class="sub">Player accounts get a peer automatically when approved. Use this for extra devices or custom peers.</div></div><button class="btn ghost sm" id="btn-peer-status">WireGuard status</button></div>
         <div class="inline-form">
-          <div class="field"><label>Peer name</label><input class="input mono" id="peer-name" placeholder="player or device name" /></div>
+          <div class="field"><label>Peer name</label><input class="input mono" id="peer-name" aria-label="Peer name" placeholder="player or device name" /></div>
           <button class="btn primary" id="btn-peer-create">Create peer</button>
         </div>
         <div class="tiny faint mt6">Fixed IPs are allocated from 10.8.0.0/24; each peer receives a ready-to-import WireGuard config.</div>
@@ -924,7 +924,7 @@
     if (field.key === 'cluster_password') {
       return `<div class="hosting-opt"><label>${esc(field.label)}</label>
         <div class="row gap6">
-          <input class="input mono" id="hosting-cluster-password" type="text" autocomplete="off" ${attrs} value="${esc(value)}" placeholder="Random password" />
+          <input class="input mono" id="hosting-cluster-password" aria-label="Cluster password" type="text" autocomplete="off" ${attrs} value="${esc(value)}" placeholder="Random password" />
           <button type="button" class="btn ghost sm" data-randomize-password="hosting-cluster-password">Randomize</button>
           <button type="button" class="btn ghost sm" data-copy-password="hosting-cluster-password">Copy</button>
         </div>
@@ -1029,7 +1029,7 @@
       const btnLabel = hasDay ? `Roll back to Day ${esc(p.day)}` : `Roll back ${backLabel}`;
       return `<div class="list-item rollback-day">
       <div class="icon gold">↺</div>
-      <div style="min-width:0"><div class="title">${title} <span class="badge">${hasDay ? backLabel : 'snapshot'}</span></div><div class="meta">Snapshot #${esc(snapshotNo)} · ${esc(fmtDate(p.savedAt))}</div></div>
+      <div style="min-width:0"><div class="title">${title} <span class="badge">${hasDay ? backLabel : 'snapshot'}</span></div><div class="meta">Snapshot #${esc(snapshotNo)} / ${esc(fmtDate(p.savedAt))}</div></div>
       <div class="right"><button class="btn good sm" data-rollback-count="${p.count}" data-rollback-day="${hasDay ? esc(p.day) : ''}" ${interactive ? '' : 'disabled title="Start the server to roll back"'}>${btnLabel}</button></div>
     </div>`;
     }).join('')}</div>`;
@@ -1053,7 +1053,7 @@
     const rows = mods.length ? mods.map((m) => {
       const checked = selectedLower.has(m.name.toLowerCase());
       const label = m.displayName || m.name;
-      const meta = [m.version ? `v${m.version}` : null, m.author || null, fmtBytes(m.sizeBytes)].filter(Boolean).join(' · ');
+      const meta = [m.version ? `v${m.version}` : null, m.author || null, fmtBytes(m.sizeBytes)].filter(Boolean).join(' / ');
       return `<label class="list-item mod-select-row" style="cursor:pointer">
         <input type="checkbox" data-hosting-mod="${esc(m.name)}" ${checked ? 'checked' : ''} />
         <div class="mod-icon">◈</div>
@@ -1081,8 +1081,8 @@
           <span class="world-name">${esc(displayName)}</span>
           <span class="badge"><span class="dot"></span>Saved world</span>
         </div>
-        <div class="world-meta"><b>Forest</b> ${esc(saved.masterPreset)} · <b>${saved.cavesEnabled ? 'Caves enabled' : 'Forest only'}</b> · ${modCount} mod${modCount === 1 ? '' : 's'} · ${fmtBytes(saved.sizeBytes)} · saved ${esc(fmtDate(saved.createdAt))}</div>
-        <div class="world-sub">Slot ${esc(saved.name)} · includes saves, world settings and selected mods</div>
+        <div class="world-meta"><b>Forest</b> ${esc(saved.masterPreset)} / <b>${saved.cavesEnabled ? 'Caves enabled' : 'Forest only'}</b> / ${modCount} mod${modCount === 1 ? '' : 's'} / ${fmtBytes(saved.sizeBytes)} / saved ${esc(fmtDate(saved.createdAt))}</div>
+        <div class="world-sub">Slot ${esc(saved.name)} / includes saves, world settings and selected mods</div>
       </div>
       <div class="world-actions">
         <button class="btn good sm" data-hosting-world-load="${esc(saved.name)}" ${disableLoad ? 'disabled title="Stop the server before making a saved world current"' : ''}>Make current</button>
@@ -1101,7 +1101,7 @@
     const overrides = Object.keys(h.masterOverrides || {}).length + Object.keys(h.cavesOverrides || {}).length;
     return `<div class="hosting-intro">
         <div class="sub">The server is running. Editing setup is locked until you stop it.</div>
-        <div class="row gap6"><button class="btn ghost sm" id="btn-hosting-worlds-refresh">↻ Refresh</button></div>
+        <div class="row gap6"><button class="btn ghost sm" id="btn-hosting-worlds-refresh">Refresh</button></div>
       </div>
       <div class="section-label">Your worlds <span class="badge info">1 host</span></div>
       <div class="world-list">
@@ -1113,8 +1113,8 @@
               <span class="badge info"><span class="dot"></span>Current host</span>
               <span class="badge ok"><span class="dot"></span>Running</span>
             </div>
-            <div class="world-meta"><b>${h.mode === 'online' ? 'Online' : 'Offline'}</b> · Forest <b>${esc(h.masterPreset)}</b> · Caves <b>${h.cavesEnabled ? (cavesOn ? 'running' : 'enabled') : 'disabled'}</b> · ${(h.enabledMods || []).length} mods · ${overrides} overrides</div>
-            <div class="world-sub">${masterOn ? 'Master shard running' : 'Master stopped'}${cavesOn ? ' · Caves shard running' : ''} · ${h.tokenPresent ? 'Klei token present' : 'Klei token missing'} · ${esc(s.clusterName || 'Cluster_1')}</div>
+            <div class="world-meta"><b>${h.mode === 'online' ? 'Online' : 'Offline'}</b> / Forest <b>${esc(h.masterPreset)}</b> / Caves <b>${h.cavesEnabled ? (cavesOn ? 'running' : 'enabled') : 'disabled'}</b> / ${(h.enabledMods || []).length} mods / ${overrides} overrides</div>
+            <div class="world-sub">${masterOn ? 'Master shard running' : 'Master stopped'}${cavesOn ? ' / Caves shard running' : ''} / ${h.tokenPresent ? 'Klei token present' : 'Klei token missing'} / ${esc(h.clusterName || 'Cluster_1')}</div>
           </div>
           <div class="world-actions">
             <button class="btn warn sm" id="btn-hosting-active-rollback">Roll Back</button>
@@ -1138,7 +1138,7 @@
     const totalWorlds = (hasWorld ? 1 : 0) + worlds.length;
     return `<div class="hosting-intro">
         <div class="sub">Pick a world to host or edit, move a saved world to current, or create a new one. Running hosts stay read-only until you stop them.</div>
-        <div class="row gap6"><span class="badge warn"><span class="dot"></span>Server stopped</span><button class="btn ghost sm" id="btn-hosting-worlds-refresh">↻ Refresh</button></div>
+        <div class="row gap6"><span class="badge warn">Server stopped</span><button class="btn ghost sm" id="btn-hosting-worlds-refresh">Refresh</button></div>
       </div>
       <div class="section-label">Your worlds <span class="badge info">${totalWorlds} host${totalWorlds === 1 ? '' : 's'}</span></div>
       <div class="world-list">
@@ -1150,8 +1150,8 @@
               <span class="badge info"><span class="dot"></span>Current host</span>
               <span class="badge${hasWorld ? ' ok' : ' warn'}"><span class="dot"></span>${hasWorld ? 'Ready' : 'Not generated'}</span>
             </div>
-            <div class="world-meta"><b>${h.mode === 'online' ? 'Online' : 'Offline'}</b> · Forest <b>${esc(h.masterPreset)}</b> · Caves <b>${h.cavesEnabled ? 'enabled' : 'disabled'}</b> · ${worlds.length} saved slot${worlds.length === 1 ? '' : 's'}</div>
-            <div class="world-sub">${h.tokenPresent ? 'Klei token present' : 'Klei token missing'} · ${hasWorld ? 'world save found' : 'world not generated yet'}</div>
+            <div class="world-meta"><b>${h.mode === 'online' ? 'Online' : 'Offline'}</b> / Forest <b>${esc(h.masterPreset)}</b> / Caves <b>${h.cavesEnabled ? 'enabled' : 'disabled'}</b> / ${worlds.length} saved slot${worlds.length === 1 ? '' : 's'}</div>
+            <div class="world-sub">${h.tokenPresent ? 'Klei token present' : 'Klei token missing'} / ${hasWorld ? 'world save found' : 'world not generated yet'}</div>
           </div>
           <div class="world-actions">
             <button class="btn good sm" id="btn-hosting-start-current">Start Server</button>
@@ -1244,7 +1244,7 @@
         ${hostingClusterFieldsHtml()}
         <div class="hosting-actions">${state.hostingNewWorld
           ? '<button class="btn primary" id="btn-hosting-editor-generate">Create &amp; Start New World</button>'
-          : '<button class="btn primary" id="btn-hosting-save">Save hosting settings</button>'}<span class="tiny faint">${h.tokenPresent ? 'Klei token present' : 'Klei token missing (required for Online mode)'}${state.hostingNewWorld ? ' · New world draft only; current host is untouched' : ''}</span></div>
+          : '<button class="btn primary" id="btn-hosting-save">Save hosting settings</button>'}<span class="tiny faint">${h.tokenPresent ? 'Klei token present' : 'Klei token missing (required for Online mode)'}${state.hostingNewWorld ? ' / New world draft only; current host is untouched' : ''}</span></div>
       </div>`;
     } else if (state.hostingTab === 'forest' || state.hostingTab === 'caves') {
       const isForest = state.hostingTab === 'forest';
@@ -1253,10 +1253,10 @@
         ${hostingPresetSidebarHtml()}
         <div>
           <div class="card">
-            <div class="card-head"><div><h2>${isForest ? 'Forest' : 'Caves'} world settings</h2><div class="sub">${isForest ? 'The surface world — matches DST Host Game → Forest.' : 'The caves shard — matches DST Host Game → Caves.'}</div></div></div>
+            <div class="card-head"><div><h2>${isForest ? 'Forest' : 'Caves'} world settings</h2><div class="sub">${isForest ? 'The surface world. Matches DST Host Game > Forest.' : 'The caves shard. Matches DST Host Game > Caves.'}</div></div></div>
             <div class="field-grid">
               <div class="field"><label>${isForest ? 'Forest' : 'Caves'} preset</label><select class="input" ${isForest ? 'id="hosting-master-preset"' : 'id="hosting-caves-preset"'}>${hostingPresetsSelectHtml(h[presetKey])}</select></div>
-              ${isForest ? `<div class="field"><label>World seed (optional)</label><input class="input mono" id="hosting-seed" value="${esc(h.seed || '')}" placeholder="empty = random" /></div>` : `<div class="field"><label>Caves shard</label><label class="toggle-row" style="height:38px"><input type="checkbox" id="hosting-caves-enabled" ${h.cavesEnabled ? 'checked' : ''} /> Enable Caves shard</label></div>`}
+              ${isForest ? `<div class="field"><label>World seed (optional)</label><input class="input mono" id="hosting-seed" aria-label="World seed" value="${esc(h.seed || '')}" placeholder="empty = random" /></div>` : `<div class="field"><label>Caves shard</label><label class="toggle-row" style="height:38px"><input type="checkbox" id="hosting-caves-enabled" ${h.cavesEnabled ? 'checked' : ''} /> Enable Caves shard</label></div>`}
             </div>
             <div class="hosting-actions">${state.hostingNewWorld ? '' : `<button class="btn primary" id="btn-hosting-save">Save ${isForest ? 'Forest' : 'Caves'} settings</button>`}<button class="btn ghost" id="btn-hosting-reset-defaults">Reset overrides to defaults</button><button class="btn ${state.hostingNewWorld ? 'primary' : 'ghost'}" id="btn-hosting-generate">${state.hostingNewWorld ? 'Create &amp; Start New World' : 'Generate &amp; Start New World'}</button></div>
             <div class="tiny faint mt6">Saving updates the world files. Generate &amp; Start requires the server stopped, keeps the current world only if changed, then starts DST to generate a fresh world.</div>
@@ -1270,7 +1270,7 @@
       body = hostingRollbackHtml();
     }
     const hNew = state.hostingNewWorld;
-    const tabHint = `<span class="tiny faint">${hNew ? 'Creating a new world draft · current host is unchanged until you press Create & Start' : `Editing ${esc(h.cluster.cluster_name || 'world')} · server stopped`}</span>`;
+    const tabHint = `<span class="tiny faint">${hNew ? 'Creating a new world draft. The current host is unchanged until you press Create & Start.' : `Editing ${esc(h.cluster.cluster_name || 'world')} / server stopped`}</span>`;
     const tabBar = `<div class="hosting-top"><button class="btn ghost sm" id="btn-hosting-editor-back">← Worlds / Hosts</button>${tabHint}</div><div class="hosting-tabs">${tabs.map(([id, label]) => `<button type="button" class="${state.hostingTab === id ? 'active' : ''}" data-hosting-tab="${id}">${esc(label)}</button>`).join('')}</div>`;
     content().innerHTML = `${tabBar}${newWorldBanner}${body}`;
     bindHostingEvents();
@@ -1432,13 +1432,14 @@
       const overlay = document.createElement('div');
       overlay.className = 'modal-backdrop';
       overlay.id = 'rollback-modal';
-      overlay.innerHTML = `<div class="modal-card" style="max-width:680px;max-height:82vh;overflow:auto" onclick="event.stopPropagation()">
-        <h2>Roll Back World</h2>
+      overlay.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rollback-title" style="max-width:680px;max-height:82vh;overflow:auto">
+        <h2 id="rollback-title">Roll Back World</h2>
         <p>Current world: <b>${Number(info.currentDay) > 0 ? `Day ${esc(info.currentDay)}` : 'day unknown'}</b>. Choose an earlier snapshot below. DST's in-game <span class="mono">c_rollback</span> command applies to Master and Caves together, so both shards stay on the same day.</p>
         ${hostingRollbackPointsHtml(info, true)}
         <div class="row mt14" style="justify-content:flex-end"><button class="btn ghost" id="rollback-modal-close">Cancel</button></div>
       </div>`;
       document.body.appendChild(overlay);
+      overlay.querySelector('.modal-card').addEventListener('click', (e) => e.stopPropagation());
       const close = () => overlay.remove();
       overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
       overlay.querySelector('#rollback-modal-close').onclick = close;
@@ -1630,7 +1631,7 @@
         <div class="card-head">
           <div><h2>Commands &amp; Help</h2><div class="sub">Your role: ${badge(roleName, role === 'mod' ? 'info' : 'keep')}. Use this reference for what your account can do.</div></div>
         </div>
-        <div class="callout info"><span>ℹ</span><div>There is one staff role: Mod. The Main mod is the protected primary account and is the only one that can open WireGuard configs or send raw Lua. The Player app has the same command guide for players.</div></div>
+        <div class="callout info"><div>There is one staff role: Mod. The Main mod is the protected primary account and is the only one that can open WireGuard configs or send raw Lua. The Player app has the same command guide for players.</div></div>
       </div>
       ${sections.map((s) => `
       <div class="card mt14">
@@ -1653,7 +1654,7 @@
         <div class="card-head"><div><h2>Console command</h2><div class="sub">Send a DST console command to a running shard (for example <span class="mono">c_announce("hello")</span> or <span class="mono">c_save()</span>).</div></div></div>
         <div class="inline-form">
           <div class="field"><label>Shard</label><select class="input" id="console-shard"><option value="Master">Master</option><option value="Caves">Caves</option></select></div>
-          <div class="field" style="flex:1;min-width:300px"><label>Command</label><input class="input mono" id="console-cmd" placeholder='c_announce("Hello from panel")' /></div>
+          <div class="field" style="flex:1;min-width:300px"><label>Command</label><input class="input mono" id="console-cmd" aria-label="Console command" placeholder='c_announce("Hello from panel")' /></div>
           <button class="btn primary" id="btn-console-send">Send command</button>
         </div>
         ${state.consoleOutput ? `<div class="codebox mt14">${esc(state.consoleOutput)}</div>` : ''}
@@ -1714,7 +1715,7 @@
         </div>
         <div class="table-wrap"><table class="table"><thead><tr><th>Backup</th><th>Size</th><th>Created</th><th class="right">Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
       </div>
-      <div class="callout info mt14"><span>ℹ</span><div>Backups include cluster configs, world saves and the enabled mod state. Restoring replaces the current cluster files.</div></div>`;
+      <div class="callout info mt14"><div>Backups include cluster configs, world saves and the enabled mod state. Restoring replaces the current cluster files.</div></div>`;
     $('btn-backups-refresh').onclick = () => renderBackups();
     $('btn-backup-create').onclick = async () => {
       try { const b = await api('/api/backups', { method: 'POST' }); toast(`Created ${b.name}`); await renderBackups(); }

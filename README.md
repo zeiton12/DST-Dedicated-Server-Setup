@@ -30,7 +30,7 @@ src/DSTHosting.Core       Shared models, INI/Lua writers, hashing/passwords, mod
 src/DSTHosting.Panel      ASP.NET Core panel binary (API + embedded web UI + Linux/Mock server control)
 apps/admin-app            Tauri Admin console (React + TypeScript + Rust/ssh2 backend)
 apps/player-app           Tauri Player client (React + TypeScript + Rust/sha2/zip backend)
-apps/shared/ui.css        Shared dark UI theme copied from the approved mockups
+apps/shared/ui.css        Shared ink-and-embers field-ledger theme for Admin and Player (light/dark, reduced motion)
 scripts/install.sh        Self-contained VPS installer/updater/uninstaller
 build/build.ps1           Release publish script (Linux panel, Tauri apps, zip)
 build/smoke-test.sh       End-to-end API smoke test against the panel in mock mode

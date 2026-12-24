@@ -7,141 +7,140 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div id="boot-view" class="center-wrap" style="height:100vh;display:flex">
-    <div class="row"><span class="spinner"></span><span class="muted">Loading panel…</span></div>
+  <div id="boot-view" class="boot-view" role="status" aria-live="polite">
+    <span class="spinner"></span>
+    <span>Loading panel…</span>
   </div>
 
   <!-- Sign in -->
-  <div id="login-view" class="auth-layout hidden">
-    <div class="auth-art">
-      <div>
-        <div class="row gap12" style="margin-bottom:42px">
-          <span class="big-logo">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg>
+  <div id="login-view" class="login-shell hidden">
+    <main class="login-layout">
+      <header class="login-brand">
+        <div class="brand-line">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg>
           </span>
+          <span class="brand-name">DST Hosting</span>
+        </div>
+        <h1>Server control panel</h1>
+        <p class="login-summary">Manage worlds, approve players, upload mods, read logs and check updates for this Don&apos;t Starve Together dedicated server.</p>
+        <dl class="login-meta">
+          <div><dt>Server</dt><dd id="login-server-info">—</dd></div>
+          <div><dt>Accounts</dt><dd>Local usernames and passwords. No email or verification.</dd></div>
+        </dl>
+      </header>
+
+      <div class="login-work">
+        <form id="login-form" class="auth-card">
+          <h2>Sign in</h2>
+          <p class="lead">Use an approved admin or mod account for this server.</p>
+          <div class="form-stack">
+            <div class="field">
+              <label for="login-user">Username</label>
+              <input class="input" id="login-user" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="login-pass">Password</label>
+              <input class="input" id="login-pass" type="password" autocomplete="current-password" required />
+            </div>
+            <div id="login-error" class="callout danger hidden" role="alert"></div>
+            <button class="btn primary lg block" type="submit">Sign in</button>
+          </div>
+        </form>
+
+        <section class="login-resource" aria-labelledby="login-player-heading">
           <div>
-            <div style="font-weight:700;font-size:15px">DST Hosting</div>
-            <div class="tiny faint">Control panel · VPS server</div>
+            <h2 id="login-player-heading">DST Hosting Player</h2>
+            <p>Players create their account in the Windows app. New accounts wait for a mod to approve them under Users.</p>
+            <div class="tiny muted" id="login-client-info">Windows x64 client</div>
           </div>
-        </div>
-        <h2>Control the world.</h2>
-        <p>Approve players, manage mods, create worlds, run console commands and keep every save backed up — all from one dark panel on your VPS.</p>
+          <a id="login-client-download" class="btn good" href="/api/public/client/download" download>Download Player app</a>
+        </section>
+
+        <section class="login-resource" aria-labelledby="login-public-heading">
+          <div>
+            <h2 id="login-public-heading">Public page</h2>
+            <p>Share server status, available mods and the Player app download without sharing panel access.</p>
+          </div>
+          <button type="button" class="btn ghost" id="show-public">Open public page</button>
+        </section>
+
+        <p class="auth-foot">Put this panel behind HTTPS or the WireGuard tunnel in production.</p>
       </div>
-      <div>
-        <div class="feature-row">
-          <span class="mini-feature">🛡 WireGuard tunnel</span>
-          <span class="mini-feature">🧩 Mod sync</span>
-          <span class="mini-feature">☁ Offline ready</span>
-        </div>
-        <div class="tiny faint" style="margin-top:14px">Works on a fresh Ubuntu / Debian VPS installed by the DST Hosting Admin app.</div>
-      </div>
-    </div>
-    <div class="auth-form-side">
-      <form id="login-form" class="auth-card">
-        <h1>Sign in to panel</h1>
-        <p class="lead">Admin and player accounts are local usernames and passwords. No email, no verification.</p>
-        <div class="form-stack">
-          <div class="field">
-            <label>Username</label>
-            <input class="input" id="login-user" autocomplete="username" placeholder="admin" required />
-          </div>
-          <div class="field">
-            <label>Password</label>
-            <input class="input" id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••••••" required />
-          </div>
-          <div id="login-error" class="callout danger hidden"></div>
-          <button class="btn primary lg block" type="submit">Sign in</button>
-        </div>
-        <div class="callout info" style="margin-top:16px">
-          <span>New players create their own account in the <b>DST Hosting Player</b> app. They stay pending until you approve them in <b>Users</b>.</span>
-        </div>
-        <div class="callout info" style="margin-top:12px;align-items:center">
-          <span>⬇</span>
-          <div style="flex:1;min-width:0">
-            <b>DST Hosting Player · Windows x64</b>
-            <div class="tiny faint" id="login-client-info">Connect, sync server mods and play on this server.</div>
-          </div>
-          <a id="login-client-download" class="btn good sm" href="/api/public/client/download" download>Download app</a>
-        </div>
-        <div class="row between small faint" style="margin-top:18px">
-          <span id="login-server-info">Server —</span>
-          <button type="button" class="link-btn" id="show-public">Public page →</button>
-        </div>
-        <div class="auth-foot">Admin panel access is password protected. Put it behind HTTPS or the WireGuard tunnel in production.</div>
-      </form>
-    </div>
+    </main>
   </div>
 
   <!-- Public page -->
   <div id="public-view" class="public-shell hidden">
-    <div class="public-head">
-      <div class="row gap12">
-        <span class="brand-mark">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg>
+    <header class="public-head">
+      <div class="brand-line">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg>
         </span>
-        <div>
-          <div style="font-weight:650">DST Hosting <span class="faint" style="font-weight:400">· Public page</span></div>
-          <div class="tiny faint">Server status &amp; mod downloads</div>
-        </div>
+        <span class="brand-name">DST Hosting</span>
+        <span class="brand-sub">Public page</span>
       </div>
-      <button type="button" class="btn ghost" id="public-auth-btn">Admin sign in</button>
-    </div>
-    <div class="public-wrap">
-      <div class="public-hero">
-        <div class="row wrap" style="margin-bottom:12px"><span id="public-health" class="badge info"><span class="dot"></span>Checking server…</span></div>
-        <h1 id="public-title">Join the dedicated world</h1>
-        <p id="public-lead" class="muted" style="max-width:660px;line-height:1.65;margin:0">This page is public and needs no login. Players normally use the DST Hosting Player app for WireGuard config, mod sync and one-click connect.</p>
-        <div class="row wrap" style="margin-top:18px">
+      <button type="button" class="btn ghost" id="public-auth-btn">Staff sign in</button>
+    </header>
+
+    <main class="public-wrap">
+      <section class="public-status">
+        <div class="row wrap" aria-live="polite">
+          <span id="public-health" class="badge">Checking server…</span>
           <span class="badge tone-gray" id="public-cluster">Cluster —</span>
           <span class="badge tone-gray" id="public-mode">Mode —</span>
           <span class="badge tone-gray" id="public-version">Panel —</span>
         </div>
-      </div>
-      <div class="panel-grid-2" style="margin-top:16px">
-        <div class="card">
-          <div class="card-head">
-            <div><h2>Server mods</h2><div class="sub">Uploaded mod zips available for public download.</div></div>
-            <span id="public-mod-count" class="badge info">0 mods</span>
+        <h1 id="public-title">Server status and files</h1>
+        <p id="public-lead">Live state for this dedicated server. Players use DST Hosting Player for account approval, mod sync, connection details and launching the game.</p>
+      </section>
+
+      <div class="public-grid">
+        <section aria-labelledby="public-mods-heading">
+          <div class="section-head">
+            <h2 id="public-mods-heading">Server mods</h2>
+            <span id="public-mod-count" class="muted small">0 mods</span>
           </div>
-          <div id="public-mods" class="stack gap6"><div class="small muted">Loading mods…</div></div>
-        </div>
-        <div class="card">
-          <h2>How to connect</h2>
-          <div class="sub">Ask the server admin to approve your account in the Player app, then:</div>
-          <div class="stack gap6 mt14">
-            <div class="list-item"><div class="icon">1</div><div><div class="title">Create an account</div><div class="meta">Use the DST Hosting Player app with this panel URL.</div></div></div>
-            <div class="list-item"><div class="icon purple">2</div><div><div class="title">Wait for approval</div><div class="meta">The admin releases your WireGuard peer.</div></div></div>
-            <div class="list-item"><div class="icon green">3</div><div><div class="title">Start tunnel &amp; play</div><div class="meta">Launch DST, choose Play Offline, then run the console command.</div></div></div>
-          </div>
-          <div class="row wrap" style="margin-top:14px"><a id="public-client-download" class="btn good sm" href="/api/public/client/download" download>Download Player app</a></div>
-          <div class="conn-box" style="margin-top:14px"><code>c_connect("10.8.0.1", 10999)</code></div>
-          <div class="callout info" style="margin-top:14px"><span>Offline mode keeps working during internet blackouts as long as the VPS can reach players over WireGuard.</span></div>
-        </div>
+          <p class="sub">Mods currently uploaded to the server. Select a mod to download its ZIP.</p>
+          <div id="public-mods" class="public-mods"><div class="small muted">Loading mods…</div></div>
+        </section>
+
+        <section aria-labelledby="public-connect-heading">
+          <h2 id="public-connect-heading">Join this server</h2>
+          <ol class="connect-steps">
+            <li><strong>Create an account.</strong> Enter this panel address in the DST Hosting Player app and register a username and password.</li>
+            <li><strong>Wait for approval.</strong> A mod approves your account under Users. Online mode then shows the server password in the app. Offline mode gives approved players a WireGuard config.</li>
+            <li><strong>Launch DST.</strong> Use the connect command shown in the Player app. Online mode works directly over the internet. Offline mode needs the WireGuard tunnel and Play Offline.</li>
+          </ol>
+          <a id="public-client-download" class="btn good" href="/api/public/client/download" download>Download Player app</a>
+          <p class="note">Offline mode runs without Klei or Steam after setup, so the server stays reachable during an internet blackout.</p>
+        </section>
       </div>
-    </div>
+    </main>
   </div>
 
   <!-- Admin panel -->
   <div id="app-view" class="app-shell hidden">
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="Panel navigation">
       <div class="side-logo">
-        <span class="brand-mark">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 3 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.500-4.400C7.5 8.2 9.4 6 12 3Z"/><path d="M8.5 19.5 12 16l3.5 3.5"/><path d="M6 21h12"/></svg>
         </span>
         <div>
           <div class="logo-name">DST Hosting</div>
           <div class="logo-sub" id="side-panel-host">Control panel</div>
         </div>
       </div>
-      <div class="nav-label">Menu</div>
-      <button type="button" class="nav-item active" data-page="dashboard"><span>Dashboard</span></button>
-      <button type="button" class="nav-item" data-page="hosting"><span>Hosting</span></button>
-      <button type="button" class="nav-item" data-page="users"><span>Users</span><span class="count hidden" id="pending-count">0</span></button>
-      <button type="button" class="nav-item" data-page="peers"><span>WireGuard</span></button>
-      <button type="button" class="nav-item" data-page="console"><span>Console &amp; Logs</span></button>
-      <button type="button" class="nav-item" data-page="commands"><span>Commands &amp; Help</span></button>
-      <button type="button" class="nav-item" data-page="backups"><span>Backups</span></button>
-      <button type="button" class="nav-item" data-page="public"><span>Public Page</span></button>
+      <nav class="panel-nav" aria-label="Main">
+        <button type="button" class="nav-item active" data-page="dashboard"><span>Dashboard</span></button>
+        <button type="button" class="nav-item" data-page="hosting"><span>Hosting</span></button>
+        <button type="button" class="nav-item" data-page="users"><span>Users</span><span class="count hidden" id="pending-count">0</span></button>
+        <button type="button" class="nav-item" data-page="peers"><span>WireGuard</span></button>
+        <button type="button" class="nav-item" data-page="console"><span>Console &amp; Logs</span></button>
+        <button type="button" class="nav-item" data-page="commands"><span>Commands &amp; Help</span></button>
+        <button type="button" class="nav-item" data-page="backups"><span>Backups</span></button>
+        <button type="button" class="nav-item" data-page="public"><span>Public Page</span></button>
+      </nav>
       <div class="side-bottom">
         <div class="side-card">
           <div class="label">Server</div>
@@ -149,7 +148,7 @@
         </div>
         <div class="side-user">
           <div class="avatar sm" id="side-avatar">A</div>
-          <div style="min-width:0">
+          <div class="side-user-text">
             <div class="name" id="side-username">admin</div>
             <div class="role" id="side-role">Administrator</div>
           </div>
@@ -157,6 +156,7 @@
         <button type="button" class="btn ghost sm block" id="btn-logout">Sign out</button>
       </div>
     </aside>
+
     <main class="main">
       <div class="page-head">
         <div>
@@ -173,7 +173,7 @@
     </main>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script src="/app.js"></script>
 </body>
 </html>

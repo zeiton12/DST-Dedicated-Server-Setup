@@ -1169,7 +1169,10 @@ fn scan_mods_root(root: &Path) -> Result<Vec<LocalModDto>, String> {
             .map(|s| s.to_string_lossy().to_string())
             .unwrap_or_else(|| "mod".to_string());
         let ifno = dir.join("modinfo.lua");
-        let text = fs::read_to_string(&ifno).unwrap_or_default();
+        // Some Workshop modinfo files contain legacy-encoded comments; keep ASCII fields readable.
+        let text = fs::read(&ifno)
+            .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+            .unwrap_or_default();
         let display_name = extract_modinfo_string(&text, "name").unwrap_or_else(|| folder_name.clone());
         let author = extract_modinfo_string(&text, "author").unwrap_or_default();
         let description = extract_modinfo_string(&text, "description").unwrap_or_default();
@@ -1736,6 +1739,26 @@ mod tests {
         assert_eq!(workshop_only.display_name, "Workshop Only");
         let local = found.iter().find(|m| m.workshop_id.is_empty()).unwrap();
         assert_eq!(local.name, "local_mod");
+
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn scan_mods_root_reads_name_when_modinfo_has_legacy_bytes() {
+        let base = temp_dir("legacy-modinfo");
+        let root = base.join("mods");
+        let dir = root.join("666155465");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(
+            dir.join("modinfo.lua"),
+            b"name = \"Show Me (Origin)\"\nauthor = \"Star, +Serp\"\n-- legacy \xff\xfe\n",
+        )
+        .unwrap();
+
+        let found = scan_mods_root(&root).unwrap();
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].display_name, "Show Me (Origin)");
+        assert_eq!(found[0].author, "Star, +Serp");
 
         fs::remove_dir_all(&base).unwrap();
     }
